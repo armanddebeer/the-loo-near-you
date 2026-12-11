@@ -4,7 +4,11 @@ from __future__ import annotations
 
 import os
 import re
+import tempfile
 from datetime import datetime
+
+# On Vercel (serverless) the project folder is read-only; only the temp dir is writable.
+FALLBACK_OUTPUT_DIR = os.path.join(tempfile.gettempdir(), "output")
 
 
 def save_artifact(
@@ -15,7 +19,11 @@ def save_artifact(
     output_dir: str = "output",
 ) -> str:
     """Write a complete Markdown artifact containing the answer and source evidence."""
-    os.makedirs(output_dir, exist_ok=True)
+    try:
+        os.makedirs(output_dir, exist_ok=True)
+    except OSError:
+        output_dir = FALLBACK_OUTPUT_DIR
+        os.makedirs(output_dir, exist_ok=True)
     slug = re.sub(r"[^a-z0-9]+", "_", question.lower()).strip("_")[:40] or "guide"
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     filename = f"loo_guide_{slug}_{timestamp}.md"
@@ -35,7 +43,17 @@ def save_artifact(
         "```\n"
     )
 
-    with open(filepath, mode="w", encoding="utf-8") as handle:
-        handle.write(document)
+    try:
+        with open(filepath, mode="w", encoding="utf-8") as handle:
+            handle.write(document)
+    except OSError:
+        # Read-only or full disk: retry once in the temp dir, then skip saving rather than failing the answer.
+        try:
+            os.makedirs(FALLBACK_OUTPUT_DIR, exist_ok=True)
+            filepath = os.path.join(FALLBACK_OUTPUT_DIR, filename)
+            with open(filepath, mode="w", encoding="utf-8") as handle:
+                handle.write(document)
+        except OSError:
+            return ""
 
     return filepath

@@ -48,6 +48,8 @@ HOST = "127.0.0.1"
 PORT = 8000
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ASSETS_DIR = os.path.join(BASE_DIR, "assets")
+# Vercel's serverless filesystem is read-only except /tmp, so generated guides go there; locally they go to output/.
+OUTPUT_DIR = os.path.join("/tmp", "output") if os.environ.get("VERCEL") else os.path.join(BASE_DIR, "output")
 
 # Berlin keeps its official city file. Every other city in data/germany_toilets.csv (built by
 # cleanse_dataset.py) is enabled automatically. Sneaky Mode hotels come from data/germany_hotels.csv
@@ -201,7 +203,7 @@ def answer_question(question: str, sneaky_mode: bool, city: str = "Berlin") -> d
         source_name=source_name,
         context_text=context_text,
         generated_text=answer,
-        output_dir=_abs("output"),
+        output_dir=OUTPUT_DIR,
     )
 
     receipts = [public_record(r, city) for r in selected]
@@ -221,7 +223,7 @@ def answer_question(question: str, sneaky_mode: bool, city: str = "Berlin") -> d
         "hotel_total": len(hotels),
         "toilet_total": stats["total_records"],
         "context_text": context_text,
-        "saved_path": os.path.relpath(saved_path, BASE_DIR),
+        "saved_path": os.path.relpath(saved_path, BASE_DIR) if saved_path else "",
         "sneaky_tag": SNEAKY_TAG,
         "missing_coords": sum(1 for r in receipts if r["lat_num"] is None or r["lon_num"] is None),
     }
