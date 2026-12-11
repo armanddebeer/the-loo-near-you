@@ -9,10 +9,15 @@ import tempfile
 from llm_client import DEFAULT_MODEL, generate_grounded_guide, validate_output_format
 from output_writer import save_artifact
 from prompt_builder import build_messages
-from source_loader import inspect_source, load_source, select_context
-
-DEFAULT_SOURCE = "data/berlin_toilets.csv"
-SNEAKY_SOURCE = "data/berlin_hotels.csv"
+from source_loader import (
+    DEFAULT_SOURCE,
+    SNEAKY_SOURCE,
+    inspect_source,
+    is_hotel,
+    load_sneaky_sources,
+    load_source,
+    select_context,
+)
 
 
 def run_error_self_test() -> None:
@@ -63,10 +68,15 @@ def main() -> None:
 
     sneaky_choice = input("Enable Sneaky Mode (hotel lobbies)? [y/N]: ").strip().lower()
     sneaky_mode = sneaky_choice == "y"
-    source_path = SNEAKY_SOURCE if sneaky_mode else DEFAULT_SOURCE
+    source_path = DEFAULT_SOURCE
+    hotels: list = []
 
     try:
-        records = load_source(source_path)
+        if sneaky_mode:
+            records, hotels = load_sneaky_sources(DEFAULT_SOURCE, SNEAKY_SOURCE)
+            source_path = f"{DEFAULT_SOURCE} + {SNEAKY_SOURCE} (Sneaky Mode)"
+        else:
+            records = load_source(DEFAULT_SOURCE)
     except FileNotFoundError as err:
         print(f"\n[Error] {err}")
         if sneaky_mode:
@@ -83,6 +93,10 @@ def main() -> None:
         f"({stats['free_count']} free, {stats['wheelchair_count']} wheelchair-accessible, "
         f"{stats['changing_table_count']} with changing tables)."
     )
+    if sneaky_mode:
+        print(f"Sneaky Mode ON: added {len(hotels)} hotel lobbies from '{SNEAKY_SOURCE}':")
+        for hotel in hotels:
+            print(f"  - [ID {hotel.get('id')}] {hotel.get('name')} | {hotel.get('standort')} | {hotel.get('bezirk')}")
 
     print("\nExample: Free wheelchair-accessible toilet in Kreuzberg open 24h")
     question = input("What kind of loo do you need? ").strip()
@@ -91,7 +105,12 @@ def main() -> None:
         sys.exit(1)
 
     selected, context_text = select_context(records, question)
-    print(f"\n--- Source Evidence Selected ({len(selected)} matching record(s)) ---")
+    hotel_matches = sum(1 for r in selected if is_hotel(r))
+    print(
+        f"\n--- Source Evidence Selected ({len(selected)} matching record(s)"
+        + (f", including {hotel_matches} sneaky hotel lobby/lobbies" if sneaky_mode else "")
+        + ") ---"
+    )
     print(context_text)
 
     messages = build_messages(

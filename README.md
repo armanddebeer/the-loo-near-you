@@ -24,12 +24,14 @@ A mini NotebookLM-style Python application that helps people in Berlin find a re
 the-loo-near-you/
 ├── README.md
 ├── app.py                  # Main CLI entry point + 4-case error handling
+├── web_app.py              # Local web UI (stdlib http.server) at http://localhost:8000
 ├── source_loader.py        # Load, clean, inspect, and filter city CSVs
 ├── prompt_builder.py       # Strict source-grounded prompt template
 ├── llm_client.py           # OpenAI gpt-4o-mini call + output format check
 ├── output_writer.py        # Save Markdown guide + source evidence to output/
 ├── data/
-│   └── berlin_toilets.csv  # 537 official City of Berlin public toilets
+│   ├── berlin_toilets.csv  # 537 official City of Berlin public toilets
+│   └── berlin_hotels.csv   # 5 real Berlin hotels for Sneaky Mode
 ├── output/                 # Saved generated restroom guides
 ├── requirements.txt
 ├── .env.example
@@ -61,6 +63,12 @@ Run the interactive finder:
 python app.py
 ```
 
+Run the local web app (no extra installs needed), then open http://localhost:8000 in your browser:
+```bash
+python web_app.py
+```
+Use the **Sneaky Mode** toggle in the top-right to add the 5 hotel lobbies from `data/berlin_hotels.csv` to the source evidence.
+
 Verify all 4 error-handling cases (missing file, empty source, failed LLM call, output format mismatch):
 ```bash
 python app.py --test-errors
@@ -75,5 +83,5 @@ Every run saves a timestamped Markdown guide—including the exact source record
 - **Limitation:** City open data is static (no live out-of-order alerts or cleanliness ratings).
 - **Next improvements:**
   - Multi-city CSV support (Hamburg, Frankfurt, Munich) via our shared `Cities/` folder.
-  - **Sneaky Mode** toggle showing verified nearby hotel lobbies.
+  - **Sneaky Mode** toggle showing nearby hotel lobbies — done with 5 real Berlin hotels in `data/berlin_hotels.csv` (CLI + web UI).
   - English / German (`i18n`) toggle and a public Vercel web interface.

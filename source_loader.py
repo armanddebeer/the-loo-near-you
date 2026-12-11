@@ -31,6 +31,16 @@ DISTRICTS = [
     "hellersdorf",
 ]
 
+GENERIC_PLACE_WORDS = {
+    "platz", "platze", "strasse", "strase", "allee", "ufer", "damm", "weg",
+    "bahnhof", "hotel", "lobby",
+}
+
+DEFAULT_SOURCE = "data/berlin_toilets.csv"
+SNEAKY_SOURCE = "data/berlin_hotels.csv"
+SNEAKY_TAG = "[SNEAKY MODE — Hotel Lobby]"
+HOTEL_TYPE = "hotel_lobby"
+
 STOPWORDS = {
     "find", "need", "want", "with", "near", "around", "berlin", "public",
     "toilet", "toilets", "restroom", "restrooms", "bathroom", "bathrooms",
@@ -78,8 +88,30 @@ def load_source(filepath: str) -> list[dict[str, str]]:
     return records
 
 
+def load_sneaky_sources(
+    toilet_path: str = DEFAULT_SOURCE,
+    hotel_path: str = SNEAKY_SOURCE,
+) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
+    """Sneaky Mode: load the official city toilets plus the hotel lobby CSV.
+
+    Returns (combined_records, hotel_records). Hotel records are tagged with
+    record_type='hotel_lobby' so retrieval and formatting can mark them.
+    """
+    toilets = load_source(toilet_path)
+    hotels = load_source(hotel_path)
+    for hotel in hotels:
+        hotel["record_type"] = HOTEL_TYPE
+    return toilets + hotels, hotels
+
+
+def is_hotel(record: dict[str, str]) -> bool:
+    return record.get("record_type") == HOTEL_TYPE
+
+
 def inspect_source(records: list[dict[str, str]]) -> dict[str, object]:
     """Return summary stats so the user can inspect the loaded source."""
+    hotel_count = sum(1 for r in records if is_hotel(r))
+    records = [r for r in records if not is_hotel(r)]
     districts = Counter(r.get("bezirk", "Unknown") for r in records if r.get("bezirk"))
     free_count = sum(1 for r in records if r.get("nutzungsentgelt") in ("0", "0.0"))
     wheelchair_count = sum(1 for r in records if r.get("barrierefrei", "").lower() == "ja")
@@ -94,6 +126,7 @@ def inspect_source(records: list[dict[str, str]]) -> dict[str, object]:
         "wheelchair_count": wheelchair_count,
         "changing_table_count": changing_count,
         "open_24h_count": open_24h,
+        "hotel_count": hotel_count,
     }
 
 
@@ -135,7 +168,8 @@ def select_context(
         and _normalize(t) not in {_normalize(d) for d in DISTRICTS}
     ]
 
-    filtered = records
+    hotels = [r for r in records if is_hotel(r)]
+    filtered = [r for r in records if not is_hotel(r)]
 
     if requested_districts:
         filtered = [
@@ -158,15 +192,40 @@ def select_context(
     if place_keywords:
         keyword_hits = [
             r for r in filtered
-            if any(
-                kw in _normalize(r.get("standort", "") + " " + r.get("bezirk", ""))
-                for kw in place_keywords
-            )
+            if any(kw in _searchable(r) for kw in place_keywords)
         ]
         filtered = keyword_hits
 
     selected = filtered[:max_results]
+
+    if hotels:
+        # Hotel lobbies: match by district / place only. Their fees, accessibility
+        # and hours are not verified, so need-filters (free, wheelchair, 24h) are
+        # not applied to them; the evidence marks those fields as "unknown".
+        hotel_hits = hotels
+        if requested_districts:
+            hotel_hits = [
+                h for h in hotel_hits
+                if any(_normalize(d) in _normalize(h.get("bezirk", "")) for d in requested_districts)
+            ]
+        # Ignore generic street words ("Platz", "Strasse") so e.g. "Potsdamer Platz"
+        # does not match "Oranienplatz".
+        hotel_keywords = [kw for kw in place_keywords if kw not in GENERIC_PLACE_WORDS]
+        if hotel_keywords:
+            keyword_hotels = [
+                h for h in hotel_hits
+                if any(kw in _searchable(h) for kw in hotel_keywords)
+            ]
+            hotel_hits = keyword_hotels
+        selected = hotel_hits + selected
+
     return selected, format_context(selected)
+
+
+def _searchable(record: dict[str, str]) -> str:
+    return _normalize(
+        " ".join(record.get(k, "") for k in ("name", "standort", "bezirk"))
+    )
 
 
 def format_context(records: list[dict[str, str]]) -> str:
@@ -176,6 +235,20 @@ def format_context(records: list[dict[str, str]]) -> str:
 
     lines = []
     for idx, r in enumerate(records, start=1):
+        if is_hotel(r):
+            lines.append(
+                f"{idx}. {SNEAKY_TAG} [ID {r.get('id', '?')}] {r.get('name', 'Unknown hotel')} "
+                f"| Address: {r.get('standort', 'Unknown address')} "
+                f"| District: {r.get('bezirk', 'Unknown')} "
+                f"| Fee: unknown (hotel lobby) "
+                f"| Hours: {r.get('oeffnungszeiten') or 'Not listed'} "
+                f"| Wheelchair: {r.get('barrierefrei') or 'unknown'} "
+                f"| Changing table: {r.get('wickeltisch') or 'unknown'} "
+                f"| Lobby tip: {r.get('lobby_tip') or 'none'} "
+                f"| Source: {r.get('source') or 'unknown'}"
+            )
+            continue
+
         fee_raw = r.get("nutzungsentgelt", "")
         if fee_raw in ("0", "0.0"):
             fee = "Free (€0)"
