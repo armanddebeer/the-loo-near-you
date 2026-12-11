@@ -49,6 +49,14 @@ STOPWORDS = {
     "table", "wickeltisch", "diaper", "24h", "night", "always", "city", "best",
     "good", "give", "show", "list", "that", "this", "there", "have", "from",
     "sneaky", "mode", "hotel", "hotels", "lobby", "lobbies", "please",
+    # German function words and Sneaky Mode wording (never place names)
+    "hotellobby", "hotellobbys", "hotellobbies", "diskret", "diskrete", "diskreten",
+    "diskreter", "diskretes", "discreet", "finden", "finde", "suche", "suchen",
+    "eine", "einen", "einem", "einer", "eines", "welche", "welcher", "gibt",
+    "mich", "mir", "mein", "meine", "bitte", "nahe", "beim", "oder", "auch",
+    "für", "fuer", "und", "der", "die", "das", "ein", "dem", "den", "des",
+    "ich", "wir", "sie", "ist", "sind", "auf", "mit", "von", "zur", "zum",
+    "toilette", "toiletten", "klo", "wc",
 }
 
 
@@ -226,7 +234,12 @@ def select_context(
                 h for h in hotel_hits
                 if any(kw in _searchable(h) for kw in hotel_keywords)
             ]
-            hotel_hits = keyword_hotels
+            # No hotel matched the leftover keywords: fall back to the hotels in
+            # the requested district, or to all hotels, instead of showing none.
+            hotel_hits = keyword_hotels or hotel_hits
+        if not hotel_hits:
+            # e.g. a district without a listed hotel: still offer the known hotels.
+            hotel_hits = hotels
         selected = hotel_hits + selected
 
     return selected, format_context(selected)

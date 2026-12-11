@@ -50,5 +50,46 @@ def generate_grounded_guide(
     except Exception as exc:
         raise RuntimeError(f"LLM call failed ({type(exc).__name__}): {exc}") from exc
 
-    validate_output_format(content)
+    try:
+        validate_output_format(content)
+    except ValueError:
+        content = _repair_output_format(client, model, messages, content)
     return content.strip()
+
+
+def _repair_output_format(client: "OpenAI", model: str, messages: list[dict[str, str]], content: str) -> str:
+    """One automatic retry when the first reply is missing required headings.
+
+    Asks the model to rewrite its reply with the missing heading(s). The strict
+    validate_output_format() check is applied again to the repaired reply.
+    """
+    missing = [h for h in REQUIRED_SECTIONS if h not in (content or "")]
+    if not (content or "").strip():
+        missing = list(REQUIRED_SECTIONS)
+    repair_messages = list(messages) + [
+        {"role": "assistant", "content": content or ""},
+        {
+            "role": "user",
+            "content": (
+                "Your previous reply is missing these required Markdown heading(s): "
+                + ", ".join(missing)
+                + ". Rewrite the full reply and include ALL three headings exactly as written, "
+                "in English, each on its own line and in this order: ## Recommendation, "
+                "## Matching Toilets, ## Source Grounding Note. Keep the same facts from the "
+                "SOURCE EVIDENCE and do not add anything else."
+            ),
+        },
+    ]
+    try:
+        response = client.chat.completions.create(
+            model=model,
+            messages=repair_messages,
+            temperature=0.0,
+            max_tokens=900,
+        )
+        repaired = response.choices[0].message.content or ""
+    except Exception as exc:
+        raise RuntimeError(f"LLM call failed ({type(exc).__name__}): {exc}") from exc
+
+    validate_output_format(repaired)
+    return repaired

@@ -33,6 +33,13 @@ def build_messages(
         "   ## Recommendation\n"
         "   ## Matching Toilets\n"
         "   ## Source Grounding Note\n"
+        "6. All three headings are MANDATORY in EVERY reply: in Standard Mode and in Sneaky Mode, "
+        "in English and in German, and also when there are few or no matching records. "
+        "Write each heading exactly as shown, in English, on its own line, starting with '## '. "
+        "Never translate, rename, merge, or omit a heading. If you answer in German, keep the three "
+        "headings in English and write only the text under them in German.\n"
+        "7. Never stop before writing '## Source Grounding Note' followed by one or two sentences "
+        "explaining which source rows the answer is based on.\n"
     )
 
     user_prompt = (
@@ -41,7 +48,8 @@ def build_messages(
         f"User Request: {question}\n\n"
         f"SOURCE EVIDENCE:\n{context_text}\n\n"
         "Write a short, practical, source-grounded restroom guide for the user using ONLY the evidence above. "
-        "Include the three required headings exactly as specified."
+        "Include all three required headings exactly as specified: ## Recommendation, "
+        "## Matching Toilets, and ## Source Grounding Note (always in English, even if the rest is German)."
     )
 
     return [
