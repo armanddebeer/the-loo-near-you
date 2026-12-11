@@ -395,6 +395,7 @@ select option:disabled{color:var(--muted)}
 .header-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
 #chatHeader.top{background:transparent;border-bottom:0;box-shadow:none}
 body.sneaky .top,body.sneaky #chatHeader.top{background:#142337;color:#f7ecd9;border-bottom:1px solid #3a4651;box-shadow:0 3px 12px #06101a55}
+body.sneaky #chatHeader.top{background:transparent;border-bottom:none;box-shadow:none}
 body.sneaky .top .mode,body.sneaky .top .lang-select{background-color:#1d3046;border-color:#3a4651;color:#f7ecd9}
 body.sneaky .top .city-wrap{background:#1d3046;border-color:#3a4651;color:#f7ecd9}
 #chatHeader .brand{border-right:0;padding-right:0}
@@ -567,6 +568,16 @@ a.dir{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(-
 .open-finder{width:100%;margin-top:14px;padding:14px 18px;border-radius:14px;font-size:15px;font-weight:800}
 .saved{margin-top:8px}
 .saved code{color:var(--primary)}
+.credit-foot{text-align:center;color:var(--muted);font-size:12px;line-height:1.6;margin:2px 0 0;padding:0 4px}
+.trio{position:relative;display:inline-block;cursor:help;font-weight:700;color:var(--primary);text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;outline:0}
+.trio::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:700;letter-spacing:.1px;white-space:nowrap;padding:8px 13px;border-radius:11px;box-shadow:var(--shadow);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,transform .15s;z-index:20}
+.trio::before{content:"";position:absolute;left:50%;bottom:calc(100% + 4px);width:10px;height:10px;background:var(--ink);transform:translateX(-50%) rotate(45deg);opacity:0;visibility:hidden;transition:opacity .15s;z-index:19}
+.trio:hover::after,.trio:focus::after,.trio:focus-visible::after{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.trio:hover::before,.trio:focus::before,.trio:focus-visible::before{opacity:1;visibility:visible}
+.trio:focus-visible{box-shadow:0 0 0 3px #bb773855;border-radius:4px}
+body.sneaky .trio::after,body.sneaky .trio::before{background:var(--gold);color:#17202f}
+body.sneaky .trio::before{background:var(--gold)}
+@media(max-width:700px){.credit-foot{font-size:11px}}
 .chat-foot{text-align:center;color:var(--muted);font-size:11px;line-height:1.5;background:transparent;width:100%;max-width:100%;padding:0 4px;overflow-wrap:anywhere}
 .footer{max-width:100%;overflow-wrap:anywhere}
 
@@ -676,6 +687,7 @@ html,body{overflow-x:clip}
     </div>
     <div class="result-actions hidden" id="resultActions"></div>
     <p class="chat-foot" data-i18n data-en="Poopal answers only from official city open data and shows the exact source rows (“The Receipts”) behind every answer." data-de="Poopal antwortet nur aus offiziellen städtischen Open Data und zeigt die genauen Quellzeilen („Die Belege“) hinter jeder Antwort."></p>
+    <p class="credit-foot">Brought to you by the <span class="trio" tabindex="0" role="button" aria-label="Three Musketeers: Armand, Benjamin, and HA" data-tip="Armand, Benjamin, and HA">Three Musketeers</span>, powered by the Ironhack ChatGPT API.</p>
   </main>
 </div>
 
