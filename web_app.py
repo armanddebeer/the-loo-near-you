@@ -14,6 +14,9 @@ from __future__ import annotations
 import json
 import mimetypes
 import os
+import random
+import re
+import threading
 import sys
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -22,7 +25,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 from dotenv import load_dotenv
 
-from llm_client import DEFAULT_MODEL, generate_grounded_guide
+from llm_client import DEFAULT_MODEL, generate_grounded_guide, validate_output_format
 from output_writer import save_artifact
 from prompt_builder import build_messages
 from whitepaper import render_whitepaper
@@ -33,7 +36,11 @@ from source_loader import (
     SNEAKY_SOURCE,
     SNEAKY_TAG,
     detect_city,
+    detect_uncovered_city,
     germany_cities,
+    infer_city,
+    place_terms,
+    unmatched_terms,
     hotel_cities,
     inspect_source,
     is_hotel,
@@ -168,12 +175,190 @@ def list_places(sneaky_mode: bool, city: str = "Berlin") -> dict[str, Any]:
     }
 
 
-def answer_question(question: str, sneaky_mode: bool, city: str = "Berlin") -> dict[str, Any]:
-    """Run the exact grounded pipeline used by app.py."""
+
+# ---------------------------------------------------------------------------
+# No-match banter: 15 cheeky, demo-safe lines (EN + DE), rotated through a
+# shuffled bag so every quote is used once before any repeats and never twice
+# in a row. Used when a place / city cannot be found in the source data.
+# ---------------------------------------------------------------------------
+NO_MATCH_BANTER: list[tuple[str, str]] = [
+    ("Our porcelain radar scanned every stall and came back empty-handed. Even the pigeons shrugged.",
+     "Unser Porzellan-Radar hat jede Kabine gescannt und kam mit leeren Händen zurück. Selbst die Tauben haben mit den Schultern gezuckt."),
+    ("We checked under every toilet seat in the dataset. Only dust bunnies and disappointment.",
+     "Wir haben unter jeden Klodeckel im Datensatz geschaut. Nur Staubmäuse und Enttäuschung."),
+    ("That loo must be on a secret mission, because it is definitely not in our records.",
+     "Dieses Klo ist wohl auf geheimer Mission, denn in unseren Daten steht es definitiv nicht."),
+    ("Plot twist: the toilet you're looking for is in another dataset.",
+     "Plottwist: Die Toilette, die du suchst, ist in einem anderen Datensatz."),
+    ("We asked the flush. It just gurgled awkwardly and said nothing.",
+     "Wir haben die Spülung gefragt. Sie hat nur verlegen gegluckert und nichts gesagt."),
+    ("No match found. Somewhere a roll of toilet paper just fell off the holder in sympathy.",
+     "Kein Treffer. Irgendwo ist gerade eine Rolle Klopapier vor Mitgefühl vom Halter gefallen."),
+    ("Our map did a little dance, checked twice, and found exactly zero loos there.",
+     "Unsere Karte hat kurz getanzt, zweimal nachgesehen und dort genau null WCs gefunden."),
+    ("That place is so off our grid that even the flushing sound is on mute.",
+     "Dieser Ort liegt so weit außerhalb unserer Daten, dass sogar das Spülgeräusch stummgeschaltet ist."),
+    ("We'd love to help, but we refuse to invent a toilet. Our loos are real, even when they are missing.",
+     "Wir würden gern helfen, aber wir erfinden keine Toilette. Unsere Klos sind echt, auch wenn sie fehlen."),
+    ("Emergency level: high. Data level: zero. Banter level: maximum.",
+     "Notfallstufe: hoch. Datenlage: null. Sprücheklopfer-Stufe: maximum."),
+    ("We searched high and low, including the fancy hotel lobbies. Nada.",
+     "Wir haben oben und unten gesucht, sogar in den schicken Hotellobbys. Nada."),
+    ("If there were a toilet there, our dataset would be bragging about it. It is suspiciously quiet.",
+     "Gäbe es dort eine Toilette, würde unser Datensatz damit angeben. Es ist verdächtig still."),
+    ("The Three Musketeers looked everywhere. One found a duck, none found a loo.",
+     "Die drei Musketiere haben überall gesucht. Einer fand eine Ente, keiner ein Klo."),
+    ("No results, but please hold on. We believe in you. And in better-mapped cities.",
+     "Keine Treffer, aber bitte durchhalten. Wir glauben an dich. Und an besser kartierte Städte."),
+    ("That request flushed itself. Let's try a place our dataset actually knows.",
+     "Diese Anfrage hat sich selbst weggespült. Versuchen wir einen Ort, den unser Datensatz wirklich kennt."),
+]
+assert len(NO_MATCH_BANTER) == 15
+
+_banter_lock = threading.Lock()
+_banter_state: dict[str, Any] = {"bag": [], "last": None}
+
+
+def next_banter_index(avoid: int | None = None) -> int:
+    """Next quote from a shuffled bag: all 15 are used before any repeat, never the same twice in a row.
+
+    `avoid` is the quote index the same browser saw last (sent back by the frontend), so rotation
+    also holds across serverless instances that do not share memory.
+    """
+    with _banter_lock:
+        if not _banter_state["bag"]:
+            bag = list(range(len(NO_MATCH_BANTER)))
+            random.shuffle(bag)
+            # bag is popped from the end: keep the last-used quote away from the end.
+            if len(bag) > 1 and bag[-1] == _banter_state["last"]:
+                bag[0], bag[-1] = bag[-1], bag[0]
+            _banter_state["bag"] = bag
+        bag = _banter_state["bag"]
+        pick = bag.pop()
+        if pick in (_banter_state["last"], avoid) and bag:
+            swap = next((i for i in range(len(bag) - 1, -1, -1) if bag[i] not in (_banter_state["last"], avoid)), None)
+            if swap is not None:
+                bag.append(pick)
+                pick = bag.pop(swap)
+        _banter_state["last"] = pick
+        return pick
+
+
+_GERMAN_HINTS = {
+    "toilette", "toiletten", "klo", "wo", "finde", "finden", "ich", "eine", "einen", "nähe", "naehe",
+    "bitte", "kostenlos", "bahnhof", "suche", "gibt", "in der", "und", "für", "nicht", "brauche", "muss",
+}
+
+
+def wants_german(question: str, language: str) -> bool:
+    if language in ("de", "en"):
+        return language == "de"
+    words = set(re.findall(r"[a-zA-ZäöüÄÖÜß]+", question.lower()))
+    return bool(words & _GERMAN_HINTS)
+
+
+def no_match_answer(
+    question: str,
+    reason: str,
+    covered: list[str],
+    language: str = "",
+    avoid: int | None = None,
+    city: str = "",
+) -> dict[str, Any]:
+    """Honest 'not in our dataset' reply with rotating banter, in the required 3-heading format (no LLM call)."""
+    idx = next_banter_index(avoid)
+    de = wants_german(question, language)
+    quote = NO_MATCH_BANTER[idx][1 if de else 0]
+    cities = ", ".join(covered)
+    if de:
+        matching = "Keine passenden Einträge in den Quelldaten, deshalb wird hier nichts aufgelistet und nichts erfunden."
+        note = f"{reason} Poopal nutzt nur offizielle Quelldaten für: {cities}. Unbekannte Orte werden nie geraten."
+    else:
+        matching = "No matching records in the source data, so nothing is listed here and nothing is invented."
+        note = f"{reason} Poopal only uses official source data for: {cities}. Unknown places are never guessed."
+    answer = (
+        f"## Recommendation\n{quote}\n\n{reason}\n\n"
+        f"## Matching Toilets\n{matching}\n\n"
+        f"## Source Grounding Note\n{note}\n"
+    )
+    validate_output_format(answer)
+    return {
+        "ok": True,
+        "question": question,
+        "city": city,
+        "no_match": True,
+        "banter_index": idx,
+        "answer_markdown": answer,
+        "records": [],
+        "record_count": 0,
+        "hotel_match_count": 0,
+        "sneaky_note": "",
+        "source": "No matching source rows",
+        "model": "none (no-match banter, no LLM call)",
+        "saved_path": "",
+        "sneaky_tag": SNEAKY_TAG,
+        "missing_coords": 0,
+    }
+
+
+def answer_question(
+    question: str,
+    sneaky_mode: bool,
+    city: str = "Berlin",
+    language: str = "",
+    avoid_banter: int | None = None,
+) -> dict[str, Any]:
+    """Run the exact grounded pipeline used by app.py.
+
+    City resolution:
+      1. A covered city named in the question wins ("free loo in Munich").
+      2. A German city named in the question that has no data (Bonn, Bremen, ...) -> honest no-match banter.
+      3. An explicitly passed covered city (CLI / API callers) is used.
+      4. No city at all (Step 1 AI search sends city ""): infer the city from the landmark, street,
+         district or postal code across all covered cities; general questions default to Berlin.
+    If the requested place is not named anywhere in the source data, reply with rotating banter
+    instead of offering unrelated toilets.
+    """
     datasets = city_datasets()
-    mentioned = detect_city(question, list(datasets))
-    if mentioned:  # "free loo in Munich" overrides the city picker
+    covered = list(datasets)
+    city = (city or "").strip()
+    mentioned = detect_city(question, covered)
+    if mentioned:  # "free loo in Munich" overrides any passed city
         city = mentioned
+    else:
+        uncovered = detect_uncovered_city(question)
+        if uncovered:
+            reason_en = f"“{uncovered}” is not in Poopal's dataset yet. Covered cities: {', '.join(covered)}."
+            reason_de = f"„{uncovered}“ ist noch nicht in Poopals Datensatz. Städte mit Daten: {', '.join(covered)}."
+            return no_match_answer(
+                question, reason_de if wants_german(question, language) else reason_en,
+                covered, language, avoid_banter,
+            )
+        if not city:
+            per_city: dict[str, list[dict[str, str]]] = {}
+            for c, p in datasets.items():
+                try:
+                    if sneaky_mode and p.get("hotels"):
+                        per_city[c] = load_city_sneaky(c, p)[0]
+                    else:
+                        per_city[c] = load_city_toilets(c, p)
+                except (FileNotFoundError, ValueError):
+                    continue
+            inferred, terms, _scores = infer_city(question, per_city)
+            if inferred:
+                city = inferred
+            elif terms:  # a place was named, but no covered city has it
+                place = ", ".join(terms)
+                reason_en = f"No record in Poopal's source data names “{place}”. Covered cities: {', '.join(covered)}."
+                reason_de = f"Kein Eintrag in Poopals Quelldaten nennt „{place}“. Städte mit Daten: {', '.join(covered)}."
+                return no_match_answer(
+                    question, reason_de if wants_german(question, language) else reason_en,
+                    covered, language, avoid_banter,
+                )
+            else:
+                city = "Berlin"  # general question with no place: default city
+        elif city not in datasets:
+            city = detect_city(city, covered) or city
     if city not in datasets:
         raise ValueError(
             f"No official toilet dataset is loaded for {city} yet. "
@@ -190,6 +375,21 @@ def answer_question(question: str, sneaky_mode: bool, city: str = "Berlin") -> d
         source_name = paths["toilets"] + (f" ({city})" if paths.get("germany_city") else "")
         if sneaky_mode:
             sneaky_note = f"No Sneaky Mode hotel lobbies are listed for {city} yet; showing public toilets only."
+
+    # No covered city was named, but a place was, and no row in the chosen city names it
+    # (e.g. an explicit city from an API caller): honest banter instead of unrelated substitutes.
+    # When the user names a covered city ("toilet in Cologne near the cathedral"), keep that
+    # city's grounded answer, which already says when the landmark itself is not in the rows.
+    missing = unmatched_terms(question, records)
+    if not mentioned and missing and len(missing) == len(place_terms(question)):
+        # The question names a place, and no row in this city names it: honest banter, no substitutes.
+        place = ", ".join(missing)
+        reason_en = f"No record for {city} in Poopal's source data names “{place}”. Covered cities: {', '.join(covered)}."
+        reason_de = f"Kein Eintrag für {city} in Poopals Quelldaten nennt „{place}“. Städte mit Daten: {', '.join(covered)}."
+        return no_match_answer(
+            question, reason_de if wants_german(question, language) else reason_en,
+            covered, language, avoid_banter, city=city,
+        )
 
     selected, context_text = select_context(records, question)
     messages = build_messages(
@@ -213,6 +413,7 @@ def answer_question(question: str, sneaky_mode: bool, city: str = "Berlin") -> d
         "ok": True,
         "question": question,
         "city": city,
+        "no_match": False,
         "sneaky_mode": sneaky_mode,
         "sneaky_note": sneaky_note,
         "source": source_name,
@@ -325,7 +526,13 @@ class LooHandler(BaseHTTPRequestHandler):
 
         question = str(payload.get("question") or "").strip()
         sneaky_mode = bool(payload.get("sneaky_mode"))
-        city = str(payload.get("city") or "Berlin").strip() or "Berlin"
+        # Empty / missing city = Germany-wide Step 1 search (city is inferred from the question).
+        city = str(payload.get("city") or "").strip()
+        language = str(payload.get("language") or "").strip().lower()
+        try:
+            avoid_banter = int(payload.get("last_banter"))
+        except (TypeError, ValueError):
+            avoid_banter = None
         if not question:
             self._send_json(400, {"ok": False, "error": "Please enter a question or location request."})
             return
@@ -334,7 +541,7 @@ class LooHandler(BaseHTTPRequestHandler):
             return
 
         try:
-            self._send_json(200, answer_question(question, sneaky_mode, city))
+            self._send_json(200, answer_question(question, sneaky_mode, city, language, avoid_banter))
         except FileNotFoundError as err:
             hint = " Tip: run `python cleanse_hotels.py` to build data/germany_hotels.csv for Sneaky Mode." if sneaky_mode else ""
             self._send_json(404, {"ok": False, "error": f"{err}{hint}"})
@@ -875,22 +1082,16 @@ async function ask(question) {
   state.loading = true; state.error = ""; state.selected = null;
   state.proof = false; state.carouselIndex = 0;
   renderChat();
-  if (!cityCovered()) {
-    state.loading = false;
-    state.result = null;
-    state.error = t(
-      `No official toilet dataset is loaded for ${cityLabel()} yet. Choose a city marked as loaded (${(state.info.covered_cities || []).join(", ")}).`,
-      `Für ${cityLabel()} ist noch kein offizieller WC-Datensatz geladen. Wähle eine Stadt mit Daten (${(state.info.covered_cities || []).join(", ")}).`);
-    renderChat();
-    return;
-  }
+  // Step 1 (AI search) is never locked to the city picked on the map: send no city and let the
+  // backend detect it from the question (city name, landmark, street, district or postal code).
   try {
     const d = await getJSON("/api/ask", {
       method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({question: q, sneaky_mode: state.sneaky, city: state.city, language: state.lang}),
+      body: JSON.stringify({question: q, sneaky_mode: state.sneaky, city: "", language: state.lang, last_banter: state.lastBanter ?? null}),
     });
     if (n !== state.request) return;
     state.result = d;
+    if (d.no_match && Number.isInteger(d.banter_index)) state.lastBanter = d.banter_index;
     if (d.city && d.city !== state.city && CITIES.some((c) => c[0] === d.city)) {
       state.city = d.city; state.origin = null; state.places = {};
       document.querySelectorAll("[data-city-select]").forEach(renderCityOptions);
@@ -1050,7 +1251,9 @@ function carouselBlock(recs) {
   const n = recs.length;
   const title = state.sneaky ? t("Matching toilets & hotel lobbies", "Passende WCs & Hotellobbys") : t("Matching toilets", "Passende WCs");
   if (!n) return `<div class="match-head"><h3 class="sec-title">${icon("toilet")} ${title}</h3></div>
-    <p class="muted" style="padding:4px 0">${t("Well, that’s awkward. No matches in the source data.", "Das ist unangenehm. Keine Treffer in den Quelldaten.")}</p>`;
+    <p class="muted" style="padding:4px 0">${state.result && state.result.no_match
+      ? t(`Covered cities: ${(state.info.covered_cities || []).join(", ")}.`, `Städte mit Daten: ${(state.info.covered_cities || []).join(", ")}.`)
+      : t("Well, that’s awkward. No matches in the source data.", "Das ist unangenehm. Keine Treffer in den Quelldaten.")}</p>`;
   const idx = Math.min(state.carouselIndex || 0, n - 1);
   return `<div class="match-head">
       <h3 class="sec-title">${icon("toilet")} ${title} <span class="pill">${n}</span></h3>
@@ -1133,6 +1336,8 @@ function askAgain() {
   state.request++;
   state.result = null; state.error = ""; state.loading = false; state.selected = null;
   state.question = ""; state.filters.clear(); state.proof = false; state.carouselIndex = 0;
+  // Back on Step 1: drop the map's city so the next AI search starts Germany-wide.
+  if (state.city !== "Berlin") { state.city = "Berlin"; state.origin = null; state.places = {}; }
   $("question").value = "";
   renderChat();
   window.scrollTo({top: 0, behavior: "smooth"});

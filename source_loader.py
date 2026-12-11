@@ -653,3 +653,185 @@ if __name__ == "__main__":
     matches, evidence = select_context(data, sample_q)
     print(f"\nSample query: {sample_q}\nMatches found: {len(matches)}\n")
     print(evidence)
+
+
+# ---------------------------------------------------------------------------
+# Step 1 (AI search) is Germany-wide: when no city is named, find which covered
+# city a landmark / street / district / postal code belongs to.
+# ---------------------------------------------------------------------------
+
+# German cities WITHOUT data in Poopal. If one is named and no covered city is,
+# say so honestly instead of silently searching Berlin.
+UNCOVERED_CITY_ALIASES = {
+    "Bonn": ["bonn"],
+    "Münster": ["muenster", "munster"],
+    "Bremen": ["bremen"],
+    "Nürnberg": ["nuernberg", "nuremberg"],
+    "Hannover": ["hannover", "hanover"],
+    "Dresden": ["dresden"],
+    "Aachen": ["aachen"],
+    "Bielefeld": ["bielefeld"],
+    "Bochum": ["bochum"],
+    "Wuppertal": ["wuppertal"],
+    "Duisburg": ["duisburg"],
+    "Karlsruhe": ["karlsruhe"],
+    "Mannheim": ["mannheim"],
+    "Wiesbaden": ["wiesbaden"],
+    "Mainz": ["mainz"],
+    "Kiel": ["kiel"],
+    "Lübeck": ["luebeck", "lubeck"],
+    "Rostock": ["rostock"],
+    "Potsdam": ["potsdam"],
+    "Freiburg": ["freiburg"],
+    "Augsburg": ["augsburg"],
+    "Kassel": ["kassel"],
+    "Braunschweig": ["braunschweig"],
+    "Erfurt": ["erfurt"],
+    "Magdeburg": ["magdeburg"],
+    "Heidelberg": ["heidelberg"],
+    "Regensburg": ["regensburg"],
+    "Würzburg": ["wuerzburg"],
+    "Darmstadt": ["darmstadt"],
+    "Osnabrück": ["osnabrueck"],
+    "Oldenburg": ["oldenburg"],
+    "Gelsenkirchen": ["gelsenkirchen"],
+    "Mönchengladbach": ["moenchengladbach"],
+    "Krefeld": ["krefeld"],
+    "Oberhausen": ["oberhausen"],
+    "Chemnitz": ["chemnitz"],
+    "Halle": ["halle an der saale", "halle (saale)"],
+    "Ulm": ["ulm"],
+    "Koblenz": ["koblenz"],
+    "Trier": ["trier"],
+    "Göttingen": ["goettingen"],
+    "Wolfsburg": ["wolfsburg"],
+    "Saarbrücken": ["saarbruecken"],
+    "Bamberg": ["bamberg"],
+    "Schwerin": ["schwerin"],
+    "Cottbus": ["cottbus"],
+    "Jena": ["jena"],
+    "Passau": ["passau"],
+    "Konstanz": ["konstanz"],
+    "Flensburg": ["flensburg"],
+    "Bremerhaven": ["bremerhaven"],
+    "Ingolstadt": ["ingolstadt"],
+    "Fürth": ["fuerth"],
+    "Offenbach": ["offenbach"],
+    "Paderborn": ["paderborn"],
+    "Heilbronn": ["heilbronn"],
+}
+
+# Extra request words that are never a place (used only for city inference / no-match checks).
+_INFERENCE_FILLER = {
+    "toilet", "toilets", "loos", "restroom", "help", "find", "where", "please", "something",
+    "somewhere", "anywhere", "station", "train", "trains", "shop", "shops", "cafe", "park",
+    "the", "and", "for", "you", "your", "our", "not", "but", "all", "was", "are", "can",
+    "gibt", "eine", "einem", "einen", "mein", "keine", "kein", "auch", "noch", "sehr",
+    "germany", "deutschland", "german", "deutsche", "need", "want", "have", "with", "without",
+    "today", "tonight", "morning", "evening", "please", "thanks", "thank", "hello", "hallo",
+    "moin", "servus", "located", "location", "locations", "find", "suche", "brauche", "muss",
+    "mal", "pipi", "pullern", "pinkeln", "kacken", "poop", "pee", "wee", "loo's",
+}
+_INFERENCE_FILLER |= {
+    "old", "town", "central", "gate", "gates", "tor", "cathedral", "dom's", "altstadt's", "zoo's",
+    "changing", "accessible", "access", "kostenlose", "kostenlosen", "kostenloser", "kostenloses",
+    "barrierefreie", "barrierefreien", "barrierefreier", "barrierefreies", "öffentliche", "saubere",
+    "vom", "am", "im", "bei", "beim", "ans", "ins", "zur", "zum", "dem", "den", "des",
+    "emergency", "notfall", "toiletten?", "restrooms", "bath room", "wc's", "women", "men", "kids",
+    "family", "families", "baby's", "stroller", "children", "child", "kind", "kinder",
+}
+_INFERENCE_STOP = {_normalize(w) for w in (STOPWORDS | GENERIC_PLACE_WORDS | _INFERENCE_FILLER)}
+# German adjective endings: "kostenloses" -> "kostenlos", "barrierefreies" -> "barrierefrei".
+_ADJ_SUFFIXES = ("es", "en", "er", "em", "e")
+
+
+def _is_filler(term: str) -> bool:
+    if term in _INFERENCE_STOP:
+        return True
+    return any(term.endswith(sfx) and term[: -len(sfx)] in _INFERENCE_STOP for sfx in _ADJ_SUFFIXES)
+_DISTRICT_NORM = {_normalize(d) for d in DISTRICTS}
+
+
+def detect_uncovered_city(question: str) -> str | None:
+    """Return a German city named in the question that Poopal has no data for, if any."""
+    q = f" {_normalize(question)} "
+    for city, names in UNCOVERED_CITY_ALIASES.items():
+        for name in names:
+            if re.search(rf"(?<![a-z]){re.escape(_normalize(name))}(?![a-z])", q):
+                return city
+    return None
+
+
+def place_terms(question: str) -> list[str]:
+    """Place-like terms in the question (landmarks, streets, districts, 5-digit postal codes)."""
+    terms: list[str] = []
+    for tok in re.findall(r"[a-zA-Z0-9äöüÄÖÜß]+", question):
+        n = _normalize(tok)
+        if tok.isdigit():
+            if len(tok) == 5 and tok not in terms:
+                terms.append(tok)
+            continue
+        if len(n) < 3 or _is_filler(n):
+            continue
+        if n not in terms:
+            terms.append(n)
+    return terms
+
+
+def _term_pattern(term: str) -> re.Pattern[str]:
+    # Whole-word match so "dom" does not match "Dominicusstr." and "bonn" not "Bonner Str.".
+    # Longer terms (6+ chars) may also start a word, so "brandenburg" finds "Brandenburger Tor".
+    end = "" if len(term) >= 6 else "(?![a-z0-9])"
+    return re.compile(rf"(?<![a-z0-9]){re.escape(term)}{end}")
+
+
+def count_term_hits(records: list[dict[str, str]], term: str) -> int:
+    """How many records name this term (whole word) in name, location, district or address."""
+    pat = _term_pattern(term)
+    hits = 0
+    for r in records:
+        text = _searchable(r)
+        if term in _DISTRICT_NORM:
+            text = text + " " + _normalize(r.get("bezirk", ""))
+        if pat.search(text):
+            hits += 1
+    return hits
+
+
+def infer_city(
+    question: str, records_by_city: dict[str, list[dict[str, str]]]
+) -> tuple[str | None, list[str], dict[str, int]]:
+    """Guess the city from place terms when the question names no city.
+
+    Returns (city or None, place terms, {city: matched term count}). city is None when the
+    question has no place terms (general question) or no covered city names any of them.
+    """
+    terms = place_terms(question)
+    if not terms:
+        return None, terms, {}
+    scores: dict[str, tuple[int, int]] = {}
+    for city, records in records_by_city.items():
+        matched = 0
+        hits = 0
+        for term in terms:
+            h = count_term_hits(records, term)
+            if h:
+                matched += 1
+                hits += h
+        if matched:
+            scores[city] = (matched, hits)
+    if not scores:
+        return None, terms, {}
+    # Most distinct terms matched wins; ties go to the city naming them most often,
+    # then to Berlin (the default city) if it is among the tied cities.
+    best_terms = max(s[0] for s in scores.values())
+    top = {c: s for c, s in scores.items() if s[0] == best_terms}
+    best_hits = max(s[1] for s in top.values())
+    winners = [c for c, s in top.items() if s[1] == best_hits]
+    city = "Berlin" if "Berlin" in winners else winners[0]
+    return city, terms, {c: s[0] for c, s in scores.items()}
+
+
+def unmatched_terms(question: str, records: list[dict[str, str]]) -> list[str]:
+    """Place terms from the question that no record in this city names (whole word)."""
+    return [t for t in place_terms(question) if count_term_hits(records, t) == 0]
