@@ -534,9 +534,9 @@ a.dir{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(-
 .head-text h1{font-size:24px}
 }
 .hidden{display:none!important}
-#chatView{min-height:100dvh;background:var(--bg);transition:background .3s;padding:28px 18px 60px}
+#chatView{min-height:100dvh;background:var(--bg);transition:background .3s;padding:12px 18px 60px}
 .chat-shell{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:7vh 0 6px;transition:padding .3s}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:1.5vh 0 6px;transition:padding .3s}
 .hero.compact{padding:6px 0 0}
 .hero .hero-icon{width:64px;height:64px;border-radius:18px;margin-bottom:14px}
 .hero.compact .hero-icon{display:none}
@@ -675,7 +675,7 @@ html,body{overflow-x:clip}
       <div class="examples" id="examples"></div>
     </div>
     <div class="result-actions hidden" id="resultActions"></div>
-    <p class="chat-foot" data-i18n data-en="Poopal answers only from official city open data and shows the exact source rows (“The Receipts”) behind every answer. Unknown details are never guessed." data-de="Poopal antwortet nur aus offiziellen städtischen Open Data und zeigt die genauen Quellzeilen („Die Belege“) hinter jeder Antwort. Unbekannte Angaben werden nie geraten."></p>
+    <p class="chat-foot" data-i18n data-en="Poopal answers only from official city open data and shows the exact source rows (“The Receipts”) behind every answer." data-de="Poopal antwortet nur aus offiziellen städtischen Open Data und zeigt die genauen Quellzeilen („Die Belege“) hinter jeder Antwort."></p>
   </main>
 </div>
 
