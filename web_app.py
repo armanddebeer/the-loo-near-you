@@ -285,7 +285,7 @@ INDEX_HTML = r"""<!doctype html>
 <style>
 :root{--ink:#351b10;--muted:#806d60;--primary:#713b19;--accent:#bb7738;--gold:#e5b671;--bg:#fcf8f2;--paper:#fffdfa;--soft:#f7efe5;--line:#e7d8c8;--shadow:0 10px 38px #4c27152b;--green:#247245;--on:#fff;--radius:19px;--font-ui:Manrope,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-family:var(--font-ui);color:var(--ink)}
 *{box-sizing:border-box}
-body{margin:0;background:#e6e9df;color:var(--ink);font-size:14px;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:14px;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
 body.sneaky{--ink:#f7ecd9;--muted:#b9b6ad;--primary:#e5bd7c;--accent:#b7894d;--gold:#e5bd7c;--bg:#142337;--paper:#111e30;--soft:#1d3046;--line:#3a4651;--shadow:0 12px 38px #06101a66;--green:#8ad6aa;--on:#17202f}
 button,input,select,textarea,summary{font-family:var(--font-ui);font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:9px 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
@@ -297,7 +297,7 @@ button:disabled{opacity:.5;cursor:default}
 .top{position:relative;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 3px 12px #35201010;display:flex;align-items:center;gap:13px;padding:13px 22px;min-height:77px;flex-wrap:wrap;transition:background .3s}
 .brand{display:flex;align-items:center;flex-shrink:0;padding-right:15px;border-right:1px solid var(--line)}
 .brand img{width:164px;height:auto;display:block}
-.sneaky .brand img{filter:brightness(1.7) sepia(.35)}
+.brand img.logo-gold{filter:none}
 .city-wrap{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:13px;padding:5px 9px;background:var(--soft);flex-shrink:0}
 select{background:transparent;border:0;max-width:170px;font-weight:700;outline:none;letter-spacing:-.2px}
 select option{background:var(--paper);color:var(--ink)}
@@ -316,6 +316,10 @@ select option:disabled{color:var(--muted)}
 .lang{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .lang button{border:0;border-radius:0;font-size:12px;font-weight:800;padding:8px 9px}
 .lang button[aria-pressed=true]{background:var(--primary);color:var(--on)}
+.lang-select{border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-weight:800;font-size:12px;padding:8px 10px;cursor:pointer;max-width:none}
+.header-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+#chatHeader.top{background:transparent;border-bottom:0;box-shadow:none}
+#chatHeader .brand{border-right:0;padding-right:0}
 .mode{background:var(--soft);border:1px solid var(--line);padding:8px 12px;font-weight:800;gap:8px}
 .switch{width:35px;height:20px;border-radius:14px;background:#a49a90;padding:3px;display:flex;align-items:center}
 .switch:after{content:'';width:14px;height:14px;border-radius:50%;background:white;transition:transform .28s}
@@ -452,7 +456,7 @@ a.dir{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(-
 .head-text h1{font-size:24px}
 }
 .hidden{display:none!important}
-#chatView{min-height:calc(100dvh - var(--header,77px));background:var(--bg);transition:background .3s;padding:28px 18px 60px}
+#chatView{min-height:100dvh;background:var(--bg);transition:background .3s;padding:28px 18px 60px}
 .chat-shell{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
 .hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:7vh 0 6px;transition:padding .3s}
 .hero.compact{padding:6px 0 0}
@@ -476,8 +480,8 @@ a.dir{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(-
 .msg{display:flex;gap:12px}
 .msg.user{justify-content:flex-end}
 .msg.user .bubble{background:var(--primary);color:var(--on);padding:11px 16px;border-radius:18px 18px 4px 18px;font-size:14px;max-width:80%;line-height:1.45;font-weight:600}
-.avatar-bot{width:38px;height:38px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;flex-shrink:0;overflow:hidden}
-.avatar-bot img{width:32px;height:auto}
+.avatar-bot{width:38px;height:38px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;flex-shrink:0;overflow:hidden;font-size:22px;line-height:1}
+.avatar-bot span{display:block;transform:translateY(1px)}
 .answer-card{flex:1;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);padding:18px}
 .answer-card .md{font-size:13.5px}
 .grounded{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--soft);color:var(--primary);border-radius:999px;padding:6px 11px;font-size:11px;font-weight:800;white-space:nowrap}
@@ -485,7 +489,16 @@ a.dir{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(-
 .open-finder{width:100%;margin-top:14px;padding:14px 18px;border-radius:14px;font-size:15px;font-weight:800}
 .saved{margin-top:8px}
 .saved code{color:var(--primary)}
-.chat-foot{text-align:center;color:var(--muted);font-size:11px;line-height:1.5}
+.chat-foot{text-align:center;color:var(--muted);font-size:11px;line-height:1.5;background:transparent;width:100%;max-width:100%;padding:0 4px;overflow-wrap:anywhere}
+.footer{max-width:100%;overflow-wrap:anywhere}
+/* keep answer content and footers inside narrow screens */
+html,body{overflow-x:clip}
+#chatView,.chat-shell,.thread,.msg,.answer-card,.panel,details.receipt{min-width:0;max-width:100%}
+.answer-card{overflow-wrap:anywhere}
+.receipt-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.saved{overflow-wrap:anywhere;word-break:break-word}
+.saved code{overflow-wrap:anywhere;word-break:break-all}
+@media(max-width:700px){.receipt-table{width:max-content;min-width:100%}.receipt-table th,.receipt-table td{white-space:nowrap}}
 .back-chat{font-weight:800}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .origin-dot{width:14px;height:14px;border-radius:50%;background:#3985e5;border:2px solid #fff;box-shadow:0 0 0 6px #3985e52b}
@@ -496,7 +509,7 @@ a.dir{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(-
 .mapboxgl-ctrl-bottom-right .mapboxgl-ctrl{margin-bottom:36px}
 .leaflet-marker-icon.pp-pin{background:transparent;border:0}
 #mapView{display:block}
-@media(max-width:700px){.hero h1{font-size:28px}.hero-logo{width:160px}.grounded{order:7}.msg .avatar-bot{display:none}.answer-card{padding:14px}}
+@media(max-width:700px){.hero h1{font-size:28px}.hero-logo{width:160px}.grounded{order:7}.answer-card{padding:14px}.header-actions{gap:6px}.lang-select{padding:6px 7px;font-size:11px}#chatHeader.top{flex-wrap:nowrap}.chat-foot{font-size:10.5px}}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
@@ -505,18 +518,14 @@ a.dir{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(-
 <!-- ===== View 1: ChatGPT-style Poopal landing ===== -->
 <div id="chatView">
   <header class="top" id="chatHeader">
-    <div class="brand"><img src="/assets/logo.png" alt="Poopal" onerror="this.onerror=null;this.src='/assets/poopal-logo.png'"></div>
-    <div class="city-wrap"><span data-city-icon role="img" aria-label="City emblem"></span><select data-city-select aria-label="City"></select></div>
-    <span class="grounded"><span class="dot"></span> <span data-i18n data-en="Source-Grounded · Official Data" data-de="Quellengestützt · Offizielle Daten">Source-Grounded · Official Data</span></span>
-    <div style="flex:1"></div>
-    <div class="lang"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="de" aria-pressed="false">DE</button></div>
-    <button data-mode class="mode" role="switch" aria-checked="false"><svg class="icon" aria-hidden="true"><use href="#i-mask"/></svg><span>Sneaky Mode</span><span class="switch"></span></button>
+    <div class="brand"><img data-logo src="/assets/logo.png" alt="Poopal" onerror="this.onerror=null;this.src='/assets/poopal-logo.png'"></div>
+    <div class="header-actions">
+      <select class="lang-select" data-lang-select aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option></select>
+      <button data-mode class="mode" role="switch" aria-checked="false"><svg class="icon" aria-hidden="true"><use href="#i-mask"/></svg><span>Sneaky Mode</span><span class="switch"></span></button>
+    </div>
   </header>
   <main class="chat-shell" style="margin-top:22px">
     <section class="hero" id="chatHero">
-      <img class="hero-logo" src="/assets/logo.png" alt="Poopal" onerror="this.onerror=null;this.src='/assets/poopal-logo.png'">
-      <div class="eyebrow" id="heroEyebrow"></div>
-      <div class="hero-icon" id="heroIcon"></div>
       <h1 id="heroTitle">Gotta go? We got you.</h1>
       <p id="heroSub"></p>
     </section>
@@ -524,10 +533,9 @@ a.dir{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(-
     <form class="composer" id="searchForm">
       <svg class="icon" aria-hidden="true" style="color:var(--muted)"><use href="#i-search"/></svg>
       <input id="question" aria-label="Ask Poopal" autocomplete="off" maxlength="500">
-      <button type="submit" class="primary"><span id="sendLabel">Find</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button type="submit" class="primary"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg> <span id="sendLabel">Ask</span></button>
     </form>
     <div class="chat-tools">
-      <div class="filters" id="filters"></div>
       <div class="examples" id="examples"></div>
     </div>
     <p class="chat-foot" data-i18n data-en="Poopal answers only from official city open data and shows the exact source rows (“The Receipts”) behind every answer. Unknown details are never guessed." data-de="Poopal antwortet nur aus offiziellen städtischen Open Data und zeigt die genauen Quellzeilen („Die Belege“) hinter jeder Antwort. Unbekannte Angaben werden nie geraten."></p>
@@ -537,12 +545,12 @@ a.dir{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(-
 <!-- ===== View 2: Poop Finder interactive map ===== -->
 <div id="mapView" class="hidden">
   <header class="top" id="header">
-    <div class="brand"><img src="/assets/logo.png" alt="Poopal" onerror="this.onerror=null;this.src='/assets/poopal-logo.png'"></div>
+    <div class="brand"><img data-logo src="/assets/logo.png" alt="Poopal" onerror="this.onerror=null;this.src='/assets/poopal-logo.png'"></div>
     <div class="city-wrap"><span data-city-icon role="img" aria-label="City emblem"></span><select data-city-select aria-label="City"></select></div>
-    <span class="grounded"><span class="dot"></span> Poop Finder</span>
-    <div class="filters" id="mapFiltersNote" style="flex:1"></div>
-    <div class="lang"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="de" aria-pressed="false">DE</button></div>
-    <button data-mode class="mode" role="switch" aria-checked="false"><svg class="icon" aria-hidden="true"><use href="#i-mask"/></svg><span>Sneaky Mode</span><span class="switch"></span></button>
+    <div class="header-actions">
+      <select class="lang-select" data-lang-select aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option></select>
+      <button data-mode class="mode" role="switch" aria-checked="false"><svg class="icon" aria-hidden="true"><use href="#i-mask"/></svg><span>Sneaky Mode</span><span class="switch"></span></button>
+    </div>
   </header>
   <main class="layout" id="layout">
     <div class="map" id="map"><div id="fallback"></div><div id="realMap"></div><div class="map-note" id="mapNote"></div>
@@ -761,13 +769,13 @@ function renderHeader() {
   document.querySelectorAll("[data-city-select]").forEach(renderCityOptions);
   document.querySelectorAll("[data-city-icon]").forEach(renderEmblem);
   document.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-checked", state.sneaky));
-  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === state.lang));
+  document.querySelectorAll("[data-lang-select]").forEach((sel) => { sel.value = state.lang; });
+  const logoSrc = state.sneaky ? "/assets/logo-gold.png" : "/assets/logo.png";
+  document.querySelectorAll("img[data-logo]").forEach((img) => { if (!img.getAttribute("src").endsWith(logoSrc)) img.setAttribute("src", logoSrc); });
   $("question").placeholder = state.sneaky
     ? t("Find a discreet hotel lobby…", "Diskrete Hotellobby finden…")
     : t(`Free loo near ${cityRow()[4] || cityLabel()}…`, `Kostenloses WC nahe ${cityRow()[4] || cityLabel()}…`);
-  $("sendLabel").textContent = t("Find", "Finden");
-  $("filters").innerHTML = FILTERS.map(([k, ic, en, de]) =>
-    `<button class="chip" data-filter="${k}" aria-pressed="${state.filters.has(k)}">${icon(ic)}${t(en, de)}</button>`).join("");
+  $("sendLabel").textContent = t("Ask", "Fragen");
   $("examples").innerHTML = EXAMPLES.map(([en, de, sn], i) =>
     `<button class="chip" data-example="${i}">${sn ? icon("mask") : icon("search")}${esc(t(en, de))}</button>`).join("");
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.en, el.dataset.de); });
@@ -813,7 +821,7 @@ function receiptsBlock(records, contextText) {
       <td>${esc(isHotel(r) ? t("Hotel lobby", "Hotellobby") : t("City of Berlin", "Stadt Berlin"))}</td></tr>`).join("");
   return `<details class="receipt" id="receipts"><summary>${icon("receipt")} ${state.sneaky ? t("Classified files · The Receipts", "Geheimakte · Die Belege") : t("The Receipts · Source evidence", "Die Belege · Quelldaten")} <span class="pill">${(records || []).length}</span></summary>
     <p class="tiny" style="margin-top:8px">${t("Exact source rows sent to the AI model as context. Nothing else was used.", "Genau diese Quellzeilen wurden dem KI-Modell als Kontext gegeben. Sonst wurde nichts verwendet.")}</p>
-    <div style="overflow-x:auto"><table class="receipt-table"><thead><tr><th>#</th><th>ID</th><th>${t("Location", "Ort")}</th><th>${t("District", "Bezirk")}</th><th>${t("Fee", "Gebühr")}</th><th>${t("Hours", "Zeiten")}</th><th>${t("Wheelchair", "Barrierefrei")}</th><th>${t("Changing", "Wickeltisch")}</th><th>${t("Source", "Quelle")}</th></tr></thead>
+    <div class="receipt-scroll"><table class="receipt-table"><thead><tr><th>#</th><th>ID</th><th>${t("Location", "Ort")}</th><th>${t("District", "Bezirk")}</th><th>${t("Fee", "Gebühr")}</th><th>${t("Hours", "Zeiten")}</th><th>${t("Wheelchair", "Barrierefrei")}</th><th>${t("Changing", "Wickeltisch")}</th><th>${t("Source", "Quelle")}</th></tr></thead>
     <tbody>${rows || `<tr><td colspan="9">${t("No matching records in the source dataset.", "Keine passenden Einträge im Quelldatensatz.")}</td></tr>`}</tbody></table></div>
     <details style="margin-top:8px"><summary class="tiny">${t("Show exact evidence text", "Exakten Belegtext anzeigen")}</summary><pre>${esc(contextText || "")}</pre></details></details>`;
 }
@@ -824,8 +832,6 @@ function renderChat() {
   const thread = $("chatThread");
   const hasAnswer = !!(state.result || state.error || state.loading);
   hero.classList.toggle("compact", hasAnswer);
-  $("heroEyebrow").innerHTML = icon(state.sneaky ? "mask" : "pin") + " " + (state.sneaky ? t("CLASSIFIED · MISSION 00-LOO", "GEHEIM · MISSION 00-LOO") : t("THE LOO NEAR YOU · GERMAN CITIES", "DEIN WC IN DER NÄHE · DEUTSCHE STÄDTE"));
-  $("heroIcon").innerHTML = icon(state.sneaky ? "bell" : "toilet", "big");
   $("heroTitle").textContent = state.sneaky ? t("Discreet throne access", "Diskreter Thronzugang") : t("Gotta go? We got you.", "Du musst mal? Wir helfen dir.");
   $("heroSub").textContent = state.sneaky
     ? t("Hotel lobbies · Sit on a throne. Access is never guaranteed — be discreet and polite.", "Hotellobbys · Thron statt Stress. Zugang nie garantiert — diskret und höflich bleiben.")
@@ -835,7 +841,7 @@ function renderChat() {
   thread.classList.remove("hidden");
   const asked = state.result ? state.result.question : buildQuestion();
   let html = `<div class="msg user"><div class="bubble">${esc(asked)}</div></div>`;
-  html += `<div class="msg bot"><div class="avatar-bot"><img src="/assets/logo.png" alt="" onerror="this.src='/assets/poopal-logo.png'"></div><div class="answer-card">`;
+  html += `<div class="msg bot"><div class="avatar-bot" role="img" aria-label="Poopal"><span>💩</span></div><div class="answer-card">`;
   if (state.loading) {
     html += `<p class="muted"><span class="spinner"></span>${t("Checking the official source data and asking the model…", "Offizielle Quelldaten werden geprüft und das Modell gefragt…")}</p>`;
   } else if (state.error) {
@@ -1196,16 +1202,6 @@ function toast(s) { const el = $("toast"); el.textContent = s; el.classList.add(
 /* ---------- events ---------- */
 function wire() {
   $("searchForm").addEventListener("submit", (e) => { e.preventDefault(); ask($("question").value); });
-  $("filters").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-filter]"); if (!b) return;
-    const k = b.dataset.filter;
-    if (k === "open") { toast(t("“Open now” isn’t in the source data — check the listed opening hours.", "„Jetzt offen“ steht nicht in den Quelldaten — siehe Öffnungszeiten.")); return; }
-    state.filters.has(k) ? state.filters.delete(k) : state.filters.add(k);
-    state.question = $("question").value.trim();
-    renderHeader();
-    if (state.view === "map") { renderPanel(); updateMap(true); }
-    else if (state.question || state.result) ask(state.question);
-  });
   $("examples").addEventListener("click", (e) => {
     const b = e.target.closest("[data-example]"); if (!b) return;
     const ex = EXAMPLES[Number(b.dataset.example)];
@@ -1214,7 +1210,7 @@ function wire() {
     ask(t(ex[0], ex[1]));
   });
   document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => setSneaky(!state.sneaky)));
-  document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => { state.lang = b.dataset.lang; if (state.view === "map") { renderHeader(); renderPanel(); updateMap(false); } else renderChat(); }));
+  document.querySelectorAll("[data-lang-select]").forEach((sel) => sel.addEventListener("change", () => { state.lang = sel.value === "de" ? "de" : "en"; if (state.view === "map") { renderHeader(); renderPanel(); updateMap(false); } else renderChat(); }));
   document.querySelectorAll("[data-city-select]").forEach((s) => s.addEventListener("change", (e) => {
     state.city = e.target.value; state.origin = null;
     if (!cityCovered()) toast(t(`${cityLabel()}: no official dataset loaded yet.`, `${cityLabel()}: noch kein offizieller Datensatz geladen.`));
