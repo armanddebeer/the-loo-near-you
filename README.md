@@ -49,7 +49,9 @@ the-loo-near-you/
 ├── llm_client.py           # OpenAI gpt-4o-mini call + output format check
 ├── output_writer.py        # Save Markdown guide + source evidence to output/
 ├── assets/
-│   └── poopal-logo.png     # Poopal brand logo
+│   ├── poopal-logo.png     # Poopal brand logo
+│   ├── logo.png            # Ha's cropped Poopal logo (web UI)
+│   └── emblems/            # 38 German city coats of arms (Wikimedia Commons)
 ├── data/
 │   ├── berlin_toilets.csv  # 537 official City of Berlin public toilets
 │   └── berlin_hotels.csv   # 5 real Berlin hotels for Sneaky Mode
@@ -89,6 +91,12 @@ Run the local web app (no extra installs needed), then open http://localhost:800
 python web_app.py
 ```
 Use the **Sneaky Mode** toggle in the top-right to add the 5 hotel lobbies from `data/berlin_hotels.csv` to the source evidence.
+
+The web app has two views, styled with Ha's Poopal design guidelines (`assets/logo.png`, `assets/emblems/`):
+1. **Chat** — a ChatGPT-style landing page: ask a question, get the grounded AI recommendation, the matching cards, and **The Receipts**.
+2. **Poop Finder** — click **Open in Poop Finder →** to open the interactive map, zoomed to the exact matched toilets and hotels (gold pins for Sneaky Mode hotel lobbies), with **← Back to Chat** and a *Matched results / All loaded locations* switch.
+
+The map uses **Mapbox GL JS** when a public `MAPBOX_ACCESS_TOKEN=pk...` is set in `.env`; otherwise it falls back automatically to **Leaflet + OpenStreetMap**.
 
 Verify all 4 error-handling cases (missing file, empty source, failed LLM call, output format mismatch):
 ```bash

@@ -108,6 +108,16 @@ def is_hotel(record: dict[str, str]) -> bool:
     return record.get("record_type") == HOTEL_TYPE
 
 
+def record_coordinates(record: dict[str, str]) -> tuple[float | None, float | None]:
+    """Return (lat, lon) for a toilet or hotel row, or (None, None) if missing."""
+    try:
+        lat = float(str(record.get("lat", "")).replace(",", "."))
+        lon = float(str(record.get("lon", "")).replace(",", "."))
+    except ValueError:
+        return None, None
+    return lat, lon
+
+
 def inspect_source(records: list[dict[str, str]]) -> dict[str, object]:
     """Return summary stats so the user can inspect the loaded source."""
     hotel_count = sum(1 for r in records if is_hotel(r))
