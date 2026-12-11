@@ -286,7 +286,7 @@ INDEX_HTML = r"""<!doctype html>
 :root{--ink:#351b10;--muted:#806d60;--primary:#713b19;--accent:#bb7738;--gold:#e5b671;--bg:#fcf8f2;--paper:#fffdfa;--soft:#f7efe5;--line:#e7d8c8;--shadow:0 10px 38px #4c27152b;--green:#247245;--on:#fff;--radius:19px;--font-ui:Manrope,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-family:var(--font-ui);color:var(--ink)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-size:14px;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
-body.sneaky{--ink:#f7ecd9;--muted:#b9b6ad;--primary:#e5bd7c;--accent:#b7894d;--gold:#e5bd7c;--bg:#142337;--paper:#111e30;--soft:#1d3046;--line:#3a4651;--shadow:0 12px 38px #06101a66;--green:#8ad6aa;--on:#17202f}
+body.sneaky .top{--ink:#f7ecd9;--muted:#b9b6ad;--primary:#e5bd7c;--accent:#b7894d;--gold:#e5bd7c;--bg:#142337;--paper:#111e30;--soft:#1d3046;--line:#3a4651;--shadow:0 12px 38px #06101a66;--green:#8ad6aa;--on:#17202f}
 button,input,select,textarea,summary{font-family:var(--font-ui);font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:9px 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
 button:hover{border-color:var(--accent);background:var(--soft)}
@@ -323,6 +323,9 @@ select option:disabled{color:var(--muted)}
 .brand[data-home]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .header-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
 #chatHeader.top{background:transparent;border-bottom:0;box-shadow:none}
+body.sneaky .top,body.sneaky #chatHeader.top{background:#142337;color:#f7ecd9;border-bottom:1px solid #3a4651;box-shadow:0 3px 12px #06101a55}
+body.sneaky .top .mode,body.sneaky .top .lang-select{background-color:#1d3046;border-color:#3a4651;color:#f7ecd9}
+body.sneaky .top .city-wrap{background:#1d3046;border-color:#3a4651;color:#f7ecd9}
 #chatHeader .brand{border-right:0;padding-right:0}
 .mode{background:var(--soft);border:1px solid var(--line);padding:8px 12px;font-weight:800;gap:8px}
 .switch{width:35px;height:20px;border-radius:14px;background:#a49a90;padding:3px;display:flex;align-items:center}
@@ -515,12 +518,12 @@ a.dir{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(-
 .carousel-btn:disabled{opacity:.35;cursor:default}
 .carousel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;max-width:100%}
 .carousel:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
-.slide-card{flex:0 0 262px;max-width:86%;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;text-align:left;white-space:normal;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--paper);box-shadow:0 2px 8px #4c27150a;transition:border-color .15s,transform .15s}
+.slide-card{flex:0 0 232px;max-width:82%;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;text-align:left;white-space:normal;padding:12px 13px;border:1px solid var(--line);border-radius:15px;background:var(--paper);box-shadow:0 2px 8px #4c27150a;transition:border-color .15s,transform .15s}
 .slide-card:hover,.slide-card:focus-visible{border-color:var(--accent);transform:translateY(-1px)}
 .slide-card.hotel{border-color:#b7894d88;background:linear-gradient(140deg,#b7894d14,var(--paper))}
-.slide-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.slide-top{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-bottom:-2px}
 .slide-top .tile{width:36px;height:36px;border-radius:10px}
-.slide-id{font-size:10.5px;font-weight:800;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px;background:var(--soft)}
+.slide-id{font-size:9.5px;font-weight:600;letter-spacing:.3px;color:var(--muted);opacity:.75}
 .slide-card h3{font-size:13.5px;font-weight:800;line-height:1.3;margin:0;overflow-wrap:anywhere}
 .slide-card .sub{font-size:11px;color:var(--muted);display:flex;gap:4px;align-items:flex-start;line-height:1.4}
 .slide-card .sub .icon{width:13px;height:13px;margin-top:1px;flex-shrink:0}
@@ -930,9 +933,9 @@ function splitSections(md) {
 function slideCard(r, i) {
   const hotel = isHotel(r);
   return `<button class="slide-card ${hotel ? "hotel" : ""}" data-open-map="${esc(r.id)}" data-slide="${i}" aria-label="${esc(recName(r))} — ${t("open on map", "auf der Karte öffnen")}">
-    <div class="slide-top"><div class="tile">${icon(hotel ? "bell" : "toilet", "big")}</div><span class="slide-id">[ID ${esc(r.id || "?")}]</span></div>
+    <div class="slide-top"><span class="slide-id">ID ${esc(r.id || "?")}</span></div>
     <h3>${esc(recName(r))}</h3>
-    <div class="sub">${icon("pin")}<span>${hotel && r.standort ? esc(r.standort) + " · " : ""}${esc(r.bezirk || "")}${r.bezirk ? ", " : ""}${esc(r.city || "Berlin")}</span></div>
+    <div class="sub"><span>${hotel && r.standort ? esc(r.standort) + " · " : ""}${esc(r.bezirk || "")}${r.bezirk ? ", " : ""}${esc(r.city || "Berlin")}</span></div>
     <div class="badges">${recordBadges(r)}</div>
     ${hotel ? "" : `<div class="slide-meta">${icon("clock")}<span>${esc(hoursText(r))}</span></div>`}
     <div class="slide-cta"><span>${t("Open on map", "Auf der Karte öffnen")}</span><span aria-hidden="true">→</span></div>
@@ -1036,8 +1039,9 @@ function renderResultActions(show) {
   const box = $("resultActions");
   $("searchForm").classList.toggle("hidden", show);
   document.querySelector(".chat-tools").classList.toggle("hidden", show);
-  box.classList.toggle("hidden", !show);
-  if (!show) { box.innerHTML = ""; return; }
+  const showActions = show && !state.loading;
+  box.classList.toggle("hidden", !showActions);
+  if (!showActions) { box.innerHTML = ""; return; }
   box.innerHTML = `${state.result ? `<button class="primary" id="openFinderBottom">${icon("pin")} ${t("Open in Poop Finder →", "Im Poop Finder öffnen →")}</button>` : ""}
     <button class="ask-again" id="askAgain">${icon("spark")} ${t("Ask again", "Neu fragen")}</button>`;
 }
@@ -1053,7 +1057,8 @@ function renderChat() {
     ? t("Hotel lobbies · Sit on a throne. Access is never guaranteed — be discreet and polite.", "Hotellobbys · Thron statt Stress. Zugang nie garantiert — diskret und höflich bleiben.")
     : t("Ask Poopal for a loo in a German city. Every answer shows its receipts.", "Frag Poopal nach einem WC in einer deutschen Stadt. Jede Antwort zeigt ihre Belege.");
 
-  renderResultActions(hasAnswer && !state.loading);
+  // Hide the search bar and suggestion chips while searching and on results; show them again on the landing page or after an error so the user can retry.
+  renderResultActions(hasAnswer && !state.error);
   if (!hasAnswer) { thread.innerHTML = ""; thread.classList.add("hidden"); return; }
   thread.classList.remove("hidden");
   const asked = state.result ? state.result.question : buildQuestion();
@@ -1157,10 +1162,9 @@ function detailPanel(r) {
   const hotel = isHotel(r);
   const dir = hasCoords(r) ? `<a class="dir" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${r.lat_num}%2C${r.lon_num}">${icon("arrow")} ${t("Open directions", "Route öffnen")}</a>` : "";
   return `<div class="panel-inner mode-flash"><div class="eyebrow">${icon("pin")} ${t("LOCATION DETAILS", "ORTSDETAILS")}</div>
-    <div class="head-row"><div class="hero-icon">${icon(hotel ? "bell" : "toilet", "big")}</div>
+    <div class="head-row">
     <div class="head-text"><h1>${esc(recName(r))}</h1><p>[ID ${esc(r.id || "?")}] · ${hotel ? t("Sneaky Mode — Hotel Lobby", "Sneaky-Modus — Hotellobby") : esc(r.kategorie || t("Public toilet", "Öffentliches WC"))}</p></div>
     <button id="closeDetail" class="close" aria-label="${t("Close details", "Details schließen")}">${icon("x")}</button></div>
-    <div class="demo-banner" style="margin-top:12px">${icon("camera")} ${t("No verified photos or videos available", "Keine verifizierten Fotos oder Videos")}</div>
     <div class="row" style="margin-top:4px">${icon("pin")} <b style="font-size:12px">${esc(hotel ? r.standort : r.standort)}</b></div>${dir}
     <div class="fact-grid">
       ${fact("clock", t("Opening hours", "Öffnungszeiten"), hoursText(r))}
@@ -1173,7 +1177,6 @@ function detailPanel(r) {
       ${hotel ? fact("spark", t("Lobby tip", "Lobby-Tipp"), r.lobby_tip || "—") : fact("lock", t("Cabins", "Kabinen"), r.kabinen || t("Unknown", "Unbekannt"))}
     </div>
     ${hotel && r.source ? `<p class="tiny">${t("Source", "Quelle")}: <a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary)">${esc(r.source)}</a></p>` : ""}
-    <div class="rating-note demo-banner">${icon("star")} ${t("Not rated — no verified ratings in the source data.", "Keine Bewertung — keine verifizierten Bewertungen in den Quelldaten.")}</div>
     <button class="full" id="backList">${icon("arrow")} ${t("Back to results", "Zurück zur Übersicht")}</button>
     <div class="footer">${t("Unknown attributes are not inferred. Straight-line distance is not walking distance.", "Unbekannte Angaben werden nicht geschätzt. Luftlinie ist keine Gehdistanz.")}</div></div>`;
 }
@@ -1266,8 +1269,8 @@ let lfMap = null, lfLayer = null, lfOrigin = null, tileOk = false;
 
 function pinSVG(r, active) {
   const hotel = isHotel(r);
-  const fill = hotel ? "#E5BD7C" : state.sneaky ? "#182b42" : "#8c4c22";
-  const glyph = hotel ? "#142337" : state.sneaky ? "#e5bd7c" : "#fff8eb";
+  const fill = hotel ? "#E5BD7C" : "#8c4c22";
+  const glyph = hotel ? "#142337" : "#fff8eb";
   const stroke = active ? "#e8b75b" : hotel ? "#142337" : "#fff8e9";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${active ? 52 : 39}" height="${active ? 64 : 49}" viewBox="0 0 42 53" style="filter:drop-shadow(0 3px 4px #40261577);display:block"><path d="M21 2C10 2 3 10 3 21c0 12 18 29 18 29s18-17 18-29C39 10 32 2 21 2z" fill="${fill}" stroke="${stroke}" stroke-width="${active ? 4 : 2.5}"/><svg x="10" y="9" width="22" height="22" viewBox="0 0 24 24" stroke="${glyph}" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-${hotel ? "bell" : "toilet"}"/></svg></svg>`;
 }
