@@ -81,6 +81,23 @@ CITY_ALIASES = {
     "Ahrensburg": ["ahrensburg"],
     "Großhansdorf": ["grosshansdorf", "großhansdorf"],
 }
+# Everyday filler words (EN/DE) that describe the request, never a place: without these,
+# "nearby loos in Frankfurt" searched for a place called "nearby" and found nothing.
+STOPWORDS.update({
+    "nearby", "nearest", "nearer", "closest", "close", "closeby", "here", "now", "right", "currently",
+    "any", "some", "anything", "someone", "get", "can", "could", "would", "should", "looking", "look",
+    "know", "tell", "which", "what", "are", "any", "around", "within", "walking", "distance", "quick",
+    "quickly", "fast", "clean", "cleanest", "nice", "decent", "safe", "helpful", "available", "spot",
+    "spots", "place", "places", "restroom", "washroom", "washrooms", "lavatory", "lavatories", "gents",
+    "ladies", "town", "centre", "center", "downtown", "area", "city", "urgent", "urgently", "need",
+    "needed", "morgen", "heute", "jetzt", "sofort", "schnell", "nächste", "naechste", "nächsten",
+    "naechsten", "nächstes", "naechstes", "nähe", "naehe", "umgebung", "hier", "gerade", "dringend",
+    "öffentliche", "oeffentliche", "öffentlichen", "oeffentlichen", "öffentliches", "oeffentliches",
+    "gute", "guten", "gutes", "beste", "besten", "bestes", "sauber", "saubere", "sauberes", "toilettenanlage",
+    "toilettenanlagen", "toiletter", "wcs", "lokus", "stadt", "innenstadt", "zentrum", "irgendwo",
+    "gebuehr", "gebühr", "frei", "offen", "geöffnet", "geoeffnet", "rollstuhl", "rollstuhlgerecht",
+    "behindertengerecht", "wickelraum", "nachts", "rund", "uhr", "tag", "tage",
+})
 STOPWORDS.update({"main", "muenchen", "koeln", "duesseldorf", "dusseldorf", "grosshansdorf"})
 STOPWORDS.update(a for names in CITY_ALIASES.values() for a in names if " " not in a)
 
@@ -409,6 +426,8 @@ def select_context(
 
     hotels = [r for r in records if is_hotel(r)]
     filtered = [r for r in records if not is_hotel(r)]
+    notes: list[str] = []
+    city_label = next((r.get("city") for r in filtered if r.get("city")), "") or "this city"
 
     if requested_districts:
         filtered = [
@@ -416,31 +435,84 @@ def select_context(
             if any(_normalize(d) in _normalize(r.get("bezirk", "")) for d in requested_districts)
         ]
 
-    if need_free:
-        filtered = [r for r in filtered if r.get("nutzungsentgelt") in ("0", "0.0")]
+    # Need filters (free / wheelchair / baby changing / 24h) only keep rows that explicitly match.
+    # If NO row matches, never answer with an empty list: relax the filter, say so in the evidence
+    # and let the model explain that the data does not confirm the requested property.
+    needs = [
+        (need_free, "free of charge", lambda r: r.get("nutzungsentgelt") in ("0", "0.0")),
+        (need_wheelchair, "wheelchair-accessible", lambda r: r.get("barrierefrei", "").lower() == "ja"),
+        (need_changing, "with a baby changing table", lambda r: r.get("wickeltisch", "").lower() == "ja"),
+        (need_24h, "open 24h", lambda r: "24h" in r.get("oeffnungszeiten", "").lower()),
+    ]
+    for wanted, label, test in needs:
+        if not wanted:
+            continue
+        kept = [r for r in filtered if test(r)]
+        if kept or not filtered:
+            filtered = kept
+        else:
+            notes.append(
+                f"NOTE: none of the {len(filtered)} toilet records for {city_label} is confirmed as {label} "
+                f"in the source data (the field is missing or 'unknown'), so this requirement was NOT applied "
+                f"to the rows below. Say clearly that {label} is not confirmed."
+            )
 
-    if need_wheelchair:
-        filtered = [r for r in filtered if r.get("barrierefrei", "").lower() == "ja"]
-
-    if need_changing:
-        filtered = [r for r in filtered if r.get("wickeltisch", "").lower() == "ja"]
-
-    if need_24h:
-        filtered = [r for r in filtered if "24h" in r.get("oeffnungszeiten", "").lower()]
-
+    generic_query = not place_keywords
     if place_keywords:
         keyword_hits = [
             r for r in filtered
             if any(kw in _searchable(r) for kw in place_keywords)
         ]
-        filtered = keyword_hits
+        if keyword_hits or not filtered:
+            filtered = keyword_hits
+        else:
+            notes.append(
+                f"NOTE: no toilet record in the source data names '{', '.join(place_keywords)}' "
+                f"(many {city_label} rows only have coordinates, not street or landmark names), so these are "
+                f"general {city_label} toilets, NOT confirmed to be near that place. Say this clearly."
+            )
+            generic_query = True
+
+    if generic_query:
+        filtered = rank_general(filtered)
 
     selected = filtered[:max_results]
 
     if hotels:
         selected = pick_hotels(hotels, selected, requested_districts, place_keywords) + selected
 
-    return selected, format_context(selected)
+    context = format_context(selected)
+    if notes and selected:
+        context = "\n".join(notes) + "\n" + context
+    return selected, context
+
+
+def rank_general(records: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Order rows for a general question: best documented first, then closest to the city centre.
+
+    Documented = has a real name/address, opening hours, fee and wheelchair information.
+    Centre = median of the rows' own coordinates. Rows without coordinates go last. Stable.
+    """
+    pts = [c for c in (record_coordinates(r) for r in records) if c[0] is not None]
+    if not pts:
+        return records
+    mid = (sorted(p[0] for p in pts)[len(pts) // 2], sorted(p[1] for p in pts)[len(pts) // 2])
+
+    def key(r: dict[str, str]) -> tuple[int, float]:
+        score = 0
+        if r.get("adresse") or (r.get("standort") and r["standort"].lower() not in ("public toilet", "toilet", "wc")):
+            score += 1
+        if r.get("oeffnungszeiten"):
+            score += 1
+        if r.get("nutzungsentgelt"):
+            score += 1
+        if r.get("barrierefrei"):
+            score += 1
+        c = record_coordinates(r)
+        d = haversine_m(mid, c) if c[0] is not None else float("inf")
+        return (-score, d)
+
+    return sorted(records, key=key)
 
 
 def pick_hotels(

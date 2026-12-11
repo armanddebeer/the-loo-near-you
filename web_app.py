@@ -705,23 +705,14 @@ const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const icon = (n, cls = "") => `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 
-// Ha's city list (Branding/ v3). lat/lon = city centre, used only to centre the map.
+// Cities that have toilet data (Ha's Branding/ v3 list, trimmed to loaded cities). lat/lon = city centre, used only to centre the map.
+// Cities without data (Bonn, Münster, Bremen, ...) are intentionally NOT listed; Ahrensburg and Großhansdorf are added from /api/info.
 const CITIES = [
   ["Berlin","Berlin",52.5200,13.4050,"Alexanderplatz"],["Hamburg","Hamburg",53.5507,9.9920,"Jungfernstieg"],
   ["Munich","München",48.1374,11.5755,"Marienplatz"],["Cologne","Köln",50.9413,6.9583,"Dom"],
   ["Frankfurt","Frankfurt",50.1109,8.6821,"Römer"],["Stuttgart","Stuttgart",48.7785,9.1800,"Schlossplatz"],
   ["Düsseldorf","Düsseldorf",51.2254,6.7763,"Altstadt"],["Leipzig","Leipzig",51.3397,12.3731,"Markt"],
-  ["Dortmund","Dortmund",51.5136,7.4653,""],["Essen","Essen",51.4556,7.0116,""],["Bremen","Bremen",53.0752,8.8078,"Marktplatz"],
-  ["Dresden","Dresden",51.0504,13.7373,"Altmarkt"],["Hanover","Hannover",52.3759,9.7320,"Kröpcke"],
-  ["Nuremberg","Nürnberg",49.4521,11.0767,"Hauptmarkt"],["Duisburg","Duisburg",51.4344,6.7623,""],["Bochum","Bochum",51.4818,7.2162,""],
-  ["Wuppertal","Wuppertal",51.2562,7.1508,""],["Bielefeld","Bielefeld",52.0302,8.5325,""],["Bonn","Bonn",50.7374,7.0982,""],
-  ["Münster","Münster",51.9607,7.6261,""],["Karlsruhe","Karlsruhe",49.0069,8.4037,""],["Mannheim","Mannheim",49.4875,8.4660,""],
-  ["Augsburg","Augsburg",48.3705,10.8978,""],["Wiesbaden","Wiesbaden",50.0782,8.2398,""],["Gelsenkirchen","Gelsenkirchen",51.5177,7.0857,""],
-  ["Mönchengladbach","Mönchengladbach",51.1805,6.4428,""],["Aachen","Aachen",50.7753,6.0839,""],["Braunschweig","Braunschweig",52.2689,10.5268,""],
-  ["Kiel","Kiel",54.3233,10.1228,""],["Chemnitz","Chemnitz",50.8278,12.9214,""],["Halle","Halle",51.4825,11.9698,""],
-  ["Magdeburg","Magdeburg",52.1205,11.6276,""],["Freiburg","Freiburg",47.9990,7.8421,""],["Krefeld","Krefeld",51.3388,6.5853,""],
-  ["Lübeck","Lübeck",53.8655,10.6866,""],["Mainz","Mainz",49.9929,8.2473,""],["Erfurt","Erfurt",50.9848,11.0299,""],
-  ["Rostock","Rostock",54.0924,12.0991,""],
+  ["Dortmund","Dortmund",51.5136,7.4653,""],["Essen","Essen",51.4556,7.0116,""],
 ];
 
 const state = {
@@ -891,10 +882,10 @@ async function ask(question) {
 
 /* ---------- header ---------- */
 function renderCityOptions(selectEl) {
+  // Only cities that actually have data are offered: no "no data yet" rows.
   const covered = state.info.covered_cities || ["Berlin"];
-  selectEl.innerHTML = CITIES.map((c) => {
-    const ok = covered.includes(c[0]);
-    const label = (state.lang === "de" ? c[1] : c[0]) + (ok ? "" : t(" · no data yet", " · noch keine Daten"));
+  selectEl.innerHTML = CITIES.filter((c) => covered.includes(c[0])).map((c) => {
+    const label = state.lang === "de" ? c[1] : c[0];
     return `<option value="${esc(c[0])}" ${c[0] === state.city ? "selected" : ""}>${esc(label)}</option>`;
   }).join("");
 }
