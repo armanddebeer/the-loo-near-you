@@ -27,10 +27,14 @@ from output_writer import save_artifact
 from prompt_builder import build_messages
 from source_loader import (
     DEFAULT_SOURCE,
+    GERMANY_SOURCE,
     SNEAKY_SOURCE,
     SNEAKY_TAG,
+    detect_city,
+    germany_cities,
     inspect_source,
     is_hotel,
+    load_germany,
     load_sneaky_sources,
     load_source,
     record_coordinates,
@@ -42,16 +46,44 @@ PORT = 8000
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ASSETS_DIR = os.path.join(BASE_DIR, "assets")
 
-# Cities that currently have an official dataset loaded in data/.
-CITY_DATASETS = {
-    "Berlin": {"toilets": DEFAULT_SOURCE, "hotels": SNEAKY_SOURCE},
-}
+# Berlin keeps its official city file (+ the Sneaky Mode hotels). Every other city in
+# data/germany_toilets.csv (built by cleanse_dataset.py) is enabled automatically.
+BERLIN_DATASET = {"toilets": DEFAULT_SOURCE, "hotels": SNEAKY_SOURCE}
+_germany_cache: dict[str, Any] = {"mtime": None, "cities": {}}
 
 load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 
 def _abs(path: str) -> str:
     return os.path.join(BASE_DIR, path)
+
+
+def germany_city_info() -> dict[str, dict[str, Any]]:
+    """{city: {count, center}} for the cleansed multi-city CSV (cached until the file changes)."""
+    path = _abs(GERMANY_SOURCE)
+    try:
+        mtime = os.path.getmtime(path)
+    except OSError:
+        return {}
+    if _germany_cache["mtime"] != mtime:
+        _germany_cache["cities"] = germany_cities(path)
+        _germany_cache["mtime"] = mtime
+    return _germany_cache["cities"]
+
+
+def city_datasets() -> dict[str, dict[str, Any]]:
+    """All covered cities -> dataset description (computed from the data, not hard-coded)."""
+    datasets: dict[str, dict[str, Any]] = {"Berlin": dict(BERLIN_DATASET)}
+    for city in germany_city_info():
+        if city != "Berlin":
+            datasets[city] = {"toilets": GERMANY_SOURCE, "hotels": None, "germany_city": city}
+    return datasets
+
+
+def load_city_toilets(city: str, paths: dict[str, Any]) -> list[dict[str, str]]:
+    if paths.get("germany_city"):
+        return load_germany(_abs(paths["toilets"]), paths["germany_city"])
+    return load_source(_abs(paths["toilets"]))
 
 
 def mapbox_token() -> str:
@@ -71,33 +103,41 @@ def public_record(record: dict[str, str], city: str = "Berlin") -> dict[str, Any
 
 def dataset_info() -> dict[str, Any]:
     """Counts and map configuration for the UI."""
-    toilets = load_source(_abs(DEFAULT_SOURCE))
+    datasets = city_datasets()
+    info = germany_city_info()
+    berlin = len(load_source(_abs(DEFAULT_SOURCE)))
     try:
         hotel_count = len(load_source(_abs(SNEAKY_SOURCE)))
     except (FileNotFoundError, ValueError):
         hotel_count = 0
+    city_counts = {"Berlin": berlin}
+    city_counts.update({c: v["count"] for c, v in info.items() if c != "Berlin"})
     return {
-        "toilet_count": len(toilets),
+        "toilet_count": sum(city_counts.values()),
         "hotel_count": hotel_count,
         "model": DEFAULT_MODEL,
         "mapbox_token": mapbox_token(),
         "map_engine": "mapbox" if mapbox_token() else "leaflet",
-        "covered_cities": list(CITY_DATASETS.keys()),
+        "covered_cities": list(datasets.keys()),
+        "city_counts": city_counts,
+        # Computed from each city's pins; the UI uses it for cities missing from CITIES.
+        "city_centers": {c: v["center"] for c, v in info.items() if v.get("center")},
+        "sneaky_cities": ["Berlin"],
     }
 
 
 def list_places(sneaky_mode: bool, city: str = "Berlin") -> dict[str, Any]:
     """All loaded locations for the map's 'All loaded locations' toggle (no LLM call)."""
-    if city not in CITY_DATASETS:
+    datasets = city_datasets()
+    if city not in datasets:
         return {"ok": True, "city": city, "records": [], "covered": False}
-    paths = CITY_DATASETS[city]
-    if sneaky_mode:
+    paths = datasets[city]
+    records = load_city_toilets(city, paths)
+    if sneaky_mode and paths.get("hotels"):
         try:
             records, _ = load_sneaky_sources(_abs(paths["toilets"]), _abs(paths["hotels"]))
         except (FileNotFoundError, ValueError):
-            records = load_source(_abs(paths["toilets"]))
-    else:
-        records = load_source(_abs(paths["toilets"]))
+            pass
     return {
         "ok": True,
         "city": city,
@@ -109,26 +149,33 @@ def list_places(sneaky_mode: bool, city: str = "Berlin") -> dict[str, Any]:
 
 def answer_question(question: str, sneaky_mode: bool, city: str = "Berlin") -> dict[str, Any]:
     """Run the exact grounded pipeline used by app.py."""
-    if city not in CITY_DATASETS:
+    datasets = city_datasets()
+    mentioned = detect_city(question, list(datasets))
+    if mentioned:  # "free loo in Munich" overrides the city picker
+        city = mentioned
+    if city not in datasets:
         raise ValueError(
             f"No official toilet dataset is loaded for {city} yet. "
-            f"Available: {', '.join(CITY_DATASETS)}."
+            f"Available: {', '.join(datasets)}."
         )
-    paths = CITY_DATASETS[city]
+    paths = datasets[city]
     hotels: list[dict[str, str]] = []
-    if sneaky_mode:
+    sneaky_note = ""
+    if sneaky_mode and paths.get("hotels"):
         records, hotels = load_sneaky_sources(_abs(paths["toilets"]), _abs(paths["hotels"]))
         source_name = f"{paths['toilets']} + {paths['hotels']} (Sneaky Mode)"
     else:
-        records = load_source(_abs(paths["toilets"]))
-        source_name = paths["toilets"]
+        records = load_city_toilets(city, paths)
+        source_name = paths["toilets"] + (f" ({city})" if paths.get("germany_city") else "")
+        if sneaky_mode:
+            sneaky_note = f"Sneaky Mode hotel lobbies are only available for Berlin; showing public toilets for {city}."
 
     selected, context_text = select_context(records, question)
     messages = build_messages(
         question=question,
         source_name=source_name,
         context_text=context_text,
-        sneaky_mode=sneaky_mode,
+        sneaky_mode=bool(sneaky_mode and hotels),
     )
     answer = generate_grounded_guide(messages)
     saved_path = save_artifact(
@@ -146,6 +193,7 @@ def answer_question(question: str, sneaky_mode: bool, city: str = "Berlin") -> d
         "question": question,
         "city": city,
         "sneaky_mode": sneaky_mode,
+        "sneaky_note": sneaky_note,
         "source": source_name,
         "model": DEFAULT_MODEL,
         "answer_markdown": answer,
@@ -659,7 +707,7 @@ const CITIES = [
 const state = {
   view: "chat", lang: "en", sneaky: false, city: "Berlin", filters: new Set(),
   question: "", loading: false, error: "", result: null, request: 0,
-  info: {toilet_count: 537, hotel_count: 5, mapbox_token: "", covered_cities: ["Berlin"]},
+  info: {toilet_count: 537, hotel_count: 5, mapbox_token: "", covered_cities: ["Berlin"], city_centers: {}, sneaky_cities: ["Berlin"]},
   places: {}, placesSneaky: null, showAll: false, selected: null, sort: "source",
   picking: false, origin: null, zoom: 1, proof: false, carouselIndex: 0, listLimit: 10,
 };
@@ -751,17 +799,28 @@ async function getJSON(url, options) {
   return data;
 }
 
+// Cities found in the data but missing from Ha's CITIES list get a computed map centre.
+function addDataCities() {
+  const centers = state.info.city_centers || {};
+  (state.info.covered_cities || []).forEach((name) => {
+    if (CITIES.some((c) => c[0] === name)) return;
+    const c = centers[name];
+    if (c) CITIES.push([name, name, c[0], c[1], ""]);
+  });
+}
+
 async function loadInfo() {
   try {
     const d = await getJSON("/api/info");
     state.info = Object.assign(state.info, d);
+    addDataCities();
   } catch (e) { /* keep defaults */ }
 }
 
 async function loadPlaces(sneaky) {
   const key = sneaky ? "sneaky" : "normal";
   if (state.places[key]) return state.places[key];
-  const d = await getJSON("/api/places?sneaky_mode=" + (sneaky ? "true" : "false"));
+  const d = await getJSON("/api/places?sneaky_mode=" + (sneaky ? "true" : "false") + "&city=" + encodeURIComponent(state.city));
   state.places[key] = d.records || [];
   return state.places[key];
 }
@@ -784,8 +843,8 @@ async function ask(question) {
     state.loading = false;
     state.result = null;
     state.error = t(
-      `No official toilet dataset is loaded for ${cityLabel()} yet. Choose a city marked as loaded (currently Berlin).`,
-      `Für ${cityLabel()} ist noch kein offizieller WC-Datensatz geladen. Wähle eine Stadt mit Daten (aktuell Berlin).`);
+      `No official toilet dataset is loaded for ${cityLabel()} yet. Choose a city marked as loaded (${(state.info.covered_cities || []).join(", ")}).`,
+      `Für ${cityLabel()} ist noch kein offizieller WC-Datensatz geladen. Wähle eine Stadt mit Daten (${(state.info.covered_cities || []).join(", ")}).`);
     renderChat();
     return;
   }
@@ -796,6 +855,11 @@ async function ask(question) {
     });
     if (n !== state.request) return;
     state.result = d;
+    if (d.city && d.city !== state.city && CITIES.some((c) => c[0] === d.city)) {
+      state.city = d.city; state.origin = null; state.places = {};
+      document.querySelectorAll("[data-city-select]").forEach(renderCityOptions);
+    }
+    if (d.sneaky_note) toast(d.sneaky_note);
   } catch (e) {
     if (n !== state.request) return;
     state.result = null;
@@ -888,7 +952,7 @@ function receiptsBlock(records, contextText) {
       <td>${esc(r.bezirk || "")}</td><td>${esc(feeText(r))}</td><td>${esc(hoursText(r))}</td>
       <td>${esc(isHotel(r) ? t("Unknown", "Unbekannt") : yn(r.barrierefrei))}</td>
       <td>${esc(isHotel(r) ? t("Unknown", "Unbekannt") : yn(r.wickeltisch))}</td>
-      <td>${esc(isHotel(r) ? t("Hotel lobby", "Hotellobby") : t("City of Berlin", "Stadt Berlin"))}</td></tr>`).join("");
+      <td>${esc(isHotel(r) ? t("Hotel lobby", "Hotellobby") : (r.quelle || t("City of Berlin", "Stadt Berlin")))}</td></tr>`).join("");
   return `<details class="receipt" id="receipts"><summary>${icon("receipt")} ${state.sneaky ? t("Classified files · The Receipts", "Geheimakte · Die Belege") : t("The Receipts · Source evidence", "Die Belege · Quelldaten")} <span class="pill">${(records || []).length}</span></summary>
     <p class="tiny" style="margin-top:8px">${t("Exact source rows sent to the AI model as context. Nothing else was used.", "Genau diese Quellzeilen wurden dem KI-Modell als Kontext gegeben. Sonst wurde nichts verwendet.")}</p>
     <div class="receipt-scroll"><table class="receipt-table"><thead><tr><th>#</th><th>ID</th><th>${t("Location", "Ort")}</th><th>${t("District", "Bezirk")}</th><th>${t("Fee", "Gebühr")}</th><th>${t("Hours", "Zeiten")}</th><th>${t("Wheelchair", "Barrierefrei")}</th><th>${t("Changing", "Wickeltisch")}</th><th>${t("Source", "Quelle")}</th></tr></thead>
@@ -903,7 +967,7 @@ function receiptsTable(records, contextText) {
       <td>${esc(r.bezirk || "")}</td><td>${esc(feeText(r))}</td><td>${esc(hoursText(r))}</td>
       <td>${esc(isHotel(r) ? t("Unknown", "Unbekannt") : yn(r.barrierefrei))}</td>
       <td>${esc(isHotel(r) ? t("Unknown", "Unbekannt") : yn(r.wickeltisch))}</td>
-      <td>${esc(isHotel(r) ? t("Hotel lobby", "Hotellobby") : t("City of Berlin", "Stadt Berlin"))}</td></tr>`).join("");
+      <td>${esc(isHotel(r) ? t("Hotel lobby", "Hotellobby") : (r.quelle || t("City of Berlin", "Stadt Berlin")))}</td></tr>`).join("");
   return `<div class="receipt" id="receipts">
     <p class="tiny" style="margin:0">${t("Exact source rows sent to the AI model as context. Nothing else was used.", "Genau diese Quellzeilen wurden dem KI-Modell als Kontext gegeben. Sonst wurde nichts verwendet.")}</p>
     <div class="receipt-scroll"><table class="receipt-table"><thead><tr><th>#</th><th>ID</th><th>${t("Location", "Ort")}</th><th>${t("District", "Bezirk")}</th><th>${t("Fee", "Gebühr")}</th><th>${t("Hours", "Zeiten")}</th><th>${t("Wheelchair", "Barrierefrei")}</th><th>${t("Changing", "Wickeltisch")}</th><th>${t("Source", "Quelle")}</th></tr></thead>
@@ -1512,10 +1576,15 @@ function wire() {
   });
   document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => setSneaky(!state.sneaky)));
   document.querySelectorAll("[data-lang-select]").forEach((sel) => sel.addEventListener("change", () => { state.lang = sel.value === "de" ? "de" : "en"; if (state.view === "map") { renderHeader(); renderPanel(); updateMap(false); } else renderChat(); }));
-  document.querySelectorAll("[data-city-select]").forEach((s) => s.addEventListener("change", (e) => {
-    state.city = e.target.value; state.origin = null;
+  document.querySelectorAll("[data-city-select]").forEach((s) => s.addEventListener("change", async (e) => {
+    state.city = e.target.value; state.origin = null; state.places = {};
+    if (state.result && state.result.city !== state.city) { state.result = null; state.showAll = true; state.selected = null; }
     if (!cityCovered()) toast(t(`${cityLabel()}: no official dataset loaded yet.`, `${cityLabel()}: noch kein offizieller Datensatz geladen.`));
-    if (state.view === "map") { renderHeader(); renderPanel(); updateMap(true); } else renderChat();
+    if (state.view === "map") {
+      renderHeader();
+      if (cityCovered()) { try { await loadPlaces(state.sneaky); } catch (err) { toast(err.message); } }
+      renderPanel(); updateMap(true);
+    } else renderChat();
   }));
   $("chatThread").addEventListener("click", (e) => {
     if (e.target.closest("#openFinder")) { openFinder(); return; }

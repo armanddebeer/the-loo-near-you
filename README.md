@@ -44,7 +44,8 @@ the-loo-near-you/
 ├── README.md
 ├── app.py                  # Main CLI entry point + 4-case error handling
 ├── web_app.py              # Local web UI (stdlib http.server) at http://localhost:8000
-├── source_loader.py        # Load, clean, inspect, and filter city CSVs
+├── source_loader.py        # Load, clean, inspect, and filter city CSVs (Berlin + multi-city Germany)
+├── cleanse_dataset.py      # Cleanses data/raw/*.csv -> data/germany_toilets.csv (+ report)
 ├── prompt_builder.py       # Strict source-grounded prompt template
 ├── llm_client.py           # OpenAI gpt-4o-mini call + output format check
 ├── output_writer.py        # Save Markdown guide + source evidence to output/
@@ -54,12 +55,30 @@ the-loo-near-you/
 │   └── emblems/            # 38 German city coats of arms (Wikimedia Commons)
 ├── data/
 │   ├── berlin_toilets.csv  # 537 official City of Berlin public toilets
+│   ├── germany_toilets.csv # 2,444 cleansed public toilets in 12 German cities
+│   ├── germany_toilets_cleansing_report.md  # before/after cleansing metrics
+│   ├── raw/germany_public_toilets_v5.csv    # untouched raw export (input of cleanse_dataset.py)
 │   └── berlin_hotels.csv   # 5 real Berlin hotels for Sneaky Mode
 ├── output/                 # Saved generated restroom guides
 ├── requirements.txt
 ├── .env.example
 └── .gitignore
 ```
+
+## Multi-city dataset (Germany)
+
+`data/germany_toilets.csv` covers Hamburg, Berlin, Munich, Frankfurt, Stuttgart, Cologne,
+Dortmund, Düsseldorf, Leipzig, Essen, Ahrensburg and Großhansdorf. It is produced from the raw
+export by `python cleanse_dataset.py`, which: parses multi-line quoted fields safely, collapses
+newlines/tabs/HTML/extra spaces, maps city names to the picker's spelling (München → Munich),
+normalises yes/no columns to `yes` / `no` / `unknown`, normalises `fee_eur` (`0`, `0.50`, `1.00`,
+`unknown`) and reconciles `fee_required`, validates coordinates against Germany's bounding box,
+and drops unusable rows and duplicates. Metrics are written to
+`data/germany_toilets_cleansing_report.md`. The web app enables every city found in the file
+automatically (and computes the map centre for cities not in the picker's list); Berlin keeps its
+official file and Sneaky Mode (hotel lobbies are Berlin-only). Asking about a city by name
+("free loo in Munich") switches the city automatically. Re-run `python cleanse_dataset.py` after
+replacing the raw file; no restart of the code is needed except the server itself.
 
 ## Setup Instructions
 

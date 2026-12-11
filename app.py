@@ -11,9 +11,13 @@ from output_writer import save_artifact
 from prompt_builder import build_messages
 from source_loader import (
     DEFAULT_SOURCE,
+    GERMANY_SOURCE,
     SNEAKY_SOURCE,
+    detect_city,
+    germany_cities,
     inspect_source,
     is_hotel,
+    load_germany,
     load_sneaky_sources,
     load_source,
     select_context,
@@ -64,15 +68,29 @@ def main() -> None:
     print("=" * 60)
     print("  THE LOO NEAR YOU — Source-Grounded Berlin Toilet Finder")
     print("=" * 60)
-    print("Grounded in official City of Berlin Open Data (zero fake loos).\n")
+    print("Grounded in official Berlin Open Data + the cleansed multi-city German dataset (zero fake loos).\n")
 
-    sneaky_choice = input("Enable Sneaky Mode (hotel lobbies)? [y/N]: ").strip().lower()
+    covered = ["Berlin"] + [c for c in germany_cities(GERMANY_SOURCE) if c != "Berlin"]
+    print(f"Cities with data: {', '.join(covered)}")
+    city_input = input("City [Berlin]: ").strip() or "Berlin"
+    city = detect_city(city_input, covered)
+    if not city:
+        print(f"\n[Error] No dataset for '{city_input}'. Available: {', '.join(covered)}.")
+        sys.exit(1)
+
+    sneaky_choice = input("Enable Sneaky Mode (hotel lobbies, Berlin only)? [y/N]: ").strip().lower()
     sneaky_mode = sneaky_choice == "y"
+    if sneaky_mode and city != "Berlin":
+        print("Sneaky Mode hotel lobbies exist for Berlin only; continuing without them.")
+        sneaky_mode = False
     source_path = DEFAULT_SOURCE
     hotels: list = []
 
     try:
-        if sneaky_mode:
+        if city != "Berlin":
+            records = load_germany(GERMANY_SOURCE, city)
+            source_path = f"{GERMANY_SOURCE} ({city})"
+        elif sneaky_mode:
             records, hotels = load_sneaky_sources(DEFAULT_SOURCE, SNEAKY_SOURCE)
             source_path = f"{DEFAULT_SOURCE} + {SNEAKY_SOURCE} (Sneaky Mode)"
         else:

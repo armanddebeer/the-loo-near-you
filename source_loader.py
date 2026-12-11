@@ -37,6 +37,7 @@ GENERIC_PLACE_WORDS = {
 }
 
 DEFAULT_SOURCE = "data/berlin_toilets.csv"
+GERMANY_SOURCE = "data/germany_toilets.csv"  # cleansed by cleanse_dataset.py
 SNEAKY_SOURCE = "data/berlin_hotels.csv"
 SNEAKY_TAG = "[SNEAKY MODE — Hotel Lobby]"
 HOTEL_TYPE = "hotel_lobby"
@@ -58,6 +59,129 @@ STOPWORDS = {
     "ich", "wir", "sie", "ist", "sind", "auf", "mit", "von", "zur", "zum",
     "toilette", "toiletten", "klo", "wc",
 }
+
+
+# City spellings people type (English / German / ASCII) -> canonical city key used
+# by the city picker and by data/germany_toilets.csv.
+CITY_ALIASES = {
+    "Berlin": ["berlin"],
+    "Hamburg": ["hamburg"],
+    "Munich": ["munich", "muenchen", "münchen"],
+    "Cologne": ["cologne", "koeln", "köln"],
+    "Frankfurt": ["frankfurt", "frankfurt am main"],
+    "Stuttgart": ["stuttgart"],
+    "Dortmund": ["dortmund"],
+    "Düsseldorf": ["duesseldorf", "düsseldorf", "dusseldorf"],
+    "Leipzig": ["leipzig"],
+    "Essen": ["essen"],
+    "Ahrensburg": ["ahrensburg"],
+    "Großhansdorf": ["grosshansdorf", "großhansdorf"],
+}
+STOPWORDS.update({"main", "muenchen", "koeln", "duesseldorf", "dusseldorf", "grosshansdorf"})
+STOPWORDS.update(a for names in CITY_ALIASES.values() for a in names if " " not in a)
+
+
+def detect_city(question: str, cities: list[str]) -> str | None:
+    """Return the covered city named in the question (e.g. 'loo in Munich'), if any."""
+    q = f" {_normalize(question)} "
+    best: tuple[int, str] | None = None
+    for city in cities:
+        if city == "Essen":  # also a German verb: only the capitalised city name counts
+            if re.search(r"\bEssen\b", question) and (best is None or best[0] < 5):
+                best = (5, city)
+            continue
+        names = set(CITY_ALIASES.get(city, [])) | {city.lower()}
+        for name in names:
+            n = _normalize(name)
+            if re.search(rf"(?<![a-z]){re.escape(n)}(?![a-z])", q):
+                if best is None or len(n) > best[0]:
+                    best = (len(n), city)
+    return best[1] if best else None
+
+
+def _yn_legacy(value: str) -> str:
+    return {"yes": "ja", "no": "nein"}.get((value or "").lower(), "")
+
+
+def load_germany(filepath: str = GERMANY_SOURCE, city: str | None = None) -> list[dict[str, str]]:
+    """Load the cleansed multi-city CSV, mapped to the field names the app already uses.
+
+    Cleansed column        -> app field
+    name                   -> standort (display name)      street -> adresse
+    district               -> bezirk                       fee_eur -> nutzungsentgelt
+    wheelchair_accessible  -> barrierefrei (ja/nein)       baby_changing -> wickeltisch
+    opening_hours          -> oeffnungszeiten              operator -> betreiber
+    latitude/longitude     -> lat/lon                      toilet_type -> kategorie
+    """
+    if not os.path.exists(filepath):
+        raise FileNotFoundError(
+            f"Source file not found: '{filepath}'. "
+            "Run `python cleanse_dataset.py` to build it from data/raw/."
+        )
+    records: list[dict[str, str]] = []
+    with open(filepath, mode="r", encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        if not reader.fieldnames:
+            raise ValueError(f"Source file '{filepath}' contains no usable headers or text.")
+        for row in reader:
+            if city and row.get("city") != city:
+                continue
+            fee = row.get("fee_eur", "")
+            street = row.get("street", "")
+            if row.get("postal_code") and street:
+                street = f"{street}, {row['postal_code']}"
+            records.append({
+                "id": row.get("id", ""),
+                "city": row.get("city", ""),
+                "standort": row.get("name") or row.get("street", ""),
+                "adresse": street if street != row.get("name") else "",
+                "bezirk": row.get("district", ""),
+                "nutzungsentgelt": "" if fee == "unknown" else fee,
+                "barrierefrei": _yn_legacy(row.get("wheelchair_accessible", "")),
+                "wickeltisch": _yn_legacy(row.get("baby_changing", "")),
+                "oeffnungszeiten": row.get("opening_hours", ""),
+                "betreiber": row.get("operator", ""),
+                "kabinen": "",
+                "kategorie": row.get("toilet_type", ""),
+                "lat": row.get("latitude", ""),
+                "lon": row.get("longitude", ""),
+                "quelle": row.get("source_name", ""),
+                "quelle_url": row.get("source_url", ""),
+                "eurokey": row.get("eurokey", ""),
+                "status": row.get("operational_status", ""),
+            })
+    if not records:
+        raise ValueError(
+            f"Source file '{filepath}' contains no usable toilet records"
+            + (f" for {city}." if city else ".")
+        )
+    return records
+
+
+def germany_cities(filepath: str = GERMANY_SOURCE) -> dict[str, dict[str, object]]:
+    """City -> {'count', 'center': [lat, lon] (median of its pins)} for every city in the data."""
+    if not os.path.exists(filepath):
+        return {}
+    coords: dict[str, list[tuple[float, float]]] = {}
+    counts: Counter = Counter()
+    with open(filepath, mode="r", encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            city = row.get("city", "")
+            counts[city] += 1
+            try:
+                coords.setdefault(city, []).append((float(row["latitude"]), float(row["longitude"])))
+            except (KeyError, ValueError):
+                continue
+    out: dict[str, dict[str, object]] = {}
+    for city, n in counts.most_common():
+        pts = coords.get(city, [])
+        center = None
+        if pts:
+            lats = sorted(p[0] for p in pts)
+            lons = sorted(p[1] for p in pts)
+            center = [lats[len(lats) // 2], lons[len(lons) // 2]]
+        out[city] = {"count": n, "center": center}
+    return out
 
 
 def load_source(filepath: str) -> list[dict[str, str]]:
@@ -247,7 +371,7 @@ def select_context(
 
 def _searchable(record: dict[str, str]) -> str:
     return _normalize(
-        " ".join(record.get(k, "") for k in ("name", "standort", "bezirk"))
+        " ".join(record.get(k, "") for k in ("name", "standort", "bezirk", "adresse"))
     )
 
 
@@ -280,9 +404,12 @@ def format_context(records: list[dict[str, str]]) -> str:
         else:
             fee = "Unknown fee"
 
+        address = f"| Address: {r['adresse']} " if r.get("adresse") else ""
+        city_tag = f"| City: {r['city']} " if r.get("city") and r.get("quelle") else ""
         lines.append(
             f"{idx}. [ID {r.get('id', '?')}] {r.get('standort', 'Unknown address')} "
-            f"| District: {r.get('bezirk', 'Unknown')} "
+            f"{address}{city_tag}"
+            f"| District: {r.get('bezirk') or 'Unknown'} "
             f"| Fee: {fee} "
             f"| Hours: {r.get('oeffnungszeiten') or 'Not listed'} "
             f"| Wheelchair: {r.get('barrierefrei') or 'unknown'} "
