@@ -1,0 +1,211 @@
+"""Load, clean, inspect, and filter public toilet CSV data for The Loo Near You."""
+
+from __future__ import annotations
+
+import csv
+import os
+import re
+from collections import Counter
+
+DISTRICTS = [
+    "mitte",
+    "friedrichshain",
+    "kreuzberg",
+    "charlottenburg",
+    "wilmersdorf",
+    "tempelhof",
+    "schöneberg",
+    "schoeneberg",
+    "neukölln",
+    "neukoelln",
+    "treptow",
+    "köpenick",
+    "koepenick",
+    "pankow",
+    "reinickendorf",
+    "lichtenberg",
+    "steglitz",
+    "zehlendorf",
+    "spandau",
+    "marzahn",
+    "hellersdorf",
+]
+
+STOPWORDS = {
+    "find", "need", "want", "with", "near", "around", "berlin", "public",
+    "toilet", "toilets", "restroom", "restrooms", "bathroom", "bathrooms",
+    "loo", "loos", "where", "please", "open", "free", "kostenlos", "gratis",
+    "wheelchair", "accessible", "disabled", "barrierefrei", "baby", "changing",
+    "table", "wickeltisch", "diaper", "24h", "night", "always", "city", "best",
+    "good", "give", "show", "list", "that", "this", "there", "have", "from",
+    "sneaky", "mode", "hotel", "hotels", "lobby", "lobbies", "please",
+}
+
+
+def load_source(filepath: str) -> list[dict[str, str]]:
+    """Load and clean records from a CSV file.
+
+    Raises:
+        FileNotFoundError: If the source file does not exist.
+        ValueError: If the file is empty or has no usable location rows.
+    """
+    if not os.path.exists(filepath):
+        raise FileNotFoundError(
+            f"Source file not found: '{filepath}'. "
+            "Check that the CSV exists inside the data/ folder."
+        )
+
+    records: list[dict[str, str]] = []
+    with open(filepath, mode="r", encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        if not reader.fieldnames:
+            raise ValueError(
+                f"Source file '{filepath}' contains no usable headers or text."
+            )
+        for row in reader:
+            cleaned = {
+                (k.strip() if k else ""): (v.strip() if v else "")
+                for k, v in row.items()
+            }
+            if cleaned.get("standort") or cleaned.get("name"):
+                records.append(cleaned)
+
+    if not records:
+        raise ValueError(
+            f"Source file '{filepath}' contains no usable toilet records."
+        )
+
+    return records
+
+
+def inspect_source(records: list[dict[str, str]]) -> dict[str, object]:
+    """Return summary stats so the user can inspect the loaded source."""
+    districts = Counter(r.get("bezirk", "Unknown") for r in records if r.get("bezirk"))
+    free_count = sum(1 for r in records if r.get("nutzungsentgelt") in ("0", "0.0"))
+    wheelchair_count = sum(1 for r in records if r.get("barrierefrei", "").lower() == "ja")
+    changing_count = sum(1 for r in records if r.get("wickeltisch", "").lower() == "ja")
+    open_24h = sum(1 for r in records if "24h" in r.get("oeffnungszeiten", "").lower())
+
+    return {
+        "total_records": len(records),
+        "district_count": len(districts),
+        "top_districts": districts.most_common(5),
+        "free_count": free_count,
+        "wheelchair_count": wheelchair_count,
+        "changing_table_count": changing_count,
+        "open_24h_count": open_24h,
+    }
+
+
+def _normalize(text: str) -> str:
+    return (
+        text.lower()
+        .replace("ö", "oe")
+        .replace("ä", "ae")
+        .replace("ü", "ue")
+        .replace("ß", "ss")
+    )
+
+
+def select_context(
+    records: list[dict[str, str]],
+    question: str,
+    max_results: int = 12,
+) -> tuple[list[dict[str, str]], str]:
+    """Lightweight retrieval: filter records by district, street keywords, and needs."""
+    q_norm = _normalize(question)
+
+    requested_districts = [d for d in DISTRICTS if _normalize(d) in q_norm]
+
+    need_free = any(w in q_norm for w in ("free", "kostenlos", "gratis", "no fee"))
+    need_wheelchair = any(
+        w in q_norm for w in ("wheelchair", "accessible", "disabled", "barrierefrei")
+    )
+    need_changing = any(
+        w in q_norm for w in ("baby", "changing", "wickeltisch", "diaper")
+    )
+    need_24h = any(w in q_norm for w in ("24h", "24/7", "night", "always open"))
+
+    tokens = re.findall(r"[a-zA-Z0-9äöüÄÖÜß]+", question)
+    place_keywords = [
+        _normalize(t)
+        for t in tokens
+        if len(t) >= 4
+        and _normalize(t) not in STOPWORDS
+        and _normalize(t) not in {_normalize(d) for d in DISTRICTS}
+    ]
+
+    filtered = records
+
+    if requested_districts:
+        filtered = [
+            r for r in filtered
+            if any(_normalize(d) in _normalize(r.get("bezirk", "")) for d in requested_districts)
+        ]
+
+    if need_free:
+        filtered = [r for r in filtered if r.get("nutzungsentgelt") in ("0", "0.0")]
+
+    if need_wheelchair:
+        filtered = [r for r in filtered if r.get("barrierefrei", "").lower() == "ja"]
+
+    if need_changing:
+        filtered = [r for r in filtered if r.get("wickeltisch", "").lower() == "ja"]
+
+    if need_24h:
+        filtered = [r for r in filtered if "24h" in r.get("oeffnungszeiten", "").lower()]
+
+    if place_keywords:
+        keyword_hits = [
+            r for r in filtered
+            if any(
+                kw in _normalize(r.get("standort", "") + " " + r.get("bezirk", ""))
+                for kw in place_keywords
+            )
+        ]
+        filtered = keyword_hits
+
+    selected = filtered[:max_results]
+    return selected, format_context(selected)
+
+
+def format_context(records: list[dict[str, str]]) -> str:
+    """Format selected toilet records into a compact, readable evidence block."""
+    if not records:
+        return "NO MATCHING RECORDS FOUND IN SOURCE DATASET."
+
+    lines = []
+    for idx, r in enumerate(records, start=1):
+        fee_raw = r.get("nutzungsentgelt", "")
+        if fee_raw in ("0", "0.0"):
+            fee = "Free (€0)"
+        elif fee_raw:
+            fee = f"€{fee_raw}"
+        else:
+            fee = "Unknown fee"
+
+        lines.append(
+            f"{idx}. [ID {r.get('id', '?')}] {r.get('standort', 'Unknown address')} "
+            f"| District: {r.get('bezirk', 'Unknown')} "
+            f"| Fee: {fee} "
+            f"| Hours: {r.get('oeffnungszeiten') or 'Not listed'} "
+            f"| Wheelchair: {r.get('barrierefrei') or 'unknown'} "
+            f"| Changing table: {r.get('wickeltisch') or 'unknown'} "
+            f"| Cabins: {r.get('kabinen') or 'unknown'} "
+            f"| Operator: {r.get('betreiber') or 'unknown'}"
+        )
+    return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    data = load_source("data/berlin_toilets.csv")
+    stats = inspect_source(data)
+    print(f"Loaded {stats['total_records']} toilets across {stats['district_count']} Berlin districts.")
+    print(
+        f"Free: {stats['free_count']} | Wheelchair: {stats['wheelchair_count']} "
+        f"| Changing table: {stats['changing_table_count']} | 24h: {stats['open_24h_count']}"
+    )
+    sample_q = "free wheelchair accessible toilet in Kreuzberg open 24h"
+    matches, evidence = select_context(data, sample_q)
+    print(f"\nSample query: {sample_q}\nMatches found: {len(matches)}\n")
+    print(evidence)

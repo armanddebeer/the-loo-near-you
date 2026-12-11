@@ -1,0 +1,538 @@
+id,standort,bezirk,kategorie,modelltyp,betreiber,oeffnungszeiten,nutzungsentgelt,zahlungsart,barrierefrei,barrierearm,wickeltisch,kabinen,raucherlokal,lat,lon
+2,WC-Center Alexanderplatz 1,Mitte,Bestand im ToiV,WC-Center,Wall GmbH,Mo-Sa 07:00-22:00 | So 10:00-22:00,0.5,Bargeld,nein,ja,ja,getrennt,nein,52.521463,13.412954
+4,WC-Center Spandauer Markt,Spandau,Bestand im ToiV,WC-Center,Wall GmbH,Mo-Sa 07:00-22:00 | So 10:00-22:00,0.2,Bargeld,nein,ja,ja,getrennt,nein,52.536861,13.205028
+6,"Hohenzollerndamm vor Rheinbabenallee (Roseneck, Hundekehlestr.)",Charlottenburg-Wilmersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.476679,13.28189
+7,"Rathaus Spandau, Altstädter Ring hinter Stabholzgarten",Spandau,Berliner,BT mit 2 Plätzen,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.53547,13.200429
+9,Schloßstr. ggü. 33-35 auf dem Hermann-Ehlers-Platz,Steglitz-Zehlendorf,Berliner,BT mit 2 Plätzen,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.45727,13.321433
+10,Waltersdorfer Chaussee ggü. 5-7 hinter Groß Ziethener Chaussee,Neukölln,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.415809,13.49774
+11,"Wittenbergplatz, Ansbacher Str. ggü. 24 vor Tauentzienstr.",Tempelhof-Schöneberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.502468,13.342727
+13,Alt-Tegel 1-3 vor Berliner Str.,Reinickendorf,Berliner,BT 1 Platz mit Kiosk,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.589853,13.282788
+17,"Museumsinsel, Am Lustgarten vor Bodestr. (neben Berliner Dom)",Mitte,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.519467,13.399898
+18,"George-Grosz-Platz, Kurfürstendamm 50 vor Schlüterstr.",Charlottenburg-Wilmersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.501481,13.317335
+19,Str. des 17. Juni hinter Ebertstr.,Mitte,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.516372,13.375539
+21,Erich-Steinfurth-Str. am Hermann-Stöhr-Platz (Ostbahnhof),Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.511477,13.434557
+22,Burgstr. (James-Simon-Park) ggü. 28 ggü. Henriette-Herz-Platz,Mitte,Berliner,BT 2 Plätze mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.522,13.400429
+23,Seestr. 94 Mittelinsel hinter Müllerstr.,Mitte,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.550383,13.351595
+26,Pestalozzistr. 77 hinter Wilmersdorfer Str. 117,Charlottenburg-Wilmersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.507881,13.306683
+29,"S-Bhf. Zehlendorf, Teltower Damm 37-39 ggü. Machnower Str.",Steglitz-Zehlendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.431043,13.259624
+30,"S-Bhf. Lichtenberg, Weitlingstraße 1 vor Einbecker Straße",Lichtenberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.510632,13.49936
+31,"Platz der Vereinten Nationen, Landsberger Allee vor Friedenstr. stew.",Friedrichshain-Kreuzberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.523509,13.432986
+32,Waldstr. ggü. 89 Mittelinsel hinter Hermann-Hesse-Str.,Pankow,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.580673,13.400235
+33,Warschauer Str. ggü. 33 hinter ggü. Marchlewskistr. (Helsingforser Str.),Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.50762,13.450632
+36,"Bundesallee, Friedrich-Wilhelm-Platz 4 ggü. Wilhelmshöher Str.",Tempelhof-Schöneberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.472596,13.32799
+37,"S-Bhf. Tempelhof, Tempelhofer Damm 108",Tempelhof-Schöneberg,Berliner,BT mit 2 Plätzen,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.470273,13.385392
+38,"Hochmeisterplatz, Westfälische Str. ggü. 70 hinter Johann-Georg-Str.",Charlottenburg-Wilmersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.495341,13.299399
+39,Waldstr. 1 Mittelinsel hinter Turmstr. 55,Mitte,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.527415,13.330606
+41,"S-Bhf. Springfuhl, Helene-Weigel-Platz 4 vor Märkische Allee",Marzahn-Hellersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.527968,13.53803
+43,"S-Bhf. Lichtenrade, Briesingstr. ggü. 1 hinter Bahnhofstr.",Tempelhof-Schöneberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.386518,13.398499
+44,"U-Bhf. Lipschitzallee, Lipschitzplatz hinter Lipschitzallee 72",Neukölln,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.424567,13.463017
+45,"Kollwitzplatz, Kollwitzstr. ggü. 56A vor Knaackstr.",Pankow,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.535583,13.417025
+46,"Platz der Luftbrücke, Tempelhofer Damm vor Manfred-von-Richthofen-Str.",Tempelhof-Schöneberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.484589,13.385574
+47,"Moritzstr. hinter Altstädter Ring , Parkplatz",Spandau,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.538333,13.201111
+48,"S-Bhf. Frohnau, Welfenallee 1-5 vor Ludolfinger Platz",Reinickendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.631986,13.289008
+49,"S-Bhf. Karlshorst, Stolzenfelsstr. hinter Treskowallee",Lichtenberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.481325,13.526017
+50,"Imchenplatz, Imchenallee ggü. Alt-Kladow",Spandau,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.452525,13.148919
+51,Brauerstr. ggü. 1 hinter Königsberger Str. (Kranoldplatz),Steglitz-Zehlendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.427696,13.326157
+52,"Antonplatz, Berliner Allee 34 hinter ggü. Langhansstr.",Pankow,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.548166,13.451237
+53,"Breite Str. 35 Mittelinsel (Anger, Pfarrkirche)",Pankow,Berliner,BT 2 Plätze mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.570254,13.407347
+55,Skalitzer Str. ggü. 6 hinter Lausitzer Platz,Friedrichshain-Kreuzberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.49996,13.430311
+56,"Metzer Platz, Pichelsdorfer Str. ggü. 118 vor Jägerstr. (Wilhelmstadt)",Spandau,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.525157,13.196921
+57,Alt-Mariendorf 33 vor Mariendorfer Damm 131,Tempelhof-Schöneberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.440159,13.387912
+58,"S-Bhf. Tegel, Buddeplatz, Buddestraße ggü. 12 hinter Grußdorfstr.",Reinickendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.588195,13.288546
+59,"U-Bhf. Jakob-Kaiser-Platz, Kurt-Schumacher-Damm hinter Jakob-Kaiser-Platz (Klausingring 21)",Charlottenburg-Wilmersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.536254,13.29402
+60,"Hohenzollernplatz, Hohenzollerndamm 199 vor Nassauische Str.",Charlottenburg-Wilmersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.494014,13.325056
+62,Schönhauser Allee hinter 137 vor Cantianstr. 1,Pankow,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.543053,13.411941
+63,"S-Bhf. Lankwitz, Leonorenstr. Ggü. 67 hinter Kaulbachstr.",Steglitz-Zehlendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.438958,13.343115
+64,Neuendorfer Str. 2 vor ggü. Bismarckstr.,Spandau,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.541434,13.205635
+65,Klausenerplatz ggü. 23 Mittelinsel vor Spandauer Damm,Charlottenburg-Wilmersdorf,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.518796,13.290356
+66,"S-Bhf. Friedrichshagen, Dahlwitzer Landstr. ggü. Schöneicher Str.",Treptow-Köpenick,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.457726,13.62535
+67,"Hans-Rosenthal-Platz , Kufsteiner Str. ggü. Fritz-Elsas-Str.",Charlottenburg-Wilmersdorf,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.480497,13.33693
+68,Potsdamer Str. 109 hinter Kurfürstenstr.,Mitte,Berliner,BT 2 Plätze mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.499879,13.363062
+69,Marzahner Promenade (Fußgängerzone) 30-33 ggü. Franz-Stenzer-Str. 21-23,Marzahn-Hellersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.544367,13.549245
+70,Planufer hinter Kottbusser Str./Kottbusser Brücke,Friedrichshain-Kreuzberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.49567,13.419832
+71,Kladower Damm 387 vor Sakrower Landstr.,Spandau,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.453838,13.143971
+73,"U-Bhf. Elsterwerdaer Platz, Elsterwerdaer Platz 1 - 3 vor U-Bhf.",Marzahn-Hellersdorf,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.50594,13.560908
+74,Innsbrucker Platz Mittelinsel vor Wexstr. 1,Tempelhof-Schöneberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.478676,13.343471
+75,"S-Bhf. Grünau, Wassersportallee hinter Adlergestell",Treptow-Köpenick,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.413678,13.574246
+76,"U-Bhf. Kaulsdorf-Nord, Hellersdorfer Str. 78 ggü. Ludwigsluster Str.",Marzahn-Hellersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.520867,13.588447
+77,Argentinische Allee vor Fischerhüttenstr. 68,Steglitz-Zehlendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.442343,13.240171
+78,"Kurt-Schumacher-Platz, Scharnweberstr. ggü. 19 vor Kurt-Schumacher Damm",Reinickendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.56392,13.326716
+79,U-Bhf. Breitenbachplatz 8 Mittelinsel hinter Dillenburger Str.,Steglitz-Zehlendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.467237,13.308665
+81,"Winterfeldtplatz, Hohenstaufenstr. 1 hinter Goltzstr.",Tempelhof-Schöneberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.494878,13.353622
+82,"S-Bhf. Schöneweide, Sterndamm 8 - 10",Treptow-Köpenick,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.453706,13.50933
+83,"S-Bhf. Wittenau, Göschenplatz, Oranienburger Str. 184 - 185",Reinickendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.597545,13.332336
+84,Gneisenaustr. 39 hinter Schleiermacher Str.,Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.490534,13.398054
+85,"Görlitzer Park, Wiener Str. 59A ggü. Glogauer Str.",Friedrichshain-Kreuzberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.495058,13.439157
+86,Elsa-Brändström-Str. 2 Mittelinsel hinter Berliner Str.,Pankow,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.559919,13.413596
+87,Schivelbeiner Str. 1 Mittelinsel hinter Schönhauser Allee,Pankow,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.550677,13.413432
+88,Gudrunstr. 20 vor Rüdigerstr. (am Zentralfriedhof Friedrichsfelde),Lichtenberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.51505,13.50882
+89,"Wühlischplatz, Wühlischstr. ggü. 11 hinter Sonntagstr.",Friedrichshain-Kreuzberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.5079,13.463916
+90,Mariendorfer Damm 90 vor Prinzenstr.,Tempelhof-Schöneberg,Berliner,BT 2 Plätze mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.444383,13.385666
+91,Friedrichstr. ggü. 10-11 vor Franz-Klühs-Str.,Friedrichshain-Kreuzberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.501269,13.391234
+92,"S-Bhf. Grunewald, Fontanestr. ggü. Winklerstr. 28 (Kamielplatz)",Charlottenburg-Wilmersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.487504,13.263703
+93,"S-Bhf. Nöldnerplatz, Archibaldweg vor Lückstr.",Lichtenberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.50302,13.48398
+94,"Bundesallee, Bundesplatz 6 Mittelinsel vor Detmolder Str.",Charlottenburg-Wilmersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.479007,13.328287
+95,"Humboldthain, Gustav-Meyer-Allee hinter Brunnenstr.",Mitte,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.544748,13.390513
+97,"S-Bhf. Wartenberg , Egon-Erwin-Kisch-Str. 28",Lichtenberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.57333,13.504671
+98,Ludwigkirchplatz 12 vor Pfalzburger Str.,Charlottenburg-Wilmersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.497141,13.32239
+99,"Am Märchenbrunnen, Friedenstr. ggü. 4 vor ggü. Georgenkirchstr.",Friedrichshain-Kreuzberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.527116,13.427393
+100,Kiefholzstr. 258 hinter Baumschulenstr.,Treptow-Köpenick,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.465891,13.486805
+101,Stralsunder Str. (Fußgängerzone) 61 hinter Brunnenstr.,Mitte,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.539778,13.395278
+102,Grellstr. 39 Mittelinsel hinter Greifswalder Str.,Pankow,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.541483,13.438223
+103,Richardplatz 17 Mittelinsel hinter Richardstr.,Neukölln,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.474072,13.445385
+104,Eberbacher Str. 24 Mittelinsel hinter Binger Str.,Charlottenburg-Wilmersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.473325,13.309269
+106,Hauptstr. 128 Mittelinsel vor Albertstr.,Tempelhof-Schöneberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.484325,13.352812
+107,Badensche Str. 29 hinter Berliner Str.,Charlottenburg-Wilmersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.486477,13.327485
+108,Ungarnstr. ggü. 58 hinter ggü. Indische Str.,Mitte,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.555437,13.355936
+109,"Forckenbeckplatz, Eldenaer Str. ggü. 44-45 hinter Liebigstr.",Friedrichshain-Kreuzberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.519955,13.46109
+110,Dürerplatz 5 vor Rembrandtstr.,Tempelhof-Schöneberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.469543,13.341502
+111,Wiltbergstr. 19 vor Walter-Friedrich-Str.,Pankow,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.635656,13.494606
+112,Osloer Str. 18 Mittelinsel hinter Prinzenallee,Mitte,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.556069,13.383502
+113,Am Treptower Park ggü. 31-32,Treptow-Köpenick,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.487467,13.464375
+114,"Bülowstr. ggü. 49 vor Yorckstr., Goebenstr.",Tempelhof-Schöneberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.493848,13.367049
+115,Turmstr. ggü. 20a-21 vor ggü. Bandelstr.,Mitte,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.526093,13.348095
+116,"Köllnischer Park, Rungestr. 31 ggü. Wassergasse",Mitte,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.512708,13.413573
+117,Bornholmer Str. 94 Mittelinsel vor Schönhauser Allee,Pankow,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.553755,13.413294
+118,Gürtelstr. vor Frankfurter Allee 120-122,Lichtenberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.513147,13.476976
+119,"Comeniusplatz , Torellstr. ggü. 1 vor Marchlewskistr.",Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.511446,13.447336
+120,Am Falkplatz ggü. 5 hinter Gleimstr.,Pankow,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.546765,13.405426
+121,"S-Bhf. Ahrensfelde, Ahrensfelder Platz hinter Märkische Allee 376, Havemannstr.",Marzahn-Hellersdorf,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.570099,13.565836
+122,Degnerstr. 5 hinter Waldowstr.,Lichtenberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.545596,13.494262
+123,Wichertstr. 43 Mittelinsel hinter Prenzlauer Allee,Pankow,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.545867,13.427325
+124,Alt-Moabit ggü. 81-82 vor Ottostr.,Mitte,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.524996,13.335502
+125,"U-Bhf. Wutzkyallee, Joachim-Gottschalk-Weg 12 - 14",Neukölln,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.42266,13.476612
+126,"Helmholtzplatz, Raumerstr. ggü. 9",Pankow,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.5429,13.41866
+127,"S-Bhf. Priesterweg, Priesterweg ggü. Parkplatz",Tempelhof-Schöneberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.459251,13.355711
+128,Marienfelder Allee 144-146 ggü. Malteserstr.,Tempelhof-Schöneberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.413498,13.363154
+130,"S-Bhf. Wuhletal, Altentreptower Str.",Marzahn-Hellersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.512901,13.574887
+131,Steglitzer Damm ggü. 3 hinter Albrechtstr.,Steglitz-Zehlendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.451009,13.336205
+132,"Traveplatz, Weichselstr. ggü. 13-14 vor Travestr.",Friedrichshain-Kreuzberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.511232,13.469024
+134,Wichertstr. 21 Mittelinsel hinter Stahlheimer Str. 3a,Pankow,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.548641,13.42089
+135,Berliner Allee ggü. 160 ggü. Wegenerstr. 1 (am Weißen See),Pankow,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.552615,13.466256
+136,"Thomashöhe, Thomasstr. ggü. 11-15 hinter Mittelweg",Neukölln,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.473714,13.438906
+137,"Hugenottenplatz, Schweizer Tal ggü. 48 vor Rosenthaler Weg",Pankow,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.607145,13.420565
+138,Schillerpromenade 37 Mittelinsel hinter Herrfurthplatz,Neukölln,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.477585,13.421999
+139,Im Domstift vor Lichtenrader Damm,Tempelhof-Schöneberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.387779,13.410162
+140,Roedernstr. vor Hultschiner Damm 75,Marzahn-Hellersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.482552,13.601172
+141,Sonnenallee 262 vor Grenzallee,Neukölln,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.470296,13.464291
+142,Quedlinburger Str. hinter 1 vor Stendaler Str. 30,Marzahn-Hellersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.539386,13.604702
+143,Hranitzkistr. vor Marienfelder Allee 27,Tempelhof-Schöneberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.42252,13.371098
+144,"Boddinplatz, Mainzer Str. hinter Boddinstr.",Neukölln,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.479913,13.428412
+145,Debenzer Str. ggü. 36 vor Beruner Str. (Biesdorfer Baggersee),Marzahn-Hellersdorf,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.500953,13.54735
+146,Steglitzer Damm vor 39/39a hinter Immenweg,Steglitz-Zehlendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.450684,13.342818
+147,"Bosepark, Manteuffelstr. ggü. 9 hinter Bosestr.",Tempelhof-Schöneberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.463965,13.377623
+148,Invalidenstr. ggü. 44 am Platz vor dem Neuen Tor,Mitte,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.528958,13.378163
+149,Achillesstr. ggü. 59 hinter Bucher Chaussee,Pankow,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.617635,13.48851
+150,"Attilaplatz, Attilastr. ggü. 176 vor Manteuffelstr.",Tempelhof-Schöneberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.455911,13.375997
+152,Griechische Allee 2 Mittelinsel hinter Edisonstr.,Treptow-Köpenick,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.464637,13.513891
+153,"Kranoldplatz, Bendastr. ggü. Kranoldstr.",Neukölln,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.466168,13.436856
+154,Plesser Str. 7 vor Karl-Kunger-Str.,Treptow-Köpenick,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.489065,13.45115
+156,"U-Bhf. Kienberg, Neue Grottkauer Str. hinter Etkar-Andre-Str.",Marzahn-Hellersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.529419,13.591578
+159,Edinburger Str. 38 vor Barfusstr. staw. (Schillerpark),Mitte,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.556111,13.348329
+160,"S-Bhf. Adlershof, Rudower Chaussee 1 - 3 hinter Franz-Ehrlich-Str.",Treptow-Köpenick,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.43443,13.53926
+161,"S-Bhf. Biesdorf, Wuhlgartenweg hinter Oberfeldstr.",Marzahn-Hellersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.51342,13.554918
+162,"Olympiastadion, Trakehner Allee hinter ggü. 7 vor Coubertinplatz",Charlottenburg-Wilmersdorf,Berliner,BT mit 2 Plätzen,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.512196,13.240827
+163,Wernsdorfer Str. ggü. 1 hinter Alt-Schmöckwitz,Treptow-Köpenick,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.375817,13.64933
+164,Munsterdamm vor Prellerweg,Tempelhof-Schöneberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.458553,13.349106
+165,Möllendorffstr. hinter Kielblockstr.,Lichtenberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.519,13.479586
+166,Goerzallee 1-3 vor Königsberger Str.,Steglitz-Zehlendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.430902,13.309316
+167,Wilhelminenhofstr. 54 hinter Rathenaustr. 1,Treptow-Köpenick,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.458593,13.526672
+168,Linkstr. ggü. 10 vor ggü. Eichhornstr.,Mitte,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.50557,13.374289
+169,"S-Bhf. Wilhelmshagen, Schönblicker Str. vor Erknerstr.",Treptow-Köpenick,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.439082,13.721005
+170,Schönefelder Chaussee 100 vor ggü. Gerosteig,Treptow-Köpenick,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.410987,13.527518
+171,"Olympiastadion, Gutsmuthsweg vor Olympischer Platz",Charlottenburg-Wilmersdorf,Veranstaltungstoilette,gemauert,Wall GmbH,bei Veranstaltungen (Termine werden über Website vom Olympiastadion abgerufen) | Anlagen öffnen ca. 2h vor Veranstaltungen | Schließung ca. 1h nach Veranstaltungsende |,0,,nein,nein,nein,getrennt,nein,52.514222,13.244028
+172,"U-Bhf. Ruhleben, Hempelsteig hinter 1 a ggü. Rückseite U-Bhf. Ruhleben",Charlottenburg-Wilmersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.525505,13.240857
+173,Hellersdorfer Str. 227 hinter Kastanienallee 1,Marzahn-Hellersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.535819,13.601072
+176,Rennbahnstr. ggü. 1-2 vor Berliner Allee,Pankow,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.557197,13.465894
+177,Ostpreußendamm 83 hinter Wismarer Str.,Steglitz-Zehlendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.417634,13.3049
+183,WC-Center Rathausstr. Ggü. 17 hinter Spandauer Str.,Mitte,Bestand im ToiV,WC-Center,Wall GmbH,9:30-20:00 Uhr,0.5,Bargeld,nein,ja,ja,getrennt,nein,52.518472,13.406417
+184,"Boxhagener Platz, Gärtnerstr. ggü. 12-13 hinter Grünberger Str.",Friedrichshain-Kreuzberg,Bestand im ToiV,gemauert,Wall GmbH,24h | Winterschließzeit bei Temperaturen unter 4 bis 5 Grad Minus oder langanhaltenden Frost,0,,,,nein,getrennt,nein,52.510697,13.460656
+186,"Volkspark Friedrichshain, Neuer Hain hinter Eingang Danziger Str./Paul-Heyse-Str.",Friedrichshain-Kreuzberg,Bestand im ToiV,gemauert,Wall GmbH,24h,0,,,,nein,getrennt,nein,52.529264,13.443544
+191,WC-Center Breitscheidplatz vor Budapester Str.,Charlottenburg-Wilmersdorf,Bestand im ToiV,WC-Center,Wall GmbH,Mo-Sa 7:00-22:00 Uhr | So 10:00-22:00 Uhr,0.5,Bargeld,nein,ja,ja,getrennt,nein,52.504944,13.336111
+192,"Großer Stern (Haus C) , Str. des 17. Juni vor Großer Stern",Mitte,Bestand im ToiV,gemauert,Wall GmbH,April-Sept. 07:00 -22:00 | Okt. - März 08:00-20:00,0,,,,nein,getrennt,nein,52.514236,13.348417
+198,"WC-Center Grünfeld-Ecke, Kurfürstendamm 226 vor Joachimsthaler Str.",Charlottenburg-Wilmersdorf,Bestand im ToiV,WC-Center,Wall GmbH,Mo-Sa 07:00-22:00 | So 10:00-22:00,0.5,Bargeld,nein,nein,ja,getrennt,nein,52.503333,13.330861
+199,"Volkspark Wilmersdorf , Am Volkspark vor ggü. Livländische Str.",Charlottenburg-Wilmersdorf,Bestand im ToiV,gemauert,Wall GmbH,April-Sept. 07:00 -22:00 | Okt. - März 08:00-20:00,0,,nein,nein,nein,getrennt,nein,52.48288,13.326417
+200,"Olympiastadion, Jesse-Owens-Allee vor ggü. 2 ggü. Eingang Reithalle / Tunnelweg",Charlottenburg-Wilmersdorf,Pissoir,Pissoir,Wall GmbH,bei Veranstaltungen (Termine werden über Website vom Olympiastadion abgerufen) | Anlagen öffnen ca. 2h vor Veranstaltungen | Schließung ca. 1h nach Veranstaltungsende,0,,nein,nein,nein,,,52.510646,13.23694
+202,"Olympiastadion, Olympischer Platz 6 vor Gutsmuthsweg (Eingang Hockey-Stadion)",Charlottenburg-Wilmersdorf,Berliner,BT mit 2 Plätzen,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.515597,13.244354
+203,"Olympiastadion, Passenheimer Str. hinter Glockenturmstr. 1 (Waldbühne/Maifeld)",Charlottenburg-Wilmersdorf,Veranstaltungstoilette,gemauert,Wall GmbH,bei Veranstaltungen (E-Mail Verteiler des Veranstalters) | Öffnung ca. 4h vor Veranstaltungsbeginn Personalbesetzung 2h vor Beginn | Schließung ca. 1h nach Veranstaltungsende |,0,,nein,nein,nein,getrennt,nein,52.513611,13.230639
+205,Preußenallee Mittelinsel hinter Olympische Str. 1,Charlottenburg-Wilmersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.516061,13.260071
+206,"Preußenpark , Brandenburgische Str. vor Konstanzer Str.",Charlottenburg-Wilmersdorf,Bestand im ToiV,gemauert,Wall GmbH,April-Sept. 07:00 -22:00 | Okt. - März 08:00-20:00,0,,,,nein,getrennt,nein,52.493104,13.310916
+207,Rüdesheimer Platz 6 vor Rüdesheimer Str.,Charlottenburg-Wilmersdorf,Bestand im ToiV,Café Achteck,Wall GmbH,24h,0,,nein,nein,nein,getrennt,nein,52.473363,13.314755
+210,Theodor-Heuss-Platz ggü. 4-6 Mittelinsel vor Reichsstr.,Charlottenburg-Wilmersdorf,Bestand im ToiV,gemauert,Wall GmbH,April-Sept. 07:00 -22:00 | Okt. - März 08:00-20:00,0,,,,nein,getrennt,nein,52.509679,13.272577
+211,Chamissoplatz 1 Mittelinsel vor Arndtstr.,Friedrichshain-Kreuzberg,Pissoir,Café Achteck,Wall GmbH,24h,0,,nein,nein,nein,,,52.488528,13.390903
+212,Viktoriapark am Spielplatz,Friedrichshain-Kreuzberg,Bestand im ToiV,gemauert,Wall GmbH,24h | Winterschließzeit bei Temperaturen unter 4 bis 5 Grad Minus oder langanhaltenden Frost,0,,,,nein,getrennt,nein,52.4875,13.377861
+213,"Landsberger Allee vor Franz-Jacob-Str., am Anton-Saefkow-Platz 14",Lichtenberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.531008,13.470695
+214,Altonaer Str. am Oswald-Schumann-Platz (Tiergarten),Mitte,Bestand im ToiV,gemauert,Wall GmbH,24h | Winterschließzeit bei Temperaturen unter 4 bis 5 Grad Minus oder langanhaltenden Frost,0,,,,nein,getrennt,nein,52.515556,13.345222
+218,Charlottenstr. ggü. 53-54 am Gendarmenmarkt,Mitte,Berliner,BT mit 2 Plätzen,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.514167,13.3915
+220,Reinickendorfer Str. 9 vor Schönwalder Str./Weddingplatz,Mitte,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.541611,13.36991
+222,"Leopoldplatz, Müllerstr. ggü. 150 vor Nazarethkirchstr.",Mitte,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,Mo-Fr 8:00 - 18:00 Uhr; WE 10:00 - 17:00 Uhr |,0,,ja,ja,nein,unisex,nein,52.547004,13.358607
+223,"Pekinger Platz , Nordufer vor Kiautschoustr.",Mitte,Pissoir,Café Achteck,Wall GmbH,24h,0,,nein,nein,nein,,,52.539903,13.35325
+224,"Stephanplatz , Stephanstr. vor Havelberger Str.",Mitte,Pissoir,Café Achteck,Wall GmbH,24h,0,,nein,nein,nein,,,52.533528,13.347014
+226,"Unionplatz , Siemensstr. vor Oldenburger Str.",Mitte,Pissoir,Café Achteck,Wall GmbH,24h,0,,nein,nein,nein,,,52.533222,13.336778
+227,"U-Bhf. Britz-Süd, Parkplatz, Fritz-Reuter-Allee vor Gutschmidtstr.",Neukölln,Bestand im ToiV,gemauert,Wall GmbH,April-Sept. 07:00 -15:00 | Okt. - März 08:00-15:00,0,,nein,nein,nein,getrennt,nein,52.437361,13.447389
+228,Elbestr. 39 Mittelinsel vor Sonnenallee,Neukölln,Bestand im ToiV,gemauert,Wall GmbH,April-Sept. 07:00 -22:00 | Okt. - März 08:00-20:00,0,,nein,nein,nein,getrennt,nein,52.482874,13.438239
+229,Kirchhofstr. vor Karl-Marx-Str.,Neukölln,Pissoir,Café Achteck,Wall GmbH,24h,0,,nein,nein,nein,,,52.471556,13.441389
+230,"Alfred-Scholz-Platz, Richardstr. 1 hinter ggü. Ganghoferstr.",Neukölln,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,Karte/App,ja,ja,nein,unisex,nein,52.478802,13.438141
+231,"Arnswalder Platz, Bötzowstr. ggü. 51 vor Danziger Str.",Pankow,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.533595,13.437108
+232,"Senefelderplatz , Metzer Str. hinter Schönhauser Allee",Pankow,Pissoir,Café Achteck,Wall GmbH,24h,0,,nein,nein,nein,,,52.532444,13.412889
+234,"Fellbacher Platz , Heinsestr. vor Fellbacher Str.",Reinickendorf,Bestand im ToiV,Café Achteck,Wall GmbH,24h,0,,nein,nein,nein,getrennt,nein,52.616139,13.307611
+238,"Schäfersee, Am Schäfersee ggü. 1 hinter Residenzstr.",Reinickendorf,Bestand im ToiV,gemauert,Wall GmbH,24h,0,,,,nein,getrennt,nein,52.564167,13.363806
+243,"Jugendplatz , Jugendweg vor Quellweg",Spandau,Bestand im ToiV,gemauert,Wall GmbH,24h,0,,nein,nein,nein,getrennt,nein,52.537847,13.269889
+255,Moltkestr. hinter Holbeinstr. (Ludwig-Beck-Platz),Steglitz-Zehlendorf,Bestand im ToiV,gemauert,Wall GmbH,24h,0,,,,nein,getrennt,nein,52.442667,13.312083
+257,Friedenstr. vor Mariendorfer Damm,Tempelhof-Schöneberg,Pissoir,Café Achteck,Wall GmbH,24h,0,,nein,nein,nein,,,52.438695,13.386907
+258,"Leuthener Platz , Naumannstr. hinter Leuthener Str.",Tempelhof-Schöneberg,Pissoir,Café Achteck,Wall GmbH,24h,0,,nein,nein,nein,,,52.481146,13.363288
+260,"S-Bhf. Köpenick, Stellingdamm ggü. 1 hinter Mahlsdorfer Str.",Treptow-Köpenick,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.458847,13.580219
+261,Bölschestr. 113 vor Aßmannstr. (Marktplatz Friedrichshagen),Treptow-Köpenick,Bestand im ToiV,gemauert,Wall GmbH,April-Sept. 07:00 -22:00 | Okt. - März 08:00-20:00,0,,,,nein,getrennt,nein,52.450667,13.624583
+262,Urbanstr. 21 vor Fontanepromenade,Friedrichshain-Kreuzberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.492863,13.408558
+263,Greenwichpromenade vor Tegeler Hafenbrücke,Reinickendorf,Berliner,BT mit 2 Plätzen,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.589098,13.272597
+264,Berliner Str. 105-106 vor Schloßstr.,Reinickendorf,Pissoir,Café Achteck,Wall GmbH,24h,0,,nein,nein,nein,,,52.590697,13.283026
+266,Haselhorster Damm 23 hinter Burscheider Weg,Spandau,Bestand im ToiV,gemauert,Wall GmbH,24h,0,,nein,ja,nein,getrennt,nein,52.544472,13.238278
+267,Magistratsweg 8a vor Obstallee,Spandau,Bestand im ToiV,gemauert,Wall GmbH,24h,0,,nein,ja,nein,getrennt,nein,52.52125,13.163167
+273,"S-Bhf. Olympiastadion, Trakehner Allee vor ggü. 3 hinter Gutsmuthsweg",Charlottenburg-Wilmersdorf,Berliner,BT mit 2 Plätzen,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.512951,13.243426
+274,"Olympiastadion, Trakehner Allee hinter ggü. 7 vor Coubertinplatz",Charlottenburg-Wilmersdorf,Pissoir,Pissoir,Wall GmbH,bei Veranstaltungen (Termine werden über Website vom Olympiastadion abgerufen) | Anlagen öffnen ca. 2h vor Veranstaltungen | Schließung ca. 1h nach Veranstaltungsende |,0,,nein,nein,nein,,,52.51218,13.240781
+275,"Olympiastadion, Olympischer vor Gutsmuthsweg (Eingang Hockey-Stadion)",Charlottenburg-Wilmersdorf,Pissoir,Pissoir,Wall GmbH,bei Veranstaltungen (Termine werden über Website vom Olympiastadion abgerufen) | Anlagen öffnen ca. 2h vor Veranstaltungen | Schließung ca. 1h nach Veranstaltungsende |,0,,nein,nein,nein,,,52.51562,13.24459
+276,"S-Bhf. Olympiastadion, Trakehner Allee vor ggü. 3 hinter Gutsmuthsweg",Charlottenburg-Wilmersdorf,Pissoir,Pissoir,Wall GmbH,bei Veranstaltungen (Termine werden über Website vom Olympiastadion abgerufen) | Anlagen öffnen ca. 2h vor Veranstaltungen | Schließung ca. 1h nach Veranstaltungsende |,0,,nein,nein,nein,,,52.512991,13.24352
+277,Boulevard Kastanienallee vor Stollberger Str. 49-51,Marzahn-Hellersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.531912,13.603352
+278,"Savignyplatz 1 Mittelinsel vor ggü. Grolmanstr., Savignyplatz 1 Mittelinsel vor ggü. Grolmanstr",Charlottenburg-Wilmersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.505252,13.322725
+280,Mönchstr. 8 vor Breite Str.,Spandau,Bestand im ToiV,gemauert,Wall GmbH,24h,0,,nein,ja,nein,unisex,nein,52.537639,13.205486
+281,"S-Bhf. Treptower Park, Stern- und Kreisschifffahrt, Puschkinallee 15",Treptow-Köpenick,Bestand im ToiV,automatisches WC,Wall GmbH,24h,0,,,,nein,getrennt,nein,52.493422,13.463346
+290,Mierendorffplatz Mittelinsel hinter Osnabrücker Str.,Charlottenburg-Wilmersdorf,Bestand im ToiV,gemauert,Wall GmbH,April-Sept. 07:00 -22:00 | Okt. - März 08:00-20:00,0,,,,nein,getrennt,nein,52.525528,13.304389
+300,"U-Bhf. Bayerischer Platz, Stübbenstr. vor Grunewaldstr. 49",Tempelhof-Schöneberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.488485,13.337957
+307,"Marienhöhe, Röblingstr. 161 hinter Attilastr.",Tempelhof-Schöneberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.449874,13.366537
+313,"U-Bhf. Oskar-Helene-Heim, Argentinische Allee hinter 253 vor Clayallee",Steglitz-Zehlendorf,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.450907,13.269615
+316,"Gemeinde-Park Lankwitz, Mühlenstr. ggü. 65 vor ggü. Boraweg",Steglitz-Zehlendorf,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.43216,13.347763
+333,Weiskopffstr. ggü. 12 hinter An der Wuhlheide (Haupteingang Wuhlheide),Treptow-Köpenick,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.457776,13.541799
+346,"U-Bhf. Südstern, Südstern hinter Körtestraße 38",Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.489494,13.407358
+359,"Freizeitpark Tegel an der Malche, Campestr. hinter 11",Reinickendorf,Berliner,BT mit 2 Plätzen,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.592675,13.269154
+384,"Prerower Platz, Zingster Str. ggü. 5",Lichtenberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.564429,13.504098
+385,Vincent-van-Gogh-Str. 20 hinter Welsestr.,Lichtenberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.564693,13.524471
+387,"S-Bhf. Storkower Str., Storkower Straße 207 a vor Zugang S-Bhf.",Lichtenberg,Berliner,BT mit 2 Plätzen,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.524395,13.465529
+388,Hauptstr. ggü. 44 A vor Rhinstr.,Lichtenberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.548652,13.505293
+405,"U-Bhf. Tierpark, Am Tierpark 72 hinter Otto-Schmirgal-Str.",Lichtenberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.497458,13.522729
+410,Marktplatz Adlershof,Treptow-Köpenick,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,,,,unisex,nein,52.438175,13.547703
+427,"Körnerpark, Selkestraße",Neukölln,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.4703,13.4372
+428,Blochplatz,Mitte,Berliner,,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.549404,13.385924
+668,"Petersburger Platz, Straßmannstr. ggü. 21 vor Petersburger Str.",Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.522069,13.44995
+671,Simplonstr. ggü. Lenbachstr. (ggü. Annemirl-Bauer-Platz),Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.504581,13.465584
+674,"Weberwiese, Marchlewskistr. ggü. 16 vor Hildegard-Jadamowitz-Str.",Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.516094,13.442779
+679,"Viktoriapark, Kreuzbergstr. ggü. 31 hinter Katzbachstr.",Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.489357,13.3776
+681,"Mendelssohn-Bartholdy-Park, Schöneberger Str. ggü. 21A-22 hinter Hafenplatz",Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.502596,13.377878
+684,"Besselpark, Besselstr. hinter Friedrichstr.",Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.504114,13.391283
+685,"Waldeckpark, Alte Jakobstr. ggü. 110 hinter Oranienstr.",Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.506666,13.402625
+686,Oranienplatz ggü. 1,Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.502596,13.415111
+687,"Böcklerpark, Prinzenstr. 1 hinter Carl-Herz-Ufer/Baerwaldbrücke (Op1-3)",Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.496719,13.406753
+688,"U-Bhf. Schlesisches Tor, Oberbaumstr. Vor 11 hinter Schlesische Str.",Friedrichshain-Kreuzberg,Berliner,BT 2 Plätze mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.500842,13.443494
+690,"Hohenstaufenplatz, Boppstr. ggü. 4",Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.491766,13.420679
+692,"Dennewitzplatz, Dennewitzstr. ggü. 22 vor Bülowstr.",Tempelhof-Schöneberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.497154,13.366937
+695,Warschauer Str. hinter 47-48 vor Mühlenstr.,Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.503377,13.446962
+696,Falckensteinstr. hinter 38 vor Schlesische Str.,Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,08:00 Uhr - 20:00 Uhr,0,,ja,ja,nein,unisex,nein,52.498993,13.443025
+700,"Grünanlage, Waterloo hinter ggü. Hallesche-Tor-Brücke",Friedrichshain-Kreuzberg,Berliner,BT mit 2 Plätzen,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.49739,13.39303
+704,"S-Bhf. Hermannstr., Siegfriedstr. ggü. 23 hinter Hermannstr.",Neukölln,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.467862,13.431458
+705,Volkspark Hasenheide über Zufahrt Columbiadamm 160,Neukölln,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.484454,13.417136
+715,Holzmannstr. ggü. 23 vor Rohrbeckstr.,Tempelhof-Schöneberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.462519,13.418225
+716,"Friedhof Eythstr., Eythst. 1-25 ggü. Bessemerstr.",Tempelhof-Schöneberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.459608,13.366474
+717,"Am Heidefriedhof, Reißeckstr. 14",Tempelhof-Schöneberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.439752,13.392099
+719,"S-Bhf. Mahlsdorf, Hönower Str. ggü. 79 hinter ggü. Treskowstr.",Marzahn-Hellersdorf,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.511916,13.612439
+729,"Rheinsteinpark, Königswinterstr. ggü. 7 vor Rheinsteinstr.",Lichtenberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.483269,13.529795
+734,"S-Bhf. Friedrichsfelde-Ost, Seddiner Str. 22",Lichtenberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.513502,13.520834
+738,Lindenufer ggü. 10,Spandau,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.537351,13.207764
+741,Barnetstr. ggü. 54 vor Ekensunder Weg,Tempelhof-Schöneberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.396915,13.396125
+742,Büsingstr. ggü. 2 vor Bornstr. (Spielplatz),Tempelhof-Schöneberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.465685,13.32616
+743,"Wartburgplatz, Martin-Luther-Str. vor Apostel-Paulus-Str.",Tempelhof-Schöneberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.487954,13.345302
+744,Motzstr. ggü. 41 vor Geisbergstr. 1-2,Tempelhof-Schöneberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.496907,13.345159
+745,"Hansaplatz, Altonaer Str. ggü. 20-22 neben Kirche",Mitte,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.518103,13.340582
+747,"Weinbergspark, Veteranenstr. ggü. 22",Mitte,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.53303,13.401052
+748,Heinrich-Heine-Str. 16 vor Annenstr.,Mitte,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.508266,13.413904
+751,"S-Bhf. Jungfernheide, Lambertstr. ggü. Gallesteig",Charlottenburg-Wilmersdorf,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.530202,13.301195
+758,"Spittelmarkt, Niederwallstr. vor Leipziger Str. 54",Mitte,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.511667,13.400784
+765,Ostender Str. ggü. 12 hinter ggü. Antwerpener Str.,Mitte,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.546271,13.352299
+790,Dubliner Str. vor Bristolstr. (Plansche Schillerpark),Mitte,Berliner,BT mit 2 Plätzen,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.560542,13.34676
+794,"S-Bhf. Spindlersfeld, Ottomar-Geschke-Str. ggü. 49 vor Ernst-Grube-Str.",Treptow-Köpenick,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.446495,13.56284
+795,Freiheit 1 hinter Alt-Köpenick / Kirchstr.,Treptow-Köpenick,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.445326,13.573811
+796,"Letteplatz, Letteallee ggü. 46 vor ggü. Kühleweinstr.",Reinickendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.563298,13.370905
+797,Senftenberger Ring vor 99 (BMX-Park/Skater-Park MV),Reinickendorf,Berliner,BT mit 2 Plätzen,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.599665,13.35379
+798,"Steinbergpark, Waidmannsluster Damm ggü. 85",Reinickendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.601798,13.305977
+801,"Freizeitpark Lübars, Spielplatz Alte Fasanerie/Freizeitpark Lübars",Reinickendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.607448,13.364716
+802,Alt-Gatow hinter 65 (Parkplatz),Spandau,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.484147,13.184231
+804,Hallesches Ufer hinter Gitschiner Str./Mehringplatz,Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.497951,13.391326
+806,"Am Weißen See, Parkstr. ggü. 80 hinter ggü. Blechenstr.",Pankow,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.555574,13.458744
+807,"Rudolfplatz, Modersohnstr. ggü. 53-55 hinter Rudolfstr.",Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.502683,13.456859
+808,Fulhamer Allee ggü. 34,Neukölln,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.447711,13.440224
+809,Zingster Str. hinter Ribnitzer Str. 17,Lichtenberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.569874,13.49695
+847,"Wannsee , Rönnebypromenade vor Anlegestelle Wannsee (hi. Kronprinzessinenweg)",Steglitz-Zehlendorf,Bestand im ToiV,gemauert,Wall GmbH,April-Sept. 07:00 -22:00 | Okt. - März 08:00-20:00,0,,,,nein,getrennt,nein,52.421472,13.176222
+859,"Wendenpark, Alt-Stralau, Tunnelstr. ggü. 48-48C hinter Alt-Stralau",Friedrichshain-Kreuzberg,Bestand im ToiV,gemauert,Wall GmbH,24h,0,,,,nein,unisex,nein,52.492038,13.478488
+860,"Görlitzer, Görlitzer hinter Zugang Wiener Str./Ratiborstr.",Friedrichshain-Kreuzberg,Bestand im ToiV,gemauert,Wall GmbH,Frühling/Herbst (März/April und September/Oktober) 7:00-20:00 Uhr | Sommer (Mai bis August) 7:00-22:00 Uhr | Winter (November bis Februar) 7:00-18:00 Uhr |,0,,,,nein,getrennt,nein,52.495201,13.441503
+863,"Treptower Park, Weltspielplatz/Alt-Treptow hinter Bulgarische Str.",Treptow-Köpenick,Bestand im ToiV,automatisches WC,Wall GmbH,24h,0,,,,nein,getrennt,nein,52.485519,13.480056
+868,Hubertusdamm ggü. 7 (Parkplatz Bhf. Karow),Pankow,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.615671,13.471198
+872,"Olympiastadion, Jesse–Owens–Allee ggü Allee vor ggü. 2 ggü. Eingang Reithalle/Tunnelweg",Charlottenburg-Wilmersdorf,Berliner,BT mit 2 Plätzen,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.510623,13.236829
+873,"U-Bhf. Olympiastadion, Rossiter Platz",Charlottenburg-Wilmersdorf,Pissoir,Pissoir,Wall GmbH,bei Veranstaltungen (Termine werden über Website vom Olympiastadion abgerufen) | Anlagen öffnen ca. 2h vor Veranstaltungen | Schließung ca. 1h nach Veranstaltungsende |,0,,nein,nein,nein,,,52.51746,13.24938
+876,"Alt-Stralau, Tunnelstr. hinter 12, Alt-St",Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.490021,13.480901
+877,"Görlitzer Park, Zugang Skalitzer Str. vor Görlitzer Str.",Friedrichshain-Kreuzberg,Berliner,BT 2 Plätze mit 2 Pissoirs,Wall GmbH,08:00 Uhr - 20:00 Uhr,0,,ja,ja,nein,unisex,nein,52.499099,13.432168
+878,"Görlitzer Park, Zugang ggü. Görlitzer Str. 56",Friedrichshain-Kreuzberg,Berliner,BT 2 Plätze mit 2 Pissoirs,Wall GmbH,08:00 Uhr - 20:00 Uhr,0,,ja,ja,ja,unisex,nein,52.497195,13.437705
+880,"Park am Weinbergsweg, Weinbergsweg vor ggü. Zehdenicker Str.",Mitte,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.531948,13.403089
+882,Weichselstr. ggü. 34 vor Maybachufer,Neukölln,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.48886,13.439041
+883,"Bürgerpark Pankow, Leonhard-Frank-Str. ggü. 1 hinter Am Bürgerpark",Pankow,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.569524,13.388856
+884,"Klixarena, Zobeltitzstr. ggü. 93 hinter Klixstr.",Reinickendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.57024,13.30873
+885,"Franz-Neumann-Platz, Pankower Allee ggü. 1 hinter Markstr.",Reinickendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.56363,13.364836
+888,Herrstraße vor 229,Spandau,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.5132,13.194804
+889,"U-Bhf. Onkel-Toms-Hütte, Onkel-Tom-Str. 95 hinter Wilskistr. 51 D",Steglitz-Zehlendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.448933,13.251766
+890,"S-Bhf. Schlachtensee, Am Schlachtensee hinter ggü. Breisgauer Str.",Steglitz-Zehlendorf,Berliner,BT 2 Plätze mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.440159,13.214446
+892,Dominicusstr. 16-18 hinter Fritz-Elsas-Str./Koburger Str.,Tempelhof-Schöneberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.482408,13.346706
+893,Egon-Erwin-Kisch-Str. vor 106 hinter ggü. Grevesmühlener Str.,Lichtenberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.567793,13.513419
+897,Mariannenplatz 2-3,Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.50307,13.424531
+904,Berkaer Str. vor 1 hinter Breite Str.,Charlottenburg-Wilmersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.475752,13.290418
+905,Paul-Lincke-Ufer ggü. 16 hinter ggü. Forster Str. (neben Bouleplatz),Friedrichshain-Kreuzberg,Berliner,BT 2 Plätze mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.492846,13.431818
+906,Sundgauer Str. 109 Parkplatz,Steglitz-Zehlendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.435234,13.27465
+907,"Böhmischer Platz, Böhmische Str. ggü. 45 vor Schudomastr.",Neukölln,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.473989,13.449372
+909,"Sportforum,Weißenseer Weg vor 53",Lichtenberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.537874,13.472384
+910,Gothaer Str. 37 hinter Eisenacher Str.,Marzahn-Hellersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.539604,13.588994
+911,"Kienbergpark, Hellersdorfer Str. 159 neben Seilbahn-Station",Marzahn-Hellersdorf,Berliner,BT 2 Plätze mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.531339,13.591024
+912,Schönagelstr. vor Oppermannstr./Stangeweg 49,Marzahn-Hellersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.54852,13.570167
+913,An der Wuhle ggü. 56 vor Ulmenstr.,Marzahn-Hellersdorf,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.486882,13.566705
+914,"S-Bhf. Plänterwald, Bahnhofsvorplatz hinter Erich-Lodemann-Str. 1",Treptow-Köpenick,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.478714,13.47397
+916,An der Werderlake hinter Glashütter Weg 22,Neukölln,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.420094,13.516601
+917,"Winterfeldtplatz, Gleditschstr. vor 5",Tempelhof-Schöneberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.496171,13.355023
+918,"Lohmühleninsel, Lohmühlenstr. vor Vor dem Schlesischen Tor",Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.49667,13.449498
+920,Stuttgarter Platz ggü. 15 hinter Windscheidstr.,Charlottenburg-Wilmersdorf,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.505143,13.301504
+921,Afrikanische Str. ggü. 92 vor ggü. Otawistr.,Mitte,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.552641,13.336537
+922,"Lietzenseepark, Kaiserdamm ggü. 8 vor Witzlebenplatz",Charlottenburg-Wilmersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.510254,13.290929
+923,Hermann-Dorner-Allee hinter ggü. Barbara-McClintock-Straße (Landschaftspark Johannisthal/Adlershof),Treptow-Köpenick,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.43399,13.520149
+924,Alt-Buckow 25 vor Landschöppenpfad,Neukölln,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.422148,13.432928
+925,"Sellerpark, Sellerstr. ggü. 15",Mitte,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.537157,13.365744
+926,"Admiralbrücke, Planufer ggü. Grimmstr./Böckhstr.",Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.494959,13.414422
+927,Gärtnereiring ggü. 54 hinter ggü. Pfarrer-Theile-Str. 131,Spandau,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.523752,13.14648
+928,Niederneuendorfer Allee 11 vor Werderstr.,Spandau,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.567382,13.210781
+930,Rummelsburger Str. vor Eggersdorfer Str.,Lichtenberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.502472,13.504235
+931,Roederplatz vor Weißenseer Weg 1,Lichtenberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.527335,13.480593
+933,Soldiner Str. 77 hinter ggü. Stockholmer Str.,Mitte,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.559323,13.38364
+934,"Schleidenplatz, Waldeyerstr. ggü. 5 vor Pettenkoferstr.",Friedrichshain-Kreuzberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.515674,13.472649
+936,Köpenicker Str. 259 A hinter Hadubrandstr.,Marzahn-Hellersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.479461,13.559874
+937,"Dianaplatz, Dianastr. hinter 59 a",Reinickendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.606158,13.312224
+938,"Nettelbeckplatz, Gerichtstr. 31 vor Pasewalker Str.",Mitte,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.544878,13.368579
+939,"Schäfersee, Am Schäfersee vor Vierwaldstätter Weg 17",Reinickendorf,Berliner,BT mit 2 Plätzen,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.563453,13.358623
+940,Warnitzer Str. 6,Lichtenberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.566245,13.520085
+941,Swinemünder Str. 34 hinter Vinetaplatz,Mitte,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.541424,13.399025
+943,Waldowstr. ggü. 31 vor Oberseestr.,Lichtenberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.548086,13.485613
+944,"Max.-Kraft-Platz, Katzlerstr. ggü. 20 hinter Yorckstr.",Tempelhof-Schöneberg,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.492758,13.369038
+945,"Dr.-Ilse-Kassel-Platz, Schloßstr. ggü. 5 hinter Auguste-Viktoria-Str.",Reinickendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.616971,13.313359
+946,"U-Bhf. Spichernstr., Meierottostr. ggü. 8 hinter Bundesallee",Charlottenburg-Wilmersdorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.496747,13.329974
+948,Grüntaler Str. 41 Mittelinsel vor ggü. Soldiner Str.,Mitte,Berliner,BT 1 Platz mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,ja,unisex,nein,52.556373,13.39361
+949,Dolgenseestr. ggü. 9 E vor Hönower Weg,Lichtenberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.492379,13.507573
+950,Alt-Lübars 19 B Mittelinsel,Reinickendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.620985,13.358713
+951,Konrad-Wolf-Str. ggü. 76 vor ggü. Sandinostr.,Lichtenberg,Berliner,BT 2 Plätze mit 2 Pissoirs,Wall GmbH,24h,0,,ja,ja,nein,unisex,nein,52.538873,13.481317
+952,Emma-Ihrer-Str. hinter ggü. 39 hinter Hauptstr. 6T,Lichtenberg,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.497504,13.478608
+953,Schützenstr. hinter 10 vor Neuendorfer Str.,Spandau,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,nein,unisex,nein,52.55015,13.210295
+954,"Kienhorstpark, Ollenhauerstr. 64-65 ggü. Reinickes Hof",Reinickendorf,Berliner,BT mit 1 Platz,Wall GmbH,24h,0.5,Karte/App,ja,ja,ja,unisex,nein,52.576567,13.332698
+5001,"Florastraße 14, 13187 Berlin",Pankow,Kooperationstoilette,,Café Paula,Mo-So 10:00-18:00,0,,nein,,ja,unisex,nein,52.56566,13.400295
+5002,"Müller-Breslau-Straße 14b, 10623 Berlin",Charlottenburg-Wilmersdorf,Kooperationstoilette,,Schleusenkrug,"November-April 11:00-18:00 | April-Mai, Oktober 11:00-23:00 | Mai-September 11:00-00:00",0,,nein,,ja,getrennt,nein,52.5114,13.335852
+5003,"Pfarrstraße 111, 10317 Berlin",Lichtenberg,Kooperationstoilette,,"Ausbildungsrestaurant ""Am Kuhgraben""",Mo: 12:00-15:00 | Di-Do: 09:00-15:00 | Fr: 09:00-14:30 | Türen offen Mo-Fr 8:00-15:30,0,,nein,,ja,unisex,nein,52.505322,13.477625
+5004,"Kottbusser Straße 11, 10999 Berlin",Friedrichshain-Kreuzberg,Kooperationstoilette,,Kaffeeladen Loro,Mo- Fr 8h - 18h | Sa 10h - 18h | So und Feiertage 11h - 17h | Über die Weihnachtszeit geschlossen,0,,ja,,nein,unisex,nein,52.4969,13.4192
+5005,"Milastr. 7, 10437 Berlin",Pankow,Kooperationstoilette,,Trauerspiel,Mo-So 18:00-02:00,0,,nein,,nein,getrennt,ja,52.5453,13.4122
+5006,"Fürstenwalder Damm 848, 12589 Berlin",Treptow-Köpenick,Kooperationstoilette,,Fisch Borke,Mo-So 10:00-23:00,0,,ja,,ja,unisex,nein,52.44357,13.676656
+5007,"Eberswalder Str. 34, 10437 Berlin",Pankow,Kooperationstoilette,,Restaurant Schust,Mo-So 17:00-24:00,0,,ja,,nein,unisex,nein,52.5414,13.4094
+5008,"Thiemannstraße 1 Tor 4/2. HH, 12059 Berlin",Neukölln,Kooperationstoilette,,Bouldergarten,"Mo-Fr 08:00-23:00 | Sa, So, Feiertag 10:00-22:00",0,,ja,,ja,unisex,nein,52.479273,13.451571
+5009,Stresemannstraße 15 | 10963 Berlin,Friedrichshain-Kreuzberg,Kooperationstoilette,,Zum Frosch,Mo-Sa 17:00-00:00,0,,nein,,nein,getrennt,ja,52.499289,13.388171
+5010,Willibald-Alexis-Straße 31 | 10965 Berlin,Friedrichshain-Kreuzberg,Kooperationstoilette,,Zur Bierpause,Mo-So 10:00-22:00,0,,nein,,nein,getrennt,ja,52.487611,13.392628
+5011,"Potsdamer Straße 157, 10783 Berlin",Tempelhof-Schöneberg,Kooperationstoilette,,Haus des Humanismus,"Mo, Mi 10:00-16:00, Di, Do 10:00-17:00, Fr 10:00-14:00",0,,ja,,ja,unisex,nein,52.495,13.3614
+5012,"Lehrter Straße 24e, 10557 Berlin",Mitte,Kooperationstoilette,,Zazza Moabit,Täglich 07:00-19:00,0,,ja,,nein,unisex,nein,52.532785,13.360581
+5013,"Alt-Köpenick 16, 12555 Berlin",Treptow-Köpenick,Kooperationstoilette,,Altstadtcafé Cöpenick,Mo-So 10:00-18.30,0,,ja,,ja,getrennt,nein,52.44643,13.574729
+5014,"Hermannstraße 179, 12049 Berlin",Neukölln,Kooperationstoilette,,21 gramm,Di-So 10:00-17:00,0,,ja,,ja,unisex,nein,52.472329,13.429203
+5015,"Wilmersdorfer Str. 96/97, 10629 Berlin",Charlottenburg-Wilmersdorf,Kooperationstoilette,,Frau Behrens Torten,Mo-So 11:00-19:00,0,,nein,,nein,unisex,nein,52.501807,13.308062
+5016,"Rheinstr. 65, 12159 Berlin",Tempelhof-Schöneberg,Kooperationstoilette,,Frau Behrens Torten,Mo-So 11:00-19:00,0,,nein,,nein,unisex,nein,52.471143,13.335204
+5017,"Bergmannstr. 3, 10961 Berlin",Friedrichshain-Kreuzberg,Kooperationstoilette,,Frau Behrens Torten,Mo-So 11:00-18:00,0,,nein,,ja,getrennt,nein,52.489831,13.387921
+5018,"Franz-Mehring-Platz 1, 10243 Berlin",Friedrichshain-Kreuzberg,Kooperationstoilette,,FMP1,Mo-So 06:00-22:00,0,,nein,,nein,unisex,nein,52.5128,13.44
+5019,"Wildenowstr. 12a, 13353 Berlin",Mitte,Kooperationstoilette,,Beste Bar,"Mo-Fr 16:00-01:00, Sa, So 16:00-03:00",0,,ja,,nein,unisex,nein,52.5128,13.3606
+5020,"Auguststr. 92, 10117 Berlin",Mitte,Kooperationstoilette,,Denkmallounge,"Mo-Do 16:00-00:00, Fr 16:00-02:00, Sa-So 13:00-02:00",0,,ja,,nein,getrennt,ja,52.5258,13.3903
+5021,"Emser Str. 8/9, 12051",Neukölln,Kooperationstoilette,,Bajszel Programmschänke,"Mo-Do, So 16:00-00:00, Fr-Sa 16:00- 02:00",0,,nein,,nein,getrennt,ja,52.4697,13.4397
+5022,"Müggelheimer Str. 4, 12555 Berlin",Treptow-Köpenick,Kooperationstoilette,,J&M One,Mo-So 12:00-01:00,0,,nein,,nein,getrennt,ja,52.4436,13.5792
+5023,"Muskauer Straße 49a, 10997 Berlin",Friedrichshain-Kreuzberg,Kooperationstoilette,,Tante Lisbeth,"Mo-Mi 16:00-01:00 Uhr, Do 16:00-02:00, Fr - Sa 14:00-04:00 Uhr | So 15:00-00:00 Uhr",0,,nein,,nein,unisex,ja,52.5011,13.4319
+5024,"Schlesische Str. 16, 10997 Berlin",Friedrichshain-Kreuzberg,Kooperationstoilette,,Zur Fetten Ecke,"Mo-Mi 17:00-01:00, Do 17:00-02:00, Fr, Sa 16:00-04:00, So 16:00-01:00",0,,nein,,nein,unisex,ja,52.4989,13.4456
+5025,"Sanderstr. 11, 12047 Berlin",Neukölln,Kooperationstoilette,,dorf,"Mo-Mi 17:00-01:00, Do 17:00-02:00, Fr,Sa 17:00-04:00, So 17:00-01:00",0,,ja,,nein,getrennt,ja,52.4922,13.4261
+5027,"Bevernstraße 5, 10997",Friedrichshain-Kreuzberg,Kooperationstoilette,,Oberbaumeck,"Mo-Fr 17:00-01:00 | Sa, So 14:30-04:00",0,,nein,,nein,getrennt,ja,52.5014,13.4428
+5028,"Maxstraße 10c, 13347 Berlin",Mitte,Kooperationstoilette,,Buchbistro Frau Polda,"Mo-Mi, Fr, Sa 10:00-19:00",0,,nein,,ja,unisex,nein,52.55,13.3642
+5029,"Paul-Lincke Ufer 11, 10999 Berlin",Friedrichshain-Kreuzberg,Kooperationstoilette,,Bistro Grigri,"März-September: Di-So 12:0-00:00 | Oktober-Februar: Do 18:00-00:00, Fr-So 12:00-22:00",0,,nein,,nein,getrennt,nein,52.4925,13.4333
+5030,"Kopenhagener Str. 37, 10437 Berlin",Pankow,Kooperationstoilette,,Café Frau Krüger,Mo-So 10:00-18:00,0,,nein,,ja,unisex,nein,52.5483,13.4008
+5031,"Stresemannstr. 52, 10963 Berlin",Friedrichshain-Kreuzberg,Kooperationstoilette,,Edeka Gerstmann,Mo-Sa 07:00-00:00,0,,ja,,ja,unisex,nein,52.5022,13.3858
+5032,"Karl-Marx-Platz 16, 12043 Berlin",Neukölln,Kooperationstoilette,,Café Neukölln,Mo-Do 12:00-22:00 | Fr-So 12:00-00:00,0,,nein,,ja,unisex,nein,52.4739,13.4428
+5033,"Caligariplatz 1, 13086",Pankow,Kooperationstoilette,,Brotfabrik,Mo-So 08:00-01:00,0,,ja,,ja,getrennt,nein,52.552582,13.430491
+5034,"Knaackstr. 94, 10435 Berlin",Pankow,Kooperationstoilette,,Musikkneipe Doors,Mo-Sa 18:00 - 02:00,0,,nein,,nein,getrennt,ja,52.539918,13.414724
+5035,"Landsberger Allee 48, 10249 Berlin",Friedrichshain-Kreuzberg,Kooperationstoilette,,Café Felino,Mi-So 10:00-18:00,0,,ja,,ja,unisex,nein,52.524011,13.441443
+5036,"Enzianstr. 2, 12203 Berlin",Steglitz-Zehlendorf,Kooperationstoilette,,LaLa Noodle of Sichuan,Do-Di 12:00-20:00,0,,nein,,nein,unisex,nein,52.448628,13.305194
+5037,"Blissestr. 18, 10713 Berlin",Charlottenburg-Wilmersdorf,Kooperationstoilette,,Eva-Lichtspiele,"Mo-Fr 15:00-22:30, Sa 13:00-22:30, So 11:00-22:30",0,,nein,,nein,getrennt,nein,52.484711,13.320025
+5038,"Winsstr. 22, 10405 Berlin",Pankow,Kooperationstoilette,,Jolu Naturkosmetik,"Di-Fr 10:00-19:00, Sa 11:00-15:00",0,,ja,,ja,unisex,nein,52.534607,13.426486
+6001,Bahnhof Zoologischer Garten,Charlottenburg-Wilmersdorf,WC in Bahnhof,WC im Gebäude,SANIFAIR,,1,,ja,ja,nein,getrennt,nein,52.507434,13.332561
+6002,Herbert-von-Karajan-Straße,Mitte,Park oder autarke,,EcoToiletten GmbH,24h,,,,,,unisex,nein,52.509736,13.367889
+6003,"Alt-Stralau, Engelwiese",Friedrichshain-Kreuzberg,Park oder autarke,Finizio Libre,EcoToiletten GmbH,24h,0,,nein,ja,nein,unisex,nein,52.497292,13.472638
+6004,"Grunewald West, Kronprinzessinnenweg 120",Steglitz-Zehlendorf,WC in Gebäude,WC im Gebäude,SANIFAIR,,1,,ja,ja,nein,getrennt,nein,52.433945,13.191804
+6005,Friedhof Heerstraße (an der Friedhofskapelle),Charlottenburg-Wilmersdorf,Friedhof,Friedhof,Bezirk,Frühling/Herbst (März/April und September/Oktober): 07:30-20:00 Uhr | Sommer (Mai bis August ) 7:30-21:00 Uhr | Winter (November bis Februar) 8:00-18:00 Uhr |,0,,,,nein,,nein,52.514883,13.249078
+6006,Friedhof Ruhleben (altes Verwaltungsgebäude),Charlottenburg-Wilmersdorf,Friedhof,Friedhof,Bezirk,Frühling/Herbst (März/April und September/Oktober): 07:30-20:00 Uhr | Sommer (Mai bis August ) 7:30-21:00 Uhr | Winter (November bis Februar) 8:00-18:00 Uhr |,0,,,,nein,,nein,52.525284,13.23108
+6007,Friedhof Heerstraße (Eingangsbereich Insterburgallee),Charlottenburg-Wilmersdorf,Friedhof,Friedhof,Bezirk,Frühling/Herbst (März/April und September/Oktober): 07:30-20:00 Uhr | Sommer (Mai bis August ) 7:30-21:00 Uhr | Winter (November bis Februar) 8:00-18:00 Uhr |,0,,,,nein,,nein,52.512298,13.253641
+6009,Friedhof Schmargendorf,Charlottenburg-Wilmersdorf,Friedhof,Friedhof,Bezirk,Montag bis Freitag 7:30-15:30 |,0,,,,nein,,nein,52.473386,13.292135
+6010,Friedhof Wilmersdorf,Charlottenburg-Wilmersdorf,Friedhof,Friedhof,Bezirk,Frühling/Herbst (März/April und September/Oktober): 07:30-20:00 Uhr | Sommer (Mai bis August ) 7:30-21:00 Uhr | Winter (November bis Februar) 8:00-18:00 Uhr |,0,,ja,ja,nein,,nein,52.487212,13.310068
+6011,Bahnhof Ostkreuz,Friedrichshain-Kreuzberg,WC in Bahnhof,WC im Gebäude,SANIFAIR,,1,Bargeld/Karte,ja,ja,nein,getrennt,nein,52.502891,13.468614
+6012,Bahnhof Ostbahnhof,Friedrichshain-Kreuzberg,WC in Bahnhof,WC im Gebäude,rail & fresh,,1,,ja,ja,nein,getrennt,nein,52.510382,13.434911
+6013,"Park am Gleisdreieck, Westpark",Friedrichshain-Kreuzberg,Park oder autarke,Park oder autarke,Grün Berlin GmbH,,0,,ja,ja,nein,unisex,nein,52.498653,13.371309
+6014,"Park am Gleisdreieck, Poststellwerk",Friedrichshain-Kreuzberg,Park oder autarke,Park oder autarke,Grün Berlin GmbH,,0,,ja,ja,nein,unisex,nein,52.494992,13.376266
+6015,Rotes Rathaus,Mitte,im Straßenland,automatisches WC,Ströer GmbH,24h,0,,,,nein,getrennt,nein,52.51986,13.406882
+6016,"Park am Gleisdreieck, Ostpark",Friedrichshain-Kreuzberg,Park oder autarke,,Grün Berlin GmbH,,,,,,,unisex,nein,52.49442,13.379196
+6017,Bahnhof Lichtenberg,Lichtenberg,WC in Bahnhof,WC im Gebäude,rail & fresh,,1,,ja,ja,nein,getrennt,nein,52.509423,13.497073
+6018,Kienbergpark,Marzahn-Hellersdorf,Park oder autarke,Park oder autarke,Grün Berlin GmbH,,0,,ja,ja,nein,unisex,nein,52.530618,13.58944
+6019,Bahnhof Gesundbrunnen,Mitte,WC in Bahnhof,WC im Gebäude,SANIFAIR,,1,,ja,ja,nein,getrennt,nein,52.549175,13.390076
+6020,Gesundbrunnencenter,Mitte,WC in Gebäude,WC im Gebäude,SANIFAIR,,1,,ja,ja,nein,getrennt,nein,52.549799,13.389491
+6021,Bahnhof Potsdamer Platz,Mitte,WC in Bahnhof,WC im Gebäude,rail & fresh,,1,,ja,ja,nein,getrennt,nein,52.509403,13.37664
+6022,Bahnhof Hauptbahnhof,Mitte,WC in Bahnhof,WC im Gebäude,rail & fresh,24h,1,Bar/Karte/Paypal,ja,ja,nein,getrennt,nein,52.524636,13.369861
+6023,Bahnhof Friedrichstraße,Mitte,WC in Bahnhof,WC im Gebäude,SANIFAIR,,1,,nein,,nein,getrennt,nein,52.520174,13.386988
+6024,Bahnhof Alexanderplatz,Mitte,WC in Bahnhof,WC im Gebäude,SANIFAIR,,1,,ja,ja,nein,getrennt,nein,52.521457,13.411079
+6025,Hasenheide - Hasenschänke,Neukölln,Gastronomie/Einzelhandel,WC im Gebäude,Pächter,Bei Öffnung des Kiosks,0,,ja,ja,nein,,nein,52.48257,13.416576
+6026,Friedhof Lilienthalstraße - Lilienthalstraße 7,Neukölln,Friedhof,Friedhof,Bezirk,Mit Schlüssel während Trauerfeiern,0,,nein,,nein,,nein,52.486669,13.408314
+6027,Friedhof Columbiadamm - Columbiadamm 122,Neukölln,Friedhof,Friedhof,Bezirk,Mit Schlüssel während Trauerfeiern,0,,ja,ja,nein,,nein,52.480363,13.408458
+6028,Friedhof Urnenhain - Leonberger Ring 54,Neukölln,Friedhof,Friedhof,Bezirk,Mit Schlüssel während Trauerfeiern,0,,nein,,nein,,nein,52.428134,13.426447
+6029,Friedhof Alt-Buckow - Alt-Buckow 39B,Neukölln,Friedhof,Friedhof,Bezirk,Mit Schlüssel während Trauerfeiern,0,,nein,,nein,,nein,52.421478,13.430575
+6030,Friedhof Koppelweg - Koppelweg 10,Neukölln,Friedhof,Friedhof,Bezirk,Mit Schlüssel während Trauerfeiern,0,,ja,ja,nein,,nein,52.44507,13.431894
+6031,Parkfriedhof Neukölln - Buckower Damm 148,Neukölln,Friedhof,Friedhof,Bezirk,Mit Schlüssel während Trauerfeiern,0,,ja,ja,nein,,nein,52.431152,13.432548
+6032,Friedhof Buschkrugallee - Buschkrugallee 38,Neukölln,Friedhof,Friedhof,Bezirk,Mit Schlüssel während Trauerfeiern,0,,ja,ja,nein,,nein,52.460397,13.446295
+6033,Café im Park am Buschkrug,Neukölln,Gastronomie/Einzelhandel,WC im Gebäude,Pächter,Bei Öffnung des Kiosks,0,,ja,ja,nein,,nein,52.453899,13.451172
+6034,Friedhof Rudow - Köpenicker Straße 131,Neukölln,Friedhof,Friedhof,Bezirk,Mit Schlüssel während Trauerfeiern,0,,nein,,nein,,nein,52.420983,13.503957
+6035,"Kiosk im Nordpark, Ursulinenstraße",Neukölln,Gastronomie/Einzelhandel,WC im Gebäude,Pächter,Bei Öffnung des Kiosks,0,,ja,ja,nein,,nein,52.405265,13.506266
+6036,Mauerpark (Erweiterung),Pankow,Park oder autarke,Park oder autarke,Grün Berlin GmbH,,0,,ja,ja,nein,unisex,nein,52.544011,13.401141
+6037,Botanischer Volkspark Pankow Blankenfelde,Pankow,Park oder autarke,Park oder autarke,,,0,,nein,,nein,unisex,nein,52.6053,13.395447
+6039,Bürgerpark Pankow Café Rosengarten,Pankow,Gastronomie/Einzelhandel,WC im Gebäude,Pächter,,0.5,,ja,ja,nein,,nein,52.569787,13.394228
+6040,Rathaus Pankow,Pankow,öffentliches Gebäude,öffentliches Gebäude,Bezirk,"Mo: 8-16 Uhr | Di, Do: 9:30-18 Uhr | Mi: 8-14 Uhr | Fr: 8-13 Uhr",0,,zum Teil,,nein,,nein,52.568999,13.402306
+6041,Rathaus Weißensee,Pankow,öffentliches Gebäude,öffentliches Gebäude,Bezirk,"Mo: 8-16 Uhr | Di, Do: 9:30-18 Uhr | Mi: 8-14 Uhr | Fr: 8-13 Uhr",0,,zum Teil,,nein,,nein,52.559566,13.466789
+6043,"Landeseigener Friedhof Reinickendorf Humboldtstraße 74-90, 13403 Berlin",Reinickendorf,Friedhof,Friedhof,Bezirk,,0,,nein,,nein,,nein,52.570537,13.334532
+6044,"Landeseigener Friedhof Wittenau Thiloweg 2, 13437 Berlin",Reinickendorf,Friedhof,Friedhof,Bezirk,,0,,ja,ja,nein,,nein,52.589808,13.321791
+6045,"Landeseigener Friedhof Am Fließtal Waidmannsluster Damm 13, 13509 Berlin",Reinickendorf,Friedhof,Friedhof,Bezirk,,0,,nein,,nein,,nein,52.59632,13.289014
+6046,"Landeseigener Friedhof Tegel Wilhelm-Blume-Allee 3, 13509 Berlin",Reinickendorf,Friedhof,Friedhof,Bezirk,,0,,nein,,nein,,nein,52.592511,13.28787
+6047,"Landeseigener Friedhof Heiligensee Sandhauser Straße 110, 13505 Berlin",Reinickendorf,Friedhof,Friedhof,Bezirk,,0,,nein,,nein,,nein,52.598461,13.215635
+6048,"Landeseigener Friedhof Hermsdorf Frohnauer Straße 112-122, 13465 Berlin",Reinickendorf,Friedhof,Friedhof,Bezirk,,0,,ja,ja,nein,,nein,52.628574,13.282445
+6049,"Landeseigener Friedhof Frohnau Hainbuchenstraße 64-76, 13465 Berlin",Reinickendorf,Friedhof,Friedhof,Bezirk,,0,,ja,ja,nein,,nein,52.638689,13.265136
+6050,"Landeseigener Friedhof Lübars Zabel-Krüger-Damm 176-186, 13469 Berlin",Reinickendorf,Friedhof,Friedhof,Bezirk,,0,,ja,ja,nein,,nein,52.6101,13.331707
+6051,"Landeseigener Friedhof Hermsdorf II Schulzendorfer Straße 53c, 13467 Berlin",Reinickendorf,Friedhof,Friedhof,Bezirk,,0,,ja,ja,nein,,nein,52.611401,13.303381
+6052,Landhausgarten Fraenkel,Spandau,Park oder autarke,Park oder autarke,,"während der Öffnungszeiten der Gartenanlage (Mo-Do 8-14 Uhr, Mai-September zusätzlich Fr-So 10-18 Uhr)",0,,nein,ja,nein,unisex,nein,52.445136,13.130166
+6053,Landschaftsfriedhof Gatow,Spandau,Friedhof,Friedhof,Bezirk,während der Öffnungszeiten des Friedhofs (Oktober-März 7.30-18.00 Uhr; April bis September 7.30-20.00 Uhr),0,,nein,nein,nein,,nein,52.497089,13.154768
+6054,Friedhof in den Kisseln,Spandau,Friedhof,Friedhof,,während der Öffnungszeiten des Friedhofs (Oktober-März 7.30-18.00 Uhr; April bis September 7.30-20.00 Uhr),0,,nein,nein,nein,,nein,52.559191,13.17454
+6055,Friedhof Staaken,Spandau,Friedhof,Friedhof,,während der Öffnungszeiten des Friedhofs (Oktober-März 7.30-18.00 Uhr; April bis September 7.30-20.00 Uhr),0,,nein,ja,nein,,nein,52.525277,13.13271
+6056,Bahnhof Spandau,Spandau,WC in Bahnhof,WC im Gebäude,rail & fresh,tgl. 6-22 Uhr,1,,ja,ja,nein,getrennt,nein,52.534681,13.197412
+6057,Spektepark,Spandau,Gastronomie/Einzelhandel,WC im Gebäude,Pächter,April-Oktober | (während der Öffnungszeiten des Kiosks),0,,nein,ja,nein,,nein,52.545943,13.163271
+6058,"Friedhof Wannsee, Friedenstr. 8-10, 14109 Berlin",Steglitz-Zehlendorf,Friedhof,Friedhof,Bezirk,,0,,,,nein,,nein,52.413633,13.141648
+6059,"Königin-Luise-Str. 57 (Friedhof), 14195 Berlin",Steglitz-Zehlendorf,Friedhof,Friedhof,Bezirk,,0,,,,nein,,nein,52.458897,13.286124
+6060,"Thuner Platz 2-4 (Friedhof), 12205 Berlin",Steglitz-Zehlendorf,Friedhof,Friedhof,Bezirk,,,,,,nein,,nein,52.423443,13.296337
+6061,"Bergstr. 38 (Friedhof), 12169 Berlin",Steglitz-Zehlendorf,Friedhof,Friedhof,Bezirk,,0,,,,nein,,nein,52.458623,13.342149
+6062,"Wasgensteig 30 (Friedhof), 14129 Berlin",Steglitz-Zehlendorf,Friedhof,Friedhof,Bezirk,,0,,ja,ja,nein,,nein,52.424095,13.216294
+6064,Bahnhof Wannsee,Steglitz-Zehlendorf,WC in Bahnhof,WC im Gebäude,rail & fresh,,1,,ja,ja,ja,getrennt,nein,52.421407,13.179808
+6065,"Pächter der Gewerbeeinheit - (Perelsplatz 1, 12159 Berlin)",Tempelhof-Schöneberg,Gastronomie/Einzelhandel,WC im Gebäude,Pächter,,,,,,nein,,nein,52.475976,13.335154
+6066,"Rathaus Schöneberg, | John-F.-Kennedy-Platz",Tempelhof-Schöneberg,öffentliches Gebäude,öffentliches Gebäude,Bezirk,"Mo, Mi, Fr: 08:00-15:00; Di, Do: 10:00-18:00 (Öffnungszeiten des Bürgeramts)",0,,ja,ja,nein,,nein,52.484799,13.344025
+6068,Gesundheitsamt Rathausstraße 27 / Kaiserstraße 12105 Berlin,Tempelhof-Schöneberg,öffentliches Gebäude,öffentliches Gebäude,Bezirk,,0,,ja,ja,nein,,nein,52.445892,13.379171
+6069,"Gebäude des Bezirks, Jugendamt, Strelitzstraße 15/17 / Machonstraße",Tempelhof-Schöneberg,öffentliches Gebäude,öffentliches Gebäude,Bezirk,,0,,ja,ja,nein,,nein,52.449324,13.383063
+6070,"Alt-Tempelhof 21, 12103 Berlin",Tempelhof-Schöneberg,Gastronomie/Einzelhandel,WC im Gebäude,Pächter,,,,,,nein,,nein,52.466001,13.385261
+6071,"Rathaus Tempelhof, Tempelhofer Damm 165",Tempelhof-Schöneberg,öffentliches Gebäude,öffentliches Gebäude,Bezirk,"Mo, Mi, Fr: 08:00-15:00; Di, Do: 10:00-18:00 (Öffnungszeiten des Bürgeramts)",0,,ja,ja,nein,,nein,52.462447,13.386007
+6072,"Gemeinschaftshaus Lichtenrade Barnetstraße 11, 12305 Berlin",Tempelhof-Schöneberg,öffentliches Gebäude,öffentliches Gebäude,Bezirk,,0,,ja,ja,nein,,nein,52.394338,13.405554
+6073,"Tempelhofer Feld, Crashgate",Neukölln,Park oder autarke,Park oder autarke,Grün Berlin GmbH,Öffnungszeiten Tempelhofer Feld,0,,nein,ja,ja,unisex,nein,52.470173,13.416244
+6074,"Tempelhofer Feld, Oderstr,",Neukölln,WC in Gebäude,WC im Gebäude,Grün Berlin GmbH,Öffnungszeiten Tempelhofer Feld,0,,ja,,ja,,nein,52.476957,13.418318
+6075,Bahnhof Südkreuz (Ost),Tempelhof-Schöneberg,WC in Bahnhof,WC im Gebäude,rail & fresh,,1,,ja,ja,nein,getrennt,nein,52.475514,13.366263
+6076,Bahnhof Südkreuz (West),Tempelhof-Schöneberg,WC in Bahnhof,WC im Gebäude,rail & fresh,,1,,ja,ja,nein,getrennt,nein,52.475828,13.364418
+6077,"Gebäude des Bezirks, Kinder- und Jugendpsychiatrischer Dienst, Welserstraße 23, 10777 Berlin",Tempelhof-Schöneberg,öffentliches Gebäude,öffentliches Gebäude,Bezirk,,0,,ja,ja,nein,,nein,52.49854,13.341926
+6078,"Tempelhofer Feld, Columbiadamm, Geb.130",Tempelhof-Schöneberg,WC in Gebäude,WC im Gebäude,Grün Berlin GmbH,Öffnungszeiten Tempelhofer Feld,0,,nein,,nein,,nein,52.481036,13.406019
+6079,"Tempelhofer Feld, Biergarten",Neukölln,WC in Gebäude,WC im Gebäude,Grün Berlin GmbH,Öffnungszeiten Tempelhofer Feld,0,,ja,ja,ja,,nein,52.479183,13.409296
+6080,"Tempelhofer Feld, Tempelhofer Damm, Tor 9",Tempelhof-Schöneberg,WC in Gebäude,WC im Gebäude,Grün Berlin GmbH,Öffnungszeiten Tempelhofer Feld,0,,ja,ja,ja,,nein,52.471554,13.385881
+6081,"Tempelhofer Feld, Projektflächen Allmende",Neukölln,Park oder autarke,Park oder autarke,Grün Berlin GmbH,Öffnungszeiten Tempelhofer Feld,0,,ja,ja,ja,unisex,nein,52.474429,13.417064
+6082,"Rathaus Neue Krugallee 4,12435 Berlin",Treptow-Köpenick,öffentliches Gebäude,öffentliches Gebäude,Bezirk,6-20 Uhr,0,,ja,ja,nein,,nein,52.483511,13.480269
+6083,"Friedhof Baumschulenweg, Kiefholzstraße 221-228, 12437 Berlin",Treptow-Köpenick,Friedhof,Friedhof,Bezirk,nur während Betriebsablauf 8- 14 Uhr,0,,,,nein,,nein,52.46053,13.49343
+6084,"Bürgerhaus Altglienicke Ortolfstr. 182-184, 12524 Berlin",Treptow-Köpenick,öffentliches Gebäude,öffentliches Gebäude,Bezirk,,0,,ja,ja,nein,,nein,52.403193,13.528537
+6085,"Friedhof Oberschöneweide, Verlängerte Rathenaustr. 131 a, 12459 Berlin",Treptow-Köpenick,Friedhof,Friedhof,Bezirk,nur während Betriebsablauf,0,,,,nein,,nein,52.46336,13.53482
+6086,"Friedhof Adlershof, Friedlander Straße 156, 12489 Berlin",Treptow-Köpenick,Friedhof,Friedhof,Bezirk,5-18 Uhr,0,,,,nein,,nein,52.44318,13.54731
+6087,"Toilette i. Marktimbiss Adlershof, Dörpfeldstr., 12849 Berlin",Treptow-Köpenick,Gastronomie/Einzelhandel,WC im Gebäude,Pächter,,0.5,,,,nein,,nein,52.437948,13.548111
+6088,Rathaus Alt-Köpenick 21,Treptow-Köpenick,öffentliches Gebäude,öffentliches Gebäude,Bezirk,"Mo 07:30-15:30, Mi: 07:30-14:00, Fr. 07:30-13:00; Di, Do: 10:00-18:00 (Öffnungszeiten des Bürgeramts)",0,,ja,ja,nein,,nein,52.445753,13.574851
+6091,"Friedhof Grünau, Rabindranath-Tagore-Straße 18-20, 12527 Berlin",Treptow-Köpenick,Friedhof,Friedhof,Bezirk,während Öffnungszeiten Friedhof,0,,,,nein,,nein,52.40732,13.59041
+6092,"Friedhof Müggelheim, Gosener Landstraße 1 / Im Jagen 127, 12559 Berlin",Treptow-Köpenick,Friedhof,Friedhof,Bezirk,während Öffnungszeiten Friedhof,0,,,,nein,,nein,52.406629,13.675072
+6093,"Friedhof Rahnsdorf, Fürstenwalder Allee 93, 12589 Berlin",Treptow-Köpenick,Friedhof,Friedhof,Bezirk,während Öffnungszeiten Friedhof,0,,,,nein,,nein,52.43754,13.69588
+6094,Kottbusser Tor,Friedrichshain-Kreuzberg,Park oder autarke,Park oder autarke,,24h,0,,nein,nein,nein,unisex,nein,52.498985,13.418311
+6096,Wasgensteig 30 (Kapelle Friedhof),Steglitz-Zehlendorf,Friedhof,Friedhof,Bezirk,,0,,,,,,nein,52.422863,13.212786
+6097,Mall of Berlin,Mitte,WC in Gebäude,WC im Gebäude,SANIFAIR,,1,,,,,,nein,52.510636,13.382534
+6098,Bürgeramt Michael-Brückner-Straße 1a,Treptow-Köpenick,öffentliches Gebäude,öffentliches Gebäude,Bezirk,Mo: 07:30-15:30 | Di: 10:00-18:00 | Mi: 07:30-14:00 | Do: 10:00-18:00 | Fr: 07:30-13:00,0,,ja,ja,ja,,nein,52.45611,13.510714
+6099,"Wilhelms Burger, Kleiner Tiergarten",Mitte,Gastronomie/Einzelhandel,WC im Gebäude,Pächter,Bei Öffnung des Restaurants,,,,,,,nein,52.526019,13.343535
+6100,"Tempelhofer Feld, Tempelhofer Damm, Laderampe",Tempelhof-Schöneberg,WC in Gebäude,WC im Gebäude,Grün Berlin GmbH,Öffnungszeiten Tempelhofer Feld,0,,ja,ja,ja,,nein,52.47557,13.38785
+6101,"Tempelhofer Feld, Friedhofsmauer",Neukölln,WC in Gebäude,WC im Gebäude,Grün Berlin GmbH,Öffnungszeiten Tempelhofer Feld,0,,ja,ja,ja,,nein,52.47897,13.41367
+6102,Natur Park Südgelände,Tempelhof-Schöneberg,Sanitärcontainer,Sanitärcontainer,Grün Berlin GmbH,Öffnungszeiten des Parks,1,Bargeld,nein,ja,ja,getrennt,nein,52.45975,13.35794
+6103,Am Eierhäuschen,Treptow-Köpenick,Sanitärcontainer,Sanitärcontainer,Grün Berlin GmbH,Öffnungszeiten Biergarten,0,,,,nein,getrennt,nein,52.484835,13.493867
+6104,"Bezirksamt Lichtenberg, Alt-Friedrichsfelde 60",Lichtenberg,öffentliches Gebäude,Bürgeramt,Bezirk,Mo-Fr: 8-18 Uhr,0,,ja,,nein,,nein,52.508359,13.525668
+6105,Rathaus Lichtenberg,Lichtenberg,öffentliches Gebäude,Bürgeramt,Bezirk,Mo-Fr 06:30-21:30 Uhr,0,,ja,,nein,,nein,52.515937,13.479787
+6106,Anton-Saefkow-Bibliothek,Lichtenberg,öffentliches Gebäude,Bibliothek,Bezirk,Mo-Di: 9-19 Uhr | Mi: 13-19 Uhr | Do-Sa: 9-18 Uhe,0,,ja,,nein,,nein,52.530613,13.470554
+6107,"Bezirksamt Lichtenberg, Große-Leege-Straße 103",Lichtenberg,öffentliches Gebäude,Bürgeramt,Bezirk,Mo-Fr: 8-18 Uhr,0,,ja,,nein,,nein,52.545126,13.499873
+6108,"Rathaus Neukölln, Karl-Marx-Straße 83",Neukölln,öffentliches Gebäude,öffentliches Gebäude,Bezirk,6-20 Uhr,0,,ja,ja,ja,,nein,52.481501,13.435174
+6109,"Volkshochschule Neukölln, Boddinstraße 34",Neukölln,öffentliches Gebäude,öffentliches Gebäude,Bezirk,6-20 Uhr,0,,nein,ja,ja,,nein,52.479878,13.426662
+6110,"Rathaus Reinickendorf, Erdgeschoss, Eichborndamm 215, 13437 Berlin",Reinickendorf,öffentliches Gebäude,WC im Gebäude,Bezirk,Mo-Fr: 8-18 Uhr,0,,nein,ja,nein,,nein,52.589028,13.324246
+6111,"Museum Lichtenberg, Türrschmidtstraße 24",Lichtenberg,öffentliches Gebäude,Museum,Bezirk,Di-So: 11-18 Uhr,0,,nein,nein,nein,,nein,52.503027,13.480872
+6112,Dienstgebäude Luisenstraße 16,Treptow-Köpenick,öffentliches Gebäude,öffentliches Gebäude,Bezirk,"Mo-Do 6-18 Uhr, Fr-7-15 Uhr",0,,nein,nein,ja,,nein,52.440949,13.5782
+6113,Dienstgebäude Amtsstraße 1,Treptow-Köpenick,öffentliches Gebäude,öffentliches Gebäude,Bezirk,"Mo-Do 6-16 Uhr, Fr-7-15 Uhr",0,,,,nein,,nein,52.444101,13.578984
+6114,"Humboldt-Forum, Toilette für alle",Mitte,öffentliches Gebäude,,Stiftung Humboldt Forum im Berliner Schloss,"Mo: 10:30 - 18:30 Uhr, Di: Geschlossen, Mi-So: 10:30 - 18:30 Uhr",,,ja,ja,,,nein,52.517293,13.401804
+6120,Friedhof Heidefriedhof,Tempelhof-Schöneberg,Friedhof,,Bezirk,während Öffnungszeiten Friedhof,0,,,,nein,,nein,52.437821,13.39316
+6121,Friedhof Stubenrauchstraße,Tempelhof-Schöneberg,Friedhof,,Bezirk,während Öffnungszeiten Friedhof,0,,,,nein,,nein,52.47582,13.322857
+6122,Friedhof Turiner Straße,Mitte,Friedhof,,Bezirk,während Öffnungszeiten Friedhof,0,,,,nein,,nein,52.548979,13.359324
+6123,Parkfriedhof Marzahn,Marzahn-Hellersdorf,Friedhof,,Bezirk,während Öffnungszeiten Friedhof,0,,,,nein,,nein,52.544897,13.540759
+6124,Zentralfriedhof Friedrichsfelde,Lichtenberg,Friedhof,,Bezirk,während Öffnungszeiten Friedhof,0,,,,nein,,nein,52.518322,13.514795
+6125,Friedhof Pankow III,Pankow,Friedhof,,Bezirk,während Öffnungszeiten Friedhof,0,,,,nein,,nein,52.57111,13.386729
+6178,S+U Brandenburger Tor | Unter den Linden 56,Mitte,Im Straßenland,automatisches WC,Wall GmbH,24h,0.5,,,,nein,,nein,52.516609,13.381269
+6210,"Messedamm, Avus Raststätte",Charlottenburg-Wilmersdorf,WC in Gebäude,WC im Gebäude,,24h,1,,,,,,nein,52.501883,13.278231
+6217,Singer Straße (Plansche),Mitte,Park oder autarke,EcoToilette Autark+Modular,,24h,0,,ja,ja,ja,unisex,nein,52.517268,13.422913
+6218,Weydemeyerstraße (Plansche),Mitte,Park oder autarke,EcoToilette Autark+Modular,,24h,0,,ja,ja,ja,unisex,nein,52.520783,13.427038
+6303,"Heinrich-Schulz-Bibliothek, Otto-Suhr-Allee 98",Charlottenburg-Wilmersdorf,öffentliches Gebäude,Bibliothek,Bezirk,,0,,ja,,,,nein,52.51704,13.30876
+6304,Landschaftspark Herzberge,Lichtenberg,Park oder autarke,Finizio Libre,EcoToiletten GmbH,24h,0,,nein,ja,nein,unisex,nein,52.521518,13.507798
+6309,"ZLB / Amerika Gedenkbibliothek, Blücherplatz 1",Friedrichshain-Kreuzberg,öffentliches Gebäude,Bibliothek,Bezirk,Mo-Fr: 10-21 Uhr | Sa: 10-19 Uhr | So: 11-17 Uhr,0,,ja,ja,nein,,nein,52.496533,13.392446
+6310,"Bezirkszentralbibliothek Pablo Neruda, Frankfurter Allee 14a",Friedrichshain-Kreuzberg,öffentliches Gebäude,Bibliothek,Bezirk,Mo-Sa: 10-19 Uhr,0,,ja,,,,nein,52.514584,13.457162
+6311,"Kinder- und Jugendbibliothek, Blücherplatz 1",Friedrichshain-Kreuzberg,öffentliches Gebäude,Bibliothek,Bezirk,"Mo-Fr: 13-19 Uhr, | Sa: 10-19 Uhr | So: 11-17 Uhr",0,,ja,,,,nein,52.496742,13.393281
+6312,"Wilhelm-Liebknecht-/Namik-Kemal-Bibliothek, Adalbertstraße 2",Friedrichshain-Kreuzberg,öffentliches Gebäude,Bibliothek,Bezirk,Mo-Sa: 10-19 Uhr,0,,ja,,,,nein,52.499971,13.418627
+6313,"Bürgeramt 1, Yorckstraße 4-11",Friedrichshain-Kreuzberg,öffentliches Gebäude,Bürgeramt,Bezirk,"Mo, Di: 08-12 Uhr, 13-18 Uhr | Mi: 8-14 Uhr | Do: 8-15 Uhr | Fr: 8-13 Uhr | Sa: 9-13 Uhr",0,,,,,,nein,52.4937,13.384992
+6315,"Bürgeramt 3, Frankfurter Allee 35/37",Friedrichshain-Kreuzberg,öffentliches Gebäude,Bürgeramt,Bezirk,"Mo, Di: 08-12 Uhr, 13-18 Uhr | Mi: 8-14 Uhr | Do: 8-15 Uhr | Fr: 8-13 Uhr | Sa: 9-13 Uhr",0,,,,,,nein,52.515271,13.462022
+6316,"Anna-Seghers-Bibliothek, Prerower Platz 2",Lichtenberg,öffentliches Gebäude,Bibliothek,Bezirk,"Mo, Di: 9-19 Uhr | Mi: 13-19 Uhr | Do-Fr: 9-18 Uhr | Sa: 9-13 Uhr",0,,ja,ja,,,nein,52.565013,13.50678
+6317,"Bodo-Uhse-Bibliothek, Erich-Kurz-Straße 9",Lichtenberg,öffentliches Gebäude,Bibliothek,Bezirk,Mo-Di: 9-19 Uhr | Mi: 13-19 Uhr | Do-Fr: 9-18 Uhr | Sa: 9-13 Uhr,0,,ja,ja,,,nein,52.498004,13.521442
+6318,"Egon-Erwin-Kisch-Bibliothek, Frankfurter Allee 149",Lichtenberg,öffentliches Gebäude,Bibliothek,Bezirk,Mo-Di: 9-19 Uhr | Mi: 13-19 Uhr | Do-Fr: 9-18 Uhr | Sa: 9-13 Uhr,0,,ja,ja,,,nein,52.513584,13.482686
+6319,Goebenstraße Piratenspielplatz (Stadtpark Steglitz),Steglitz-Zehlendorf,Park oder autarke,Finizio Libre,EcoToiletten GmbH,24h,0,,nein,ja,nein,unisex,nein,52.448762,13.331362
+6320,Spielplatz am Lauenburger Platz,Steglitz-Zehlendorf,Park oder autarke,EcoToilette Autark+Modular,EcoToiletten GmbH,24h,0,,nein,ja,ja,unisex,nein,52.460491,13.338505
+6321,Cheruskerpark,Tempelhof-Schöneberg,Park oder autarke,Finizio Libre,EcoToiletten GmbH,24h,0,,nein,ja,nein,unisex,nein,52.480429,13.35824
+6322,Heinrich-Lassen-Park,Tempelhof-Schöneberg,Park oder autarke,EcoToilette Autark+Modular,EcoToiletten GmbH,24h,0,,nein,ja,ja,unisex,nein,52.485276,13.348177
+6323,"Bezirkszentralbibliothek Mark Twain, Marzahner Promenade 54",Marzahn-Hellersdorf,öffentliches Gebäude,Bibliothek,Bezirk,"Mo-Di, Do-Fr: 10-19:30 Uhr | Mi: 14-19:30 Uhr | Sa: 10-14 Uhr",0,,ja,ja,,,nein,52.547474,13.556573
+6324,Eingangsbereich Wuhlheide an der Treskowallee,Treptow-Köpenick,Park oder autarke,EcoToilette Autark+Modular,EcoToiletten GmbH,24h,0,,nein,ja,ja,unisex,nein,52.469732,13.526288
+6330,"Berliner Stadtbibliothek, Breite Straße 30-36",Mitte,öffentliches Gebäude,Bibliothek,Bezirk,Mo-Fr 10-21 Uhr | Sa 10-19 Uhr,0,,ja,ja,,,nein,52.515493,13.404263
+6331,"Bezirkszentralbibliothek Philipp Schaeffer, Brunnenstraße 181",Mitte,öffentliches Gebäude,Bibliothek,Bezirk,Mo-Fr: 10-19:30 Uhr | Sa: 10-14 Uhr,0,,ja,ja,,,nein,52.531741,13.400652
+6332,"Bibliothek am Luisenbad, Badstraße 39",Mitte,öffentliches Gebäude,Bibliothek,Bezirk,Mo-Fr: 10-19:30 Uhr | Sa: 10-14 Uhr,0,,ja,ja,,,nein,52.553757,13.380443
+6334,"Schiller-Bibliothek, Müllerstraße 149",Mitte,öffentliches Gebäude,Bibliothek,Bezirk,Mo-Fr: 10-19:30 Uhr | Sa: 10-14 Uhr | So: 12-18 Uhr,0,,ja,ja,,,nein,52.546657,13.357905
+6347,"Bibliothek am Wasserturm, Prenzlauer Allee 227/228",Pankow,öffentliches Gebäude,Bibliothek,Bezirk,Mo-Sa: 8-22 Uhr,0,,ja,ja,,,nein,52.533136,13.420328
+6350,"Heinrich-Böll-Bibliothek, Greifswalder Str. 87",Pankow,öffentliches Gebäude,Bibliothek,Bezirk,Mo-Di: 9-19 Uhr | Mi: 13-19 Uhr | Do-Fr: 9-19 Uhr | Sa-So: 10-19 Uhr,0,,ja,ja,,,nein,52.54211,13.442993
+6351,"Janusz-Korczak-Bibliothek, Berliner Straße 120/121",Pankow,öffentliches Gebäude,Bibliothek,Bezirk,"Mo-Di, Do-Fr: 9-19 Uhr | Mi: 13-19 Uhr | Sa-So: 10-19 Uhr",0,,ja,ja,,,nein,52.568693,13.412989
+6352,"Wolfdietrich-Schnurre-Bibliothek, Bizetstraße 41",Pankow,öffentliches Gebäude,Bibliothek,Bezirk,"Mo-Di, Do-Fr: 10-19 Uhr | Mi: 13-19 Uhr",0,,ja,ja,,,nein,52.547797,13.454226
+6355,"Humboldt-Bibliothek, Karolinenstraße 19",Reinickendorf,öffentliches Gebäude,Bibliothek,Bezirk,Mo-Fr: 11-19 Uhr | Sa: 11-16 Uhr,0,,ja,ja,,,nein,52.592016,13.281203
+6361,"Hauptbibliothek Spandau, Carl-Schurz-Straße13",Spandau,öffentliches Gebäude,Bibliothek,Bezirk,"Mo-Fr: 10-19 Uhr | Sa,So: 10-18 Uhr",0,,ja,ja,,,nein,52.536293,13.202287
+6367,"Ingeborg-Drewitz-Bibliothek, Grunewaldstr. 3",Steglitz-Zehlendorf,öffentliches Gebäude,Bibliothek,Bezirk,Mo-Fr: 11-19 Uhr | Sa: 11-16 Uhr,0,,ja,ja,,,nein,52.457365,13.321054
+6371,"Bezirkszentralbibliothek Tempelhof-Schöneberg, Eva-Maria-Buch-Haus, Götzstraße 8-12",Tempelhof-Schöneberg,öffentliches Gebäude,Bibliothek,Bezirk,Mo-Sa: 10-19 Uhr,0,,ja,ja,,,nein,52.463702,13.388752
+6372,"Theodor-Heuss-Bibliothek, Hauptstraße 40",Tempelhof-Schöneberg,öffentliches Gebäude,Bibliothek,Bezirk,Mo-Sa: 10-19 Uhr,0,,ja,ja,,,nein,52.484304,13.352046
+6377,Mittelpunktbibliothek Köpenkick Alter Markt,Treptow-Köpenick,öffentliches Gebäude,Bibliothek,Bezirk,Mo-Di: 10-19 Uhr | Mi: 13-19 Uhr | Do-Fr: 10-19 Uhr | Sa: 10-14 Uh,0,,ja,ja,,,nein,52.446104,13.579688
+6382,"Dauerausstellung Stadtmodell, Am Köllnischen Park 3",Mitte,öffentliches Gebäude,WC im Gebäude,,Mo-So 10-18 Uhr,0,,,,,,nein,52.513198,13.41576
+6400,"Rathaus Spandau, Carl-Schurz-Str 2/6",Spandau,öffentliches Gebäude,öffentliches Gebäude,Bezirk,Mo-Fr 6:00 -19:00 Uhr,0,,nein,ja,,,nein,52.535116,13.200523
+6420,Zentraler Omnibusbahnhof (ZOB),Charlottenburg-Wilmersdorf,WC in Gebäude,,ZV Gebäudereinigung,24h,2,Bar/Karte,,,ja,,nein,52.50782,13.27935
+6767,Havelchaussee | Grunewaldturm,Charlottenburg-Wilmersdorf,Forsten,Eco-Toilette,Berliner Forsten,,0,,nein,ja,nein,,nein,52.478622,13.198055
+6768,Forst Grunewald,Charlottenburg-Wilmersdorf,Forsten,Eco-Toilette,Berliner Forsten,,0,,nein,nein,nein,,nein,52.47674,13.210308
+6821,Jannowitzbrücke,Mitte,Gastronomie/Einzelhandel,WC im Gebäude,Pächter,Bei Öffnung der Bar,0.5,bar,,,,,nein,52.51517,13.41722
+6969,Südwestkorso,Tempelhof-Schöneberg,Gastronomie/Einzelhandel,WC im Gebäude,Pächter,Bei Öffnung des Kiosks,0,,,,,,nein,52.472725,13.321345
+6970,"Rafih Holzsteinofen Pizza, Teufelsseestraße, 14055 Berlin",Charlottenburg-Wilmersdorf,Gastronomie/Einzelhandel,,Pächter,Mo-So 12-22 Uhr,0,,,,,,nein,52.508294,13.257752
+6971,"Das Büdchen am Volkspark, Am Volkspark 17y, 10715 Berlin",Charlottenburg-Wilmersdorf,Gastronomie/Einzelhandel,,Pächter,April-Oktober,0,,,,,,nein,52.480588,13.333627
+6972,"Müggelpark, Uferpromenade",Treptow-Köpenick,WC in Gebäude,,Pächter,Öffnungszeiten Pächter,1,bar,,,,,nein,52.444363,13.6276
+6973,Restaurant & Biergarten Schoenbrunn,Friedrichshain-Kreuzberg,WC in Gebäude,,Pächter,Öffnungszeiten Restaurant,0,,,,,,nein,52.528279,13.434023
+7026,Reiswerder (Saatwinkler Damm) DLRG,Reinickendorf,Sanitärcontainer,Sanitärcontainer,Wall GmbH,April-Oktober,0,,nein,,nein,getrennt,nein,52.568139,13.256556
+7027,Große Steinlake (Parkplatz Havelchaussee),Steglitz-Zehlendorf,Sanitärcontainer,Sanitärcontainer,Wall GmbH,24h,0,,nein,,nein,getrennt,nein,52.454583,13.189889
+7031,Schildhornweg vor Neuer Schildhornweg | Teufelssee,Charlottenburg-Wilmersdorf,Sanitärcontainer,Sanitärcontainer,Wall GmbH,April-Oktober,0,,nein,,nein,getrennt,nein,52.489528,13.234694
+7034,Im Saatwinkel ggü Haus–Nr. 63–65,Reinickendorf,Sanitärcontainer,Sanitärcontainer,Wall GmbH,April-Oktober,0,,nein,,nein,getrennt,nein,52.561667,13.246528
+7035,Sandhauser Straße vor ggü Haus–Nr. 59 (Rettungsstelle Havel I Heiligensee),Reinickendorf,Sanitärcontainer,Sanitärcontainer,Wall GmbH,April-Oktober,0,,nein,,nein,getrennt,nein,52.594361,13.221556
+7036,Schwarzer Weg 71 hinter/ggü. Revierförsterei,Reinickendorf,Sanitärcontainer,Sanitärcontainer,Wall GmbH,24h,0,,nein,,nein,getrennt,nein,52.585389,13.253806
+7037,Schwarzer Weg vor Zufahrt Insel Scharfenberg I Strandbad Tegel,Reinickendorf,Sanitärcontainer,Sanitärcontainer,Wall GmbH,April-Oktober,0,,nein,,nein,getrennt,nein,52.576,13.243222
+7038,Bürgerablage / Niederneuendorfer Allee 80,Spandau,Sanitärcontainer,Sanitärcontainer,Wall GmbH,April-Oktober,0,,nein,nein,nein,getrennt,nein,52.585222,13.210083
+7041,Uferpromenade ggü Haus–Nr. 15 Gross–Glienicker See,Spandau,Sanitärcontainer,Sanitärcontainer,Wall GmbH,April-Oktober,0,,nein,nein,nein,getrennt,nein,52.471194,13.120805
+7042,Uferpromenade verl. Vor Im Dohl Groß–Glienicker See,Spandau,Sanitärcontainer,Sanitärcontainer,Wall GmbH,April-Oktober,0,,nein,nein,nein,getrennt,nein,52.46125,13.115458
+7045,Heckeshorn (nahe Flensburger Löwe) (großer Wannsee),Steglitz-Zehlendorf,Sanitärcontainer,Sanitärcontainer,Wall GmbH,April-Oktober,0,,nein,,nein,getrennt,nein,52.434806,13.165056
+7048,Havelchaussee | Lieper Bucht,Charlottenburg-Wilmersdorf,Sanitärcontainer,Sanitärcontainer,Wall GmbH,24h,0,,nein,,nein,getrennt,nein,52.4695,13.198167
+7049,Quermatenweg | Grünanlage Krumme Lanke,Steglitz-Zehlendorf,Sanitärcontainer,Sanitärcontainer,Wall GmbH,April-Oktober,0,,nein,,nein,getrennt,nein,52.453581,13.240575
+7051,Heuweg I Badestelle Alter Hof Jagen 95,Steglitz-Zehlendorf,Sanitärcontainer,Sanitärcontainer,Wall GmbH,April-Oktober,0,,nein,,nein,getrennt,nein,52.432417,13.143222
+7052,Am Kiesteich 50 (Parkplatz Gr. Spektesee),Spandau,Sanitärcontainer,Sanitärcontainer,Wall GmbH,24h,0,,nein,nein,nein,getrennt,nein,52.54884,13.164859
+7053,Flughafensee Tegel (Bernauer/Sterkraderstr.),Reinickendorf,Sanitärcontainer,Sanitärcontainer,Wall GmbH,April-Oktober,0,,nein,,nein,getrennt,nein,52.570778,13.285528
+7054,Südende Schlachtensee ggü. Nr. 145,Steglitz-Zehlendorf,Sanitärcontainer,Sanitärcontainer,Wall GmbH,April-Oktober,0,,nein,,nein,getrennt,nein,52.436507,13.199229
+7055,"Volkspark Rehberge, Eingang Afrikanische Straße | Ottawi Straße I Dohnagestell",Mitte,Sanitärcontainer,Sanitärcontainer,Wall GmbH,24h,0,,nein,,nein,getrennt,nein,52.546722,13.329972

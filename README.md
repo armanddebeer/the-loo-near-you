@@ -1,0 +1,79 @@
+# The Loo Near You — Source-Grounded Berlin Public Toilet Finder
+
+A mini NotebookLM-style Python application that helps people in Berlin find a reliable public restroom when they actually need one—by district, street, fee, wheelchair access, baby changing table, and opening hours.
+
+**Why this beats plain ChatGPT:** Plain ChatGPT guesses from old training data and can invent toilets that do not exist or guess accessibility. **The Loo Near You** is locked to one verified official City of Berlin dataset, prints the exact source records behind every answer, and admits when no matching facility is in the data.
+
+## Required Decisions
+
+| Decision | Our Answer |
+|---|---|
+| **Source** | Official City of Berlin Public Toilets dataset (`data/berlin_toilets.csv`, 537 facilities from [Berlin Open Data WFS](https://daten.berlin.de/datensaetze/offentliche-toiletten-wfs-ad2c0c24), updated Nov 2026, license `dl-de-zero-2.0`) |
+| **Question or content task** | Find reliable public restrooms in Berlin matching a user's area and needs (e.g., *"Free wheelchair-accessible toilet in Kreuzberg open 24h"*) |
+| **Audience** | Everyday residents, tourists, parents, and wheelchair users walking around Berlin who need a trustworthy restroom fast |
+| **Content artifact** | Source-grounded Restroom Guide with cited facility IDs and attached raw source evidence |
+| **Output format** | Structured Markdown (`## Recommendation`, `## Matching Toilets`, `## Source Grounding Note`) saved to `output/` |
+| **LLM provider and model** | OpenAI `gpt-4o-mini` |
+| **Context method** | Lightweight keyword/filter retrieval in Python |
+| **Why this context method fits one source** | The full Berlin dataset has 537 facilities across 12 districts (~61,000 tokens in JSON), so injecting the entire file on every question would be slow, noisy, and needlessly expensive. Because users ask about a specific district, street, or need (free, wheelchair-accessible, changing table, 24h), filtering in Python first narrows the context to at most 12 relevant rows in milliseconds. This keeps token cost minimal, prevents the model from losing details in a huge prompt, and gives the user clean, verifiable source evidence. |
+| **One known limitation** | The dataset is updated annually by the city, so it does not reflect temporary real-time closures, broken locks, or live cleanliness—human verification on the ground is still needed. |
+
+## Project Structure
+
+```text
+the-loo-near-you/
+├── README.md
+├── app.py                  # Main CLI entry point + 4-case error handling
+├── source_loader.py        # Load, clean, inspect, and filter city CSVs
+├── prompt_builder.py       # Strict source-grounded prompt template
+├── llm_client.py           # OpenAI gpt-4o-mini call + output format check
+├── output_writer.py        # Save Markdown guide + source evidence to output/
+├── data/
+│   └── berlin_toilets.csv  # 537 official City of Berlin public toilets
+├── output/                 # Saved generated restroom guides
+├── requirements.txt
+├── .env.example
+└── .gitignore
+```
+
+## Setup Instructions
+
+1. Create and activate a virtual environment:
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Copy `.env.example` to `.env` and add your OpenAI API key:
+   ```bash
+   cp .env.example .env
+   ```
+   Required environment variable:
+   - `OPENAI_API_KEY` (never commit `.env` to git)
+
+## How to Run
+
+Run the interactive finder:
+```bash
+python app.py
+```
+
+Verify all 4 error-handling cases (missing file, empty source, failed LLM call, output format mismatch):
+```bash
+python app.py --test-errors
+```
+
+## Output Location
+
+Every run saves a timestamped Markdown guide—including the exact source records sent to the LLM—into `output/` (e.g., `output/loo_guide_...md`).
+
+## Limitation & Next Improvements
+
+- **Limitation:** City open data is static (no live out-of-order alerts or cleanliness ratings).
+- **Next improvements:**
+  - Multi-city CSV support (Hamburg, Frankfurt, Munich) via our shared `Cities/` folder.
+  - **Sneaky Mode** toggle showing verified nearby hotel lobbies.
+  - English / German (`i18n`) toggle and a public Vercel web interface.
