@@ -25,6 +25,7 @@ from dotenv import load_dotenv
 from llm_client import DEFAULT_MODEL, generate_grounded_guide
 from output_writer import save_artifact
 from prompt_builder import build_messages
+from whitepaper import render_whitepaper
 from source_loader import (
     DEFAULT_SOURCE,
     GERMANY_SOURCE,
@@ -273,6 +274,12 @@ class LooHandler(BaseHTTPRequestHandler):
         path = parsed.path
         if path in ("/", "/index.html"):
             self._send(200, INDEX_HTML.encode("utf-8"), "text/html; charset=utf-8")
+        elif path in ("/whitepaper", "/whitepaper/"):
+            try:
+                stats = dataset_info()
+            except (FileNotFoundError, ValueError):
+                stats = {}
+            self._send(200, render_whitepaper(stats).encode("utf-8"), "text/html; charset=utf-8")
         elif path == "/api/info":
             try:
                 self._send_json(200, {"ok": True, **dataset_info()})
@@ -568,6 +575,11 @@ a.dir{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(-
 .open-finder{width:100%;margin-top:14px;padding:14px 18px;border-radius:14px;font-size:15px;font-weight:800}
 .saved{margin-top:8px}
 .saved code{color:var(--primary)}
+.wp-pill{position:fixed;right:18px;bottom:16px;z-index:30;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--primary);font-size:12.5px;font-weight:800;letter-spacing:.2px;text-decoration:none;box-shadow:0 4px 16px #4c271526;opacity:.92;transition:border-color .15s,background .15s,transform .15s,opacity .15s}
+.wp-pill:hover,.wp-pill:focus-visible{opacity:1;border-color:var(--accent);background:var(--soft);transform:translateY(-1px)}
+.wp-pill .icon{width:15px;height:15px}
+body.sneaky .wp-pill{box-shadow:0 4px 16px #06101a80}
+@media(max-width:700px){.wp-pill{right:12px;bottom:12px;padding:7px 12px;font-size:12px}#chatView{padding-bottom:78px}}
 .credit-foot{text-align:center;color:var(--muted);font-size:12px;line-height:1.6;margin:2px 0 0;padding:0 4px}
 .trio{position:relative;display:inline-block;cursor:help;font-weight:700;color:var(--primary);text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;outline:0}
 .trio::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:700;letter-spacing:.1px;white-space:nowrap;padding:8px 13px;border-radius:11px;box-shadow:var(--shadow);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,transform .15s;z-index:20}
@@ -689,6 +701,7 @@ html,body{overflow-x:clip}
     <p class="chat-foot" data-i18n data-en="Poopal answers only from official city open data and shows the exact source rows (“The Receipts”) behind every answer." data-de="Poopal antwortet nur aus offiziellen städtischen Open Data und zeigt die genauen Quellzeilen („Die Belege“) hinter jeder Antwort."></p>
     <p class="credit-foot">Brought to you by the <span class="trio" tabindex="0" role="button" aria-label="Three Musketeers: Armand, Benjamin, and HA" data-tip="Armand, Benjamin, and HA">Three Musketeers</span>, powered by the Ironhack ChatGPT API.</p>
   </main>
+  <a class="wp-pill" href="/whitepaper" target="_blank" rel="noopener" title="How Poopal is built: the code, explained" aria-label="White Paper: how Poopal is built (opens in a new tab)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span data-i18n data-en="White Paper" data-de="Whitepaper">White Paper</span></a>
 </div>
 
 <!-- ===== View 2: Poop Finder interactive map ===== -->
