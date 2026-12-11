@@ -12,12 +12,15 @@ from prompt_builder import build_messages
 from source_loader import (
     DEFAULT_SOURCE,
     GERMANY_SOURCE,
+    HOTELS_SOURCE,
     SNEAKY_SOURCE,
     detect_city,
     germany_cities,
+    hotel_cities,
     inspect_source,
     is_hotel,
     load_germany,
+    load_sneaky_city,
     load_sneaky_sources,
     load_source,
     select_context,
@@ -78,10 +81,11 @@ def main() -> None:
         print(f"\n[Error] No dataset for '{city_input}'. Available: {', '.join(covered)}.")
         sys.exit(1)
 
-    sneaky_choice = input("Enable Sneaky Mode (hotel lobbies, Berlin only)? [y/N]: ").strip().lower()
+    sneaky_cities = hotel_cities(HOTELS_SOURCE)
+    sneaky_choice = input("Enable Sneaky Mode (hotel lobbies)? [y/N]: ").strip().lower()
     sneaky_mode = sneaky_choice == "y"
-    if sneaky_mode and city != "Berlin":
-        print("Sneaky Mode hotel lobbies exist for Berlin only; continuing without them.")
+    if sneaky_mode and not sneaky_cities.get(city) and not (city == "Berlin" and os.path.exists(SNEAKY_SOURCE)):
+        print(f"No Sneaky Mode hotel lobbies are listed for {city} yet; continuing without them.")
         sneaky_mode = False
     source_path = DEFAULT_SOURCE
     hotels: list = []
@@ -90,15 +94,20 @@ def main() -> None:
         if city != "Berlin":
             records = load_germany(GERMANY_SOURCE, city)
             source_path = f"{GERMANY_SOURCE} ({city})"
-        elif sneaky_mode:
-            records, hotels = load_sneaky_sources(DEFAULT_SOURCE, SNEAKY_SOURCE)
-            source_path = f"{DEFAULT_SOURCE} + {SNEAKY_SOURCE} (Sneaky Mode)"
         else:
             records = load_source(DEFAULT_SOURCE)
+        if sneaky_mode:
+            if sneaky_cities.get(city):
+                records, hotels = load_sneaky_city(records, HOTELS_SOURCE, city)
+                hotel_source = HOTELS_SOURCE
+            else:  # Berlin without data/germany_hotels.csv: the 5 curated hotels
+                records, hotels = load_sneaky_sources(DEFAULT_SOURCE, SNEAKY_SOURCE)
+                hotel_source = SNEAKY_SOURCE
+            source_path = f"{source_path} + {hotel_source} (Sneaky Mode)"
     except FileNotFoundError as err:
         print(f"\n[Error] {err}")
         if sneaky_mode:
-            print("Tip: Drop a hotel CSV into data/berlin_hotels.csv to use Sneaky Mode.")
+            print("Tip: run `python cleanse_hotels.py` to build data/germany_hotels.csv for Sneaky Mode.")
         sys.exit(1)
     except ValueError as err:
         print(f"\n[Error] {err}")
@@ -112,8 +121,8 @@ def main() -> None:
         f"{stats['changing_table_count']} with changing tables)."
     )
     if sneaky_mode:
-        print(f"Sneaky Mode ON: added {len(hotels)} hotel lobbies from '{SNEAKY_SOURCE}':")
-        for hotel in hotels:
+        print(f"Sneaky Mode ON: added {len(hotels)} hotel lobbies for {city}:")
+        for hotel in hotels[:10]:
             print(f"  - [ID {hotel.get('id')}] {hotel.get('name')} | {hotel.get('standort')} | {hotel.get('bezirk')}")
 
     print("\nExample: Free wheelchair-accessible toilet in Kreuzberg open 24h")

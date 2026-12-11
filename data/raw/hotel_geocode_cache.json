@@ -1,0 +1,1682 @@
+{
+ "Berlin|25hours Hotel Bikini Berlin|Budapester Straße 40": {
+  "geocode_method": "photon_name",
+  "latitude": "52.5056319",
+  "longitude": "13.3378992",
+  "query": "25hours Hotel Bikini Berlin, Budapester Straße 40, Berlin, Germany"
+ },
+ "Berlin|A&O Berlin Friedrichshain|Boxhagener Straße 73": {
+  "geocode_method": "photon_name",
+  "latitude": "52.5070051",
+  "longitude": "13.4689504",
+  "query": "A&O Berlin Friedrichshain, Boxhagener Straße 73, Berlin, Germany"
+ },
+ "Berlin|A&O Berlin Kolumbus|Genslerstraße 18": {
+  "geocode_method": "photon_name",
+  "latitude": "52.5392065",
+  "longitude": "13.4981122",
+  "query": "A&O Berlin Kolumbus, Genslerstraße 18, Berlin, Germany"
+ },
+ "Berlin|AC Hotel Berlin Humboldthain Park|Hochstraße 3": {
+  "geocode_method": "photon_name",
+  "latitude": "52.5495027",
+  "longitude": "13.3841921",
+  "query": "AC Hotel Berlin Humboldthain Park, Hochstraße 3, Berlin, Germany"
+ },
+ "Berlin|Abacus Tierpark Hotel|Franz-Mett-Straße 3-9": {
+  "geocode_method": "photon_name",
+  "latitude": "52.5004603",
+  "longitude": "13.5202994",
+  "query": "Franz-Mett-Straße 3-9, 10319 Berlin, Germany"
+ },
+ "Berlin|Abion Villa|Kirchstraße 13": {
+  "geocode_method": "photon_name",
+  "latitude": "52.5226784",
+  "longitude": "13.3468761",
+  "query": "Abion Villa, Kirchstraße 13, Berlin, Germany"
+ },
+ "Berlin|Adagio Berlin Kurfürstendamm|Lietzenburger Straße 89a": {
+  "geocode_method": "photon_name",
+  "latitude": "52.499137",
+  "longitude": "13.3214359",
+  "query": "Adagio Berlin Kurfürstendamm, Lietzenburger Straße 89a, Berlin, Germany"
+ },
+ "Berlin|EastSeven Hostel|Schwedter Str. 7": {
+  "geocode_method": "photon_name",
+  "latitude": "52.5334682",
+  "longitude": "13.4107237",
+  "query": "EastSeven Hostel, Schwedter Str. 7, Berlin, Germany"
+ },
+ "Berlin|Generator Berlin Alexanderplatz|Otto-Braun-Straße 65": {
+  "geocode_method": "photon_name",
+  "latitude": "52.5238133",
+  "longitude": "13.4178901",
+  "query": "Generator Berlin Alexanderplatz, Otto-Braun-Straße 65, Berlin, Germany"
+ },
+ "Berlin|Generator Berlin Mitte|Oranienburger Str. 65": {
+  "geocode_method": "photon_name",
+  "latitude": "52.5251341",
+  "longitude": "13.3913966",
+  "query": "Generator Berlin Mitte, Oranienburger Str. 65, Berlin, Germany"
+ },
+ "Berlin|Hotel Adam|Kaiser-Friedrich-Straße 51": {
+  "geocode_method": "photon_address",
+  "latitude": "52.5062891",
+  "longitude": "13.3021303",
+  "query": "Kaiser-Friedrich-Straße 51, 10627 Berlin, Germany"
+ },
+ "Berlin|Hotel Berliner Bär|Ringbahnstr. 6-8": {
+  "geocode_method": "photon_name",
+  "latitude": "52.4664631",
+  "longitude": "13.395009",
+  "query": "Hotel Berliner Bär, Ringbahnstr. 6-8, Berlin, Germany"
+ },
+ "Berlin|Hotel MANI by AMANO|Torstraße 136": {
+  "geocode_method": "photon_name",
+  "latitude": "52.5293064",
+  "longitude": "13.3996516",
+  "query": "Hotel MANI by AMANO, Torstraße 136, Berlin, Germany"
+ },
+ "Berlin|Hotel MOA Berlin|Stephanstraße 41": {
+  "geocode_method": "photon_name",
+  "latitude": "52.5321956",
+  "longitude": "13.3445073",
+  "query": "Hotel MOA Berlin, Stephanstraße 41, Berlin, Germany"
+ },
+ "Berlin|Hotel Steglitz International|Schlossstraße/Albrechtstraße 2": {
+  "geocode_method": "photon_name",
+  "latitude": "52.4562628",
+  "longitude": "13.3212357",
+  "query": "Hotel Steglitz International, Schlossstraße/Albrechtstraße 2, Berlin, Germany"
+ },
+ "Berlin|Hyperion Hotel Berlin|Prager Str. 12": {
+  "geocode_method": "photon_name",
+  "latitude": "52.4939465",
+  "longitude": "13.3333509",
+  "query": "Hyperion Hotel Berlin, Prager Str. 12, Berlin, Germany"
+ },
+ "Berlin|MEININGER Hotel Berlin Mitte|Oranienburger Str. 67-68": {
+  "geocode_method": "photon_address",
+  "latitude": "52.5249418",
+  "longitude": "13.3922827",
+  "query": "MEININGER Hotel Berlin Mitte, Oranienburger Str. 67-68, Berlin, Germany"
+ },
+ "Berlin|Pfefferbett Hostel|Christinenstraße 18-19": {
+  "geocode_method": "photon_address",
+  "latitude": "52.5315158",
+  "longitude": "13.410782",
+  "query": "Pfefferbett Hostel, Christinenstraße 18-19, Berlin, Germany"
+ },
+ "Berlin|Premier Inn Berlin Airport|Alexander-Meißner-Straße 2": {
+  "geocode_method": "photon_address",
+  "latitude": "52.3963313",
+  "longitude": "13.5400747",
+  "query": "Alexander-Meißner-Straße 2, 12526 Berlin, Germany"
+ },
+ "Berlin|Premier Inn Berlin Alexanderplatz|Theanolte-Bähnisch-Straße 2": {
+  "geocode_method": "photon_name",
+  "latitude": "52.523764",
+  "longitude": "13.4173693",
+  "query": "Premier Inn Berlin Alexanderplatz, Theanolte-Bähnisch-Straße 2, Berlin, Germany"
+ },
+ "Berlin|Premier Inn Berlin City Centre|Kurfürstenstraße 78": {
+  "geocode_method": "photon_name",
+  "latitude": "52.5040786",
+  "longitude": "13.3470506",
+  "query": "Premier Inn Berlin City Centre, Kurfürstenstraße 78, Berlin, Germany"
+ },
+ "Berlin|Premier Inn Berlin City Süd|Rudower Straße 90-94": {
+  "geocode_method": "photon_name",
+  "latitude": "52.4366273",
+  "longitude": "13.4641239",
+  "query": "Premier Inn Berlin City Süd, Rudower Straße 90-94, Berlin, Germany"
+ },
+ "Berlin|Premier Inn Berlin Kurfürstendamm|Hohenzollerndamm 1": {
+  "geocode_method": "not_found",
+  "latitude": "",
+  "longitude": "",
+  "query": "Premier Inn Berlin Kurfürstendamm, Hohenzollerndamm 1, Berlin, Germany"
+ },
+ "Berlin|The Circus Hostel|Weinbergsweg 1a": {
+  "geocode_method": "photon_name",
+  "latitude": "52.5301648",
+  "longitude": "13.4019426",
+  "query": "The Circus Hostel, Weinbergsweg 1a, Berlin, Germany"
+ },
+ "Berlin|Wallyard Concept Hostel|Lübecker Straße 46": {
+  "geocode_method": "photon_name",
+  "latitude": "52.5275002",
+  "longitude": "13.3451836",
+  "query": "Wallyard Concept Hostel, Lübecker Straße 46, Berlin, Germany"
+ },
+ "Berlin|Western Comfort Hostel|Mühlenstraße 73": {
+  "geocode_method": "photon_address",
+  "latitude": "52.5029123",
+  "longitude": "13.444326",
+  "query": "Western Comfort Hostel, Mühlenstraße 73, Berlin, Germany"
+ },
+ "Berlin|Yess Hostel|Tromsöer Straße 6": {
+  "geocode_method": "photon_name",
+  "latitude": "52.5580802",
+  "longitude": "13.37417",
+  "query": "Yess Hostel, Tromsöer Straße 6, Berlin, Germany"
+ },
+ "Berlin|ackselhaus & bluehome|Belforter Straße 21": {
+  "geocode_method": "photon_name",
+  "latitude": "52.5322802",
+  "longitude": "13.4191593",
+  "query": "ackselhaus & bluehome, Belforter Straße 21, Berlin, Germany"
+ },
+ "Cologne|&REPEAT Köln Airport|Heidestraße 246": {
+  "geocode_method": "photon_name",
+  "latitude": "50.8589849",
+  "longitude": "7.1066735",
+  "query": "&REPEAT Köln Airport, Heidestraße 246, Cologne, Germany"
+ },
+ "Cologne|18arts Hotel|Friesenstraße 33": {
+  "geocode_method": "photon_name",
+  "latitude": "50.9408599",
+  "longitude": "6.9443233",
+  "query": "18arts Hotel, Friesenstraße 33, Cologne, Germany"
+ },
+ "Cologne|1st floor hotel|Neusser Straße 336": {
+  "geocode_method": "photon_name",
+  "latitude": "50.967269",
+  "longitude": "6.9534721",
+  "query": "1st floor hotel, Neusser Straße 336, Cologne, Germany"
+ },
+ "Cologne|25hours Hotel Köln The Circle|Im Klapperhof 22-24": {
+  "geocode_method": "photon_name",
+  "latitude": "50.9419314",
+  "longitude": "6.9433532",
+  "query": "25hours Hotel Köln The Circle, Im Klapperhof 22-24, Cologne, Germany"
+ },
+ "Cologne|A&O Köln Dom|Komödienstraße 19-21": {
+  "geocode_method": "photon_address",
+  "latitude": "50.9415424",
+  "longitude": "6.9548357",
+  "query": "Komödienstraße 19-21, 50667 Cologne, Germany"
+ },
+ "Cologne|A&O Köln Hauptbahnhof|Ursulaplatz 10-12": {
+  "geocode_method": "photon_name",
+  "latitude": "50.9454114",
+  "longitude": "6.955432",
+  "query": "A&O Köln Hauptbahnhof, Ursulaplatz 10-12, Cologne, Germany"
+ },
+ "Cologne|AAA Budget|Eupener Straße 152": {
+  "geocode_method": "photon_name",
+  "latitude": "50.9456441",
+  "longitude": "6.8900063",
+  "query": "AAA Budget, Eupener Straße 152, Cologne, Germany"
+ },
+ "Cologne|AMERON Hotel Regent|Melatengürtel 15": {
+  "geocode_method": "photon_name",
+  "latitude": "50.9386965",
+  "longitude": "6.9090312",
+  "query": "AMERON Hotel Regent, Melatengürtel 15, Cologne, Germany"
+ },
+ "Cologne|Adina Hotel Cologne|Hans-Imhoff-Straße 1": {
+  "geocode_method": "photon_name",
+  "latitude": "50.9423459",
+  "longitude": "6.9764134",
+  "query": "Adina Hotel Cologne, Hans-Imhoff-Straße 1, Cologne, Germany"
+ },
+ "Cologne|Adolph's Hotel|Rüdellstraße 1": {
+  "geocode_method": "photon_name",
+  "latitude": "50.993544",
+  "longitude": "6.9340627",
+  "query": "Adolph's Hotel, Rüdellstraße 1, Cologne, Germany"
+ },
+ "Cologne|Airport BusinessHotel|Frankfurter Straße 643": {
+  "geocode_method": "photon_name",
+  "latitude": "50.8968446",
+  "longitude": "7.0781632",
+  "query": "Airport BusinessHotel, Frankfurter Straße 643, Cologne, Germany"
+ },
+ "Cologne|Altstadt-Hotel|Salzgasse 7": {
+  "geocode_method": "photon_name",
+  "latitude": "50.9376931",
+  "longitude": "6.9615607",
+  "query": "Altstadt-Hotel, Salzgasse 7, Cologne, Germany"
+ },
+ "Cologne|Aparthotel Adagio Köln City|Blaubach 3": {
+  "geocode_method": "photon_name",
+  "latitude": "50.9319814",
+  "longitude": "6.9550158",
+  "query": "Aparthotel Adagio Köln City, Blaubach 3, Cologne, Germany"
+ },
+ "Cologne|HOSTEL KÖLN|Marsilstein 29": {
+  "geocode_method": "photon_name",
+  "latitude": "50.935056",
+  "longitude": "6.9432667",
+  "query": "HOSTEL KÖLN, Marsilstein 29, Cologne, Germany"
+ },
+ "Cologne|Hostel die wohngemeinschaft|Richard-Wagner-Str. 39": {
+  "geocode_method": "photon_name",
+  "latitude": "50.9353004",
+  "longitude": "6.9348382",
+  "query": "Hostel die wohngemeinschaft, Richard-Wagner-Str. 39, Cologne, Germany"
+ },
+ "Cologne|Hotel Domspitzen|Domstr. 23-25": {
+  "geocode_method": "photon_name",
+  "latitude": "50.9453367",
+  "longitude": "6.958541",
+  "query": "Hotel Domspitzen, Domstr. 23-25, Cologne, Germany"
+ },
+ "Cologne|Hotel Domstern|Domstraße 26": {
+  "geocode_method": "photon_name",
+  "latitude": "50.9460718",
+  "longitude": "6.9591476",
+  "query": "Hotel Domstern, Domstraße 26, Cologne, Germany"
+ },
+ "Cologne|Hotel Ilbertz|Mindener Straße 6": {
+  "geocode_method": "photon_name",
+  "latitude": "50.9383507",
+  "longitude": "6.9721273",
+  "query": "Hotel Ilbertz, Mindener Straße 6, Cologne, Germany"
+ },
+ "Cologne|Hotel Lyskirchen|Filzengraben 26-32": {
+  "geocode_method": "photon_address",
+  "latitude": "50.9336765",
+  "longitude": "6.9622053",
+  "query": "Filzengraben 26-32,  Cologne, Germany"
+ },
+ "Cologne|Hotel im Kupferkessel|Probsteigasse 4-6": {
+  "geocode_method": "photon_name",
+  "latitude": "50.9440406",
+  "longitude": "6.9456275",
+  "query": "Hotel im Kupferkessel, Probsteigasse 4-6, Cologne, Germany"
+ },
+ "Cologne|Hotel im Leskan Park|Waltherstraße 49-51": {
+  "geocode_method": "photon_name",
+  "latitude": "50.9821344",
+  "longitude": "7.0715783",
+  "query": "Hotel im Leskan Park, Waltherstraße 49-51, Cologne, Germany"
+ },
+ "Cologne|Hyatt Regency Köln|Kennedy-Ufer 2A": {
+  "geocode_method": "photon_name",
+  "latitude": "50.9403805",
+  "longitude": "6.9694865",
+  "query": "Hyatt Regency Köln, Kennedy-Ufer 2A, Cologne, Germany"
+ },
+ "Cologne|Premier Inn Köln City Centre|Ursulaplatz 9-11": {
+  "geocode_method": "photon_name",
+  "latitude": "50.9451913",
+  "longitude": "6.9553494",
+  "query": "Premier Inn Köln City Centre, Ursulaplatz 9-11, Cologne, Germany"
+ },
+ "Cologne|Premier Inn Köln City Mediapark|Hansaring 97": {
+  "geocode_method": "photon_name",
+  "latitude": "50.948961",
+  "longitude": "6.9509515",
+  "query": "Premier Inn Köln City Mediapark, Hansaring 97, Cologne, Germany"
+ },
+ "Cologne|Premier Inn Köln City Süd|Perlengraben 2": {
+  "geocode_method": "photon_name",
+  "latitude": "50.930175",
+  "longitude": "6.9537275",
+  "query": "Premier Inn Köln City Süd, Perlengraben 2, Cologne, Germany"
+ },
+ "Cologne|Weltempfänger Hostel|Venloer Straße 196": {
+  "geocode_method": "photon_name",
+  "latitude": "50.946272",
+  "longitude": "6.9256398",
+  "query": "Weltempfänger Hostel, Venloer Straße 196, Cologne, Germany"
+ },
+ "Dortmund|Akzent Hotel Körner Hof|Hallesche Str. 102": {
+  "geocode_method": "photon_address",
+  "latitude": "51.5169101",
+  "longitude": "7.5016303",
+  "query": "Akzent Hotel Körner Hof, Hallesche Str. 102, Dortmund, Germany"
+ },
+ "Dortmund|B&B Hotel Dortmund-City|Burgwall 5": {
+  "geocode_method": "photon_name",
+  "latitude": "51.5176516",
+  "longitude": "7.4681279",
+  "query": "B&B Hotel Dortmund-City, Burgwall 5, Dortmund, Germany"
+ },
+ "Dortmund|B&B Hotel Dortmund-Messe|Wittekindstr. 106": {
+  "geocode_method": "photon_name",
+  "latitude": "51.4947225",
+  "longitude": "7.444272",
+  "query": "B&B Hotel Dortmund-Messe, Wittekindstr. 106, Dortmund, Germany"
+ },
+ "Dortmund|BIG MAMA Dortmund|Königswall 4-6": {
+  "geocode_method": "photon_address",
+  "latitude": "51.5174864",
+  "longitude": "7.4641549",
+  "query": "BIG MAMA Dortmund, Königswall 4-6, Dortmund, Germany"
+ },
+ "Dortmund|Basecamp Dortmund|Kampstr. 102": {
+  "geocode_method": "photon_address",
+  "latitude": "51.5144592",
+  "longitude": "7.4577071",
+  "query": "Kampstr. 102, 44137 Dortmund, Germany"
+ },
+ "Dortmund|Coffee Fellows Hotel Dortmund|Schwarze-Brüder-Str. 1": {
+  "geocode_method": "photon_name",
+  "latitude": "51.513774",
+  "longitude": "7.4634005",
+  "query": "Coffee Fellows Hotel Dortmund, Schwarze-Brüder-Str. 1, Dortmund, Germany"
+ },
+ "Dortmund|Courtyard by Marriott Dortmund|Emil-Figge-Str. 41": {
+  "geocode_method": "photon_name",
+  "latitude": "51.4954383",
+  "longitude": "7.425392",
+  "query": "Courtyard by Marriott Dortmund, Emil-Figge-Str. 41, Dortmund, Germany"
+ },
+ "Dortmund|DJH Jugendgästehaus Dortmund|Silberstr. 24-26": {
+  "geocode_method": "photon_address",
+  "latitude": "51.5127096",
+  "longitude": "7.4625046",
+  "query": "Silberstr. 24-26, 44137 Dortmund, Germany"
+ },
+ "Dortmund|Days Inn Dortmund West|Provinzialstr. 396": {
+  "geocode_method": "photon_address",
+  "latitude": "51.5209338",
+  "longitude": "7.3249558",
+  "query": "Days Inn Dortmund West, Provinzialstr. 396, Dortmund, Germany"
+ },
+ "Dortmund|Designhotel Sleepinroomz|Am Apelstück 2": {
+  "geocode_method": "photon_address",
+  "latitude": "51.4962414",
+  "longitude": "7.3284167",
+  "query": "Am Apelstück 2, 44388 Dortmund, Germany"
+ },
+ "Dortmund|Dorint An den Westfalenhallen|Lindemannstr. 88": {
+  "geocode_method": "photon_name",
+  "latitude": "51.4985186",
+  "longitude": "7.4526588",
+  "query": "Dorint An den Westfalenhallen, Lindemannstr. 88, Dortmund, Germany"
+ },
+ "Dortmund|Hampton by Hilton Dortmund Phoenix See|Faßstr. 3": {
+  "geocode_method": "photon_name",
+  "latitude": "51.4905601",
+  "longitude": "7.5033258",
+  "query": "Hampton by Hilton Dortmund Phoenix See, Faßstr. 3, Dortmund, Germany"
+ },
+ "Dortmund|Holiday Inn Express Dortmund|Moskauer Str. 1": {
+  "geocode_method": "photon_address",
+  "latitude": "51.5053887",
+  "longitude": "7.5333521",
+  "query": "Holiday Inn Express Dortmund, Moskauer Str. 1, Dortmund, Germany"
+ },
+ "Dortmund|Home Hotel Dortmund|Mallinckrodtstr. 212": {
+  "geocode_method": "photon_address",
+  "latitude": "51.5238236",
+  "longitude": "7.4541577",
+  "query": "Home Hotel Dortmund, Mallinckrodtstr. 212, Dortmund, Germany"
+ },
+ "Dortmund|Hotel Biedermeier|Hohensyburgstr. 186": {
+  "geocode_method": "photon_name",
+  "latitude": "51.4241224",
+  "longitude": "7.4880381",
+  "query": "Hohensyburgstr. 186, 44265 Dortmund, Germany"
+ },
+ "Dortmund|Hotel Carlton|Lütge-Brück-Str. 5-7": {
+  "geocode_method": "photon_name",
+  "latitude": "51.516821",
+  "longitude": "7.4644403",
+  "query": "Hotel Carlton, Lütge-Brück-Str. 5-7, Dortmund, Germany"
+ },
+ "Dortmund|Hotel Esplanade|Burgwall 3": {
+  "geocode_method": "photon_name",
+  "latitude": "51.5175714",
+  "longitude": "7.4688807",
+  "query": "Hotel Esplanade, Burgwall 3, Dortmund, Germany"
+ },
+ "Dortmund|Hotel Fürst Garden|Beurhausstr. 57": {
+  "geocode_method": "photon_name",
+  "latitude": "51.5090924",
+  "longitude": "7.4541151",
+  "query": "Hotel Fürst Garden, Beurhausstr. 57, Dortmund, Germany"
+ },
+ "Dortmund|Hotel Gildenhof|Hohe Straße 107": {
+  "geocode_method": "photon_name",
+  "latitude": "51.4995875",
+  "longitude": "7.4587282",
+  "query": "Hotel Gildenhof, Hohe Straße 107, Dortmund, Germany"
+ },
+ "Dortmund|Hotel Kerzan’s|Aplerbecker Str. 234": {
+  "geocode_method": "photon_address",
+  "latitude": "51.513865",
+  "longitude": "7.5680034",
+  "query": "Hotel Kerzan’s, Aplerbecker Str. 234, Dortmund, Germany"
+ },
+ "Dortmund|Hotel Majestic Dortmund Central|Lange Straße 1": {
+  "geocode_method": "photon_address",
+  "latitude": "51.5132077",
+  "longitude": "7.4549838",
+  "query": "Lange Straße 1,  Dortmund, Germany"
+ },
+ "Dortmund|Hotel NeuHaus|Agnes-Neuhaus-Str. 5": {
+  "geocode_method": "photon_name",
+  "latitude": "51.5124914",
+  "longitude": "7.4731493",
+  "query": "Hotel NeuHaus, Agnes-Neuhaus-Str. 5, Dortmund, Germany"
+ },
+ "Dortmund|Hotel Pearl Dortmund-Nordstadt|Enscheder Straße 15": {
+  "geocode_method": "photon_address",
+  "latitude": "51.5218501",
+  "longitude": "7.4793832",
+  "query": "Hotel Pearl Dortmund-Nordstadt, Enscheder Straße 15, Dortmund, Germany"
+ },
+ "Dortmund|Hotel Postkutsche|Postkutschenstr. 20": {
+  "geocode_method": "photon_name",
+  "latitude": "51.4917966",
+  "longitude": "7.5534953",
+  "query": "Postkutschenstr. 20, 44287 Dortmund, Germany"
+ },
+ "Dortmund|Hotel Schützenhof|Kirchlinder Str. 21": {
+  "geocode_method": "photon_name",
+  "latitude": "51.5224752",
+  "longitude": "7.3732173",
+  "query": "Hotel Schützenhof, Kirchlinder Str. 21, Dortmund, Germany"
+ },
+ "Dortmund|Hotel Senator|Münsterstr. 187": {
+  "geocode_method": "photon_name",
+  "latitude": "51.5301829",
+  "longitude": "7.4590876",
+  "query": "Hotel Senator, Münsterstr. 187, Dortmund, Germany"
+ },
+ "Dortmund|Hotel Union|Arndtstr. 66": {
+  "geocode_method": "photon_address",
+  "latitude": "51.5128268",
+  "longitude": "7.4813068",
+  "query": "Arndtstr. 66, 44135 Dortmund, Germany"
+ },
+ "Dortmund|Hotel Unique Dortmund City|Hoher Wall 38": {
+  "geocode_method": "photon_address",
+  "latitude": "51.513512",
+  "longitude": "7.4551878",
+  "query": "Hotel Unique Dortmund City, Hoher Wall 38, Dortmund, Germany"
+ },
+ "Dortmund|Hotel der Lennhof|Menglinghauser Str. 20": {
+  "geocode_method": "photon_name",
+  "latitude": "51.4765437",
+  "longitude": "7.427229",
+  "query": "Hotel der Lennhof, Menglinghauser Str. 20, Dortmund, Germany"
+ },
+ "Dortmund|Parkhotel Wittekindshof|Westfalendamm 270": {
+  "geocode_method": "photon_name",
+  "latitude": "51.5042967",
+  "longitude": "7.5090673",
+  "query": "Parkhotel Wittekindshof, Westfalendamm 270, Dortmund, Germany"
+ },
+ "Dortmund|Radisson Blu|An der Buschmühle 1": {
+  "geocode_method": "photon_address",
+  "latitude": "51.4940615",
+  "longitude": "7.468781",
+  "query": "Radisson Blu, An der Buschmühle 1, Dortmund, Germany"
+ },
+ "Dortmund|Steigenberger Hotel|Berswordtstr. 2": {
+  "geocode_method": "photon_name",
+  "latitude": "51.4991641",
+  "longitude": "7.4514599",
+  "query": "Steigenberger Hotel, Berswordtstr. 2, Dortmund, Germany"
+ },
+ "Dortmund|The Grey Hotel|Schmiedingstr. 11-13": {
+  "geocode_method": "photon_name",
+  "latitude": "51.5156835",
+  "longitude": "7.4584618",
+  "query": "The Grey Hotel, Schmiedingstr. 11-13, Dortmund, Germany"
+ },
+ "Dortmund|a&o Dortmund Hauptbahnhof|Königswall 24": {
+  "geocode_method": "photon_address",
+  "latitude": "51.5159908",
+  "longitude": "7.4586454",
+  "query": "Königswall 24, 44137 Dortmund, Germany"
+ },
+ "Dortmund|prizeotel Dortmund-City|Hövelstr. 8": {
+  "geocode_method": "photon_name",
+  "latitude": "51.5123153",
+  "longitude": "7.4607396",
+  "query": "prizeotel Dortmund-City, Hövelstr. 8, Dortmund, Germany"
+ },
+ "Dortmund|stays design Hotel|Paderborner Str. 79": {
+  "geocode_method": "photon_address",
+  "latitude": "51.5146796",
+  "longitude": "7.5049525",
+  "query": "Paderborner Str. 79, 44143 Dortmund, Germany"
+ },
+ "Düsseldorf|25hours Hotel Das Tour|Louis-Pasteur-Platz 1": {
+  "geocode_method": "photon_name",
+  "latitude": "51.2311181",
+  "longitude": "6.7958559",
+  "query": "25hours Hotel Das Tour, Louis-Pasteur-Platz 1, Düsseldorf, Germany"
+ },
+ "Düsseldorf|A&O Hostel Düsseldorf|Corneliusstraße 9": {
+  "geocode_method": "photon_name",
+  "latitude": "51.2162802",
+  "longitude": "6.7822829",
+  "query": "A&O Hostel Düsseldorf, Corneliusstraße 9, Düsseldorf, Germany"
+ },
+ "Düsseldorf|ADAM's Hostel|Bonner Straße 69": {
+  "geocode_method": "photon_name",
+  "latitude": "51.1725925",
+  "longitude": "6.8368512",
+  "query": "ADAM's Hostel, Bonner Straße 69, Düsseldorf, Germany"
+ },
+ "Düsseldorf|AMANO Hotel Düsseldorf Mitte|Graf-Adolf-Straße 60": {
+  "geocode_method": "photon_name",
+  "latitude": "51.2190136",
+  "longitude": "6.7845919",
+  "query": "AMANO Hotel Düsseldorf Mitte, Graf-Adolf-Straße 60, Düsseldorf, Germany"
+ },
+ "Düsseldorf|Acora|In der Donk 6": {
+  "geocode_method": "photon_address",
+  "latitude": "51.1831762",
+  "longitude": "6.8660661",
+  "query": "In der Donk 6,  Düsseldorf, Germany"
+ },
+ "Düsseldorf|Adina Apartment Hotel Düsseldorf|Harkortstraße 10": {
+  "geocode_method": "photon_name",
+  "latitude": "51.2192697",
+  "longitude": "6.791534",
+  "query": "Adina Apartment Hotel Düsseldorf, Harkortstraße 10, Düsseldorf, Germany"
+ },
+ "Düsseldorf|Airhotel Wartburg|Niederrheinstraße 59": {
+  "geocode_method": "photon_name",
+  "latitude": "51.2725328",
+  "longitude": "6.7455634",
+  "query": "Airhotel Wartburg, Niederrheinstraße 59, Düsseldorf, Germany"
+ },
+ "Düsseldorf|Airport Messe Hotel|Lohauser Dorfstraße 29a": {
+  "geocode_method": "photon_name",
+  "latitude": "51.274238",
+  "longitude": "6.7388135",
+  "query": "Airport Messe Hotel, Lohauser Dorfstraße 29a, Düsseldorf, Germany"
+ },
+ "Düsseldorf|Airporthotel Düsseldorf|Am Hülserhof 57": {
+  "geocode_method": "photon_name",
+  "latitude": "51.2781752",
+  "longitude": "6.8071071",
+  "query": "Airporthotel Düsseldorf, Am Hülserhof 57, Düsseldorf, Germany"
+ },
+ "Düsseldorf|Altstadt Hotel Barcelona|Hunsrückenstraße 5": {
+  "geocode_method": "photon_name",
+  "latitude": "51.2268948",
+  "longitude": "6.7753253",
+  "query": "Altstadt Hotel Barcelona, Hunsrückenstraße 5, Düsseldorf, Germany"
+ },
+ "Düsseldorf|Artol Numa|Kaiserstraße 20": {
+  "geocode_method": "photon_name",
+  "latitude": "51.2343146",
+  "longitude": "6.7789189",
+  "query": "Artol Numa, Kaiserstraße 20, Düsseldorf, Germany"
+ },
+ "Düsseldorf|Ashley's Garden|Karl-Kleppe-Straße 20": {
+  "geocode_method": "photon_name",
+  "latitude": "51.2537036",
+  "longitude": "6.7554796",
+  "query": "Ashley's Garden, Karl-Kleppe-Straße 20, Düsseldorf, Germany"
+ },
+ "Düsseldorf|Atomis Hotel Düsseldorf City|Jahnstraße 33a": {
+  "geocode_method": "photon_name",
+  "latitude": "51.2154532",
+  "longitude": "6.7805354",
+  "query": "Atomis Hotel Düsseldorf City, Jahnstraße 33a, Düsseldorf, Germany"
+ },
+ "Düsseldorf|Auszeit Hotel|Auf’m Hennekamp 71": {
+  "geocode_method": "photon_name",
+  "latitude": "51.2054332",
+  "longitude": "6.7884664",
+  "query": "Auszeit Hotel, Auf’m Hennekamp 71, Düsseldorf, Germany"
+ },
+ "Düsseldorf|Avidon Art & Design Hotel|Unterrather Straße 42": {
+  "geocode_method": "photon_address",
+  "latitude": "51.2753648",
+  "longitude": "6.7865055",
+  "query": "Unterrather Straße 42, 40468 Düsseldorf, Germany"
+ },
+ "Düsseldorf|B&B Hotel Düsseldorf Hbf|Ludwig-Erhard-Allee 2": {
+  "geocode_method": "photon_name",
+  "latitude": "51.2205344",
+  "longitude": "6.7985721",
+  "query": "B&B Hotel Düsseldorf Hbf, Ludwig-Erhard-Allee 2, Düsseldorf, Germany"
+ },
+ "Düsseldorf|B&B Hotel Düsseldorf|Kruppstraße 32": {
+  "geocode_method": "photon_address",
+  "latitude": "51.2142395",
+  "longitude": "6.8005798",
+  "query": "Kruppstraße 32, 40227 Düsseldorf, Germany"
+ },
+ "Düsseldorf|BLK Hostel|Immermannstraße 7": {
+  "geocode_method": "photon_name",
+  "latitude": "51.2247727",
+  "longitude": "6.7851439",
+  "query": "BLK Hostel, Immermannstraße 7, Düsseldorf, Germany"
+ },
+ "Düsseldorf|DJH Jugendherberge Düsseldorf|Düsseldorfer Straße 1": {
+  "geocode_method": "photon_name",
+  "latitude": "51.2268039",
+  "longitude": "6.7574657",
+  "query": "DJH Jugendherberge Düsseldorf, Düsseldorfer Straße 1, Düsseldorf, Germany"
+ },
+ "Düsseldorf|Hotel Am Rathaus|Burgplatz 7": {
+  "geocode_method": "photon_name",
+  "latitude": "51.2261668",
+  "longitude": "6.7723912",
+  "query": "Hotel Am Rathaus, Burgplatz 7, Düsseldorf, Germany"
+ },
+ "Düsseldorf|Hotel Am Volksgarten|Flügelstraße 46": {
+  "geocode_method": "photon_name",
+  "latitude": "51.2120915",
+  "longitude": "6.8010402",
+  "query": "Hotel Am Volksgarten, Flügelstraße 46, Düsseldorf, Germany"
+ },
+ "Düsseldorf|Hotel Am Wehrhahn|Oststraße 18": {
+  "geocode_method": "photon_name",
+  "latitude": "51.2270376",
+  "longitude": "6.7893756",
+  "query": "Hotel Am Wehrhahn, Oststraße 18, Düsseldorf, Germany"
+ },
+ "Düsseldorf|Hotel Barbarossa|Niederrheinstr. 365": {
+  "geocode_method": "photon_address",
+  "latitude": "51.294683",
+  "longitude": "6.7359589",
+  "query": "Niederrheinstr. 365,  Düsseldorf, Germany"
+ },
+ "Düsseldorf|Hotel Flora|Auf’m Hennekamp 37": {
+  "geocode_method": "photon_name",
+  "latitude": "51.2033159",
+  "longitude": "6.7840453",
+  "query": "Hotel Flora, Auf’m Hennekamp 37, Düsseldorf, Germany"
+ },
+ "Düsseldorf|Hotel Imperial|Venloer Str. 9": {
+  "geocode_method": "photon_name",
+  "latitude": "51.2372505",
+  "longitude": "6.7776606",
+  "query": "Hotel Imperial, Venloer Str. 9, Düsseldorf, Germany"
+ },
+ "Düsseldorf|IntercityHotel Düsseldorf|Graf-Adolf-Str. 81-87": {
+  "geocode_method": "photon_address",
+  "latitude": "51.2193084",
+  "longitude": "6.7892638",
+  "query": "IntercityHotel Düsseldorf, Graf-Adolf-Str. 81-87, Düsseldorf, Germany"
+ },
+ "Düsseldorf|McDreams Düsseldorf-City|Karl-Geusen-Straße 167": {
+  "geocode_method": "photon_address",
+  "latitude": "51.2068634",
+  "longitude": "6.821541",
+  "query": "Karl-Geusen-Straße 167, 40231 Düsseldorf, Germany"
+ },
+ "Düsseldorf|Premier Inn Düsseldorf City Centre|Am Wehrhahn 80": {
+  "geocode_method": "photon_name",
+  "latitude": "51.2295083",
+  "longitude": "6.7947699",
+  "query": "Premier Inn Düsseldorf City Centre, Am Wehrhahn 80, Düsseldorf, Germany"
+ },
+ "Düsseldorf|Premier Inn Düsseldorf City Friedrichstadt|Harkortstraße 14": {
+  "geocode_method": "photon_name",
+  "latitude": "51.2183924",
+  "longitude": "6.7906759",
+  "query": "Premier Inn Düsseldorf City Friedrichstadt, Harkortstraße 14, Düsseldorf, Germany"
+ },
+ "Düsseldorf|The Zipper Hotel & Apartments|Pariser Str. 83-89": {
+  "geocode_method": "not_found",
+  "latitude": "",
+  "longitude": "",
+  "query": "The Zipper Hotel & Apartments, Pariser Str. 83-89, Düsseldorf, Germany"
+ },
+ "Essen|ATLANTIC Congress Hotel Essen|Messeplatz 3": {
+  "geocode_method": "photon_name",
+  "latitude": "51.4316226",
+  "longitude": "6.998899",
+  "query": "ATLANTIC Congress Hotel Essen, Messeplatz 3, Essen, Germany"
+ },
+ "Essen|Alexei's Hotel|Hafenstraße 21": {
+  "geocode_method": "photon_name",
+  "latitude": "51.4809869",
+  "longitude": "6.9785725",
+  "query": "Alexei's Hotel, Hafenstraße 21, Essen, Germany"
+ },
+ "Essen|Art Hotel Körschen|Hindenburgstraße 6": {
+  "geocode_method": "photon_address",
+  "latitude": "51.4522263",
+  "longitude": "7.0076744",
+  "query": "Hindenburgstraße 6, 45127 Essen, Germany"
+ },
+ "Essen|B&B Hotel Essen Hbf|Hollestraße 50": {
+  "geocode_method": "photon_address",
+  "latitude": "51.4528339",
+  "longitude": "7.0184881",
+  "query": "B&B Hotel Essen Hbf, Hollestraße 50, Essen, Germany"
+ },
+ "Essen|B&B Hotel Essen-Nord|Am Lichtbogen 1": {
+  "geocode_method": "photon_name",
+  "latitude": "51.4743106",
+  "longitude": "6.988032",
+  "query": "B&B Hotel Essen-Nord, Am Lichtbogen 1, Essen, Germany"
+ },
+ "Essen|B&B Hotel Essen|Helmut-Käutner-Straße 4": {
+  "geocode_method": "photon_name",
+  "latitude": "51.4562449",
+  "longitude": "6.9990366",
+  "query": "B&B Hotel Essen, Helmut-Käutner-Straße 4, Essen, Germany"
+ },
+ "Essen|Bildungshotel im Bildungspark|Blücherstraße 1": {
+  "geocode_method": "photon_name",
+  "latitude": "51.4711736",
+  "longitude": "7.0150816",
+  "query": "Bildungshotel im Bildungspark, Blücherstraße 1, Essen, Germany"
+ },
+ "Essen|BonnaNotte|Donnerstraße 110": {
+  "geocode_method": "photon_name",
+  "latitude": "51.4855479",
+  "longitude": "6.9400927",
+  "query": "BonnaNotte, Donnerstraße 110, Essen, Germany"
+ },
+ "Essen|Garner Hotel Essen Handelshof|Am Hauptbahnhof 2": {
+  "geocode_method": "photon_address",
+  "latitude": "51.4524618",
+  "longitude": "7.0135876",
+  "query": "Am Hauptbahnhof 2,  Essen, Germany"
+ },
+ "Essen|Garner Hotel Essen Messe|Rüttenscheider Straße 149": {
+  "geocode_method": "photon_name",
+  "latitude": "51.434165",
+  "longitude": "7.0049524",
+  "query": "Rüttenscheider Straße 149,  Essen, Germany"
+ },
+ "Essen|Holiday Inn the niu Cobbles|Friedrichstraße 43": {
+  "geocode_method": "photon_address",
+  "latitude": "51.4480133",
+  "longitude": "7.0017481",
+  "query": "Holiday Inn the niu Cobbles, Friedrichstraße 43, Essen, Germany"
+ },
+ "Essen|Hotel Am Brinkerplatz|Scheidtmanntor 11": {
+  "geocode_method": "photon_address",
+  "latitude": "51.4490813",
+  "longitude": "7.0754158",
+  "query": "Hotel Am Brinkerplatz, Scheidtmanntor 11, Essen, Germany"
+ },
+ "Essen|Hotel Am Kreuz|Ernestinenstraße 116": {
+  "geocode_method": "photon_address",
+  "latitude": "51.4699235",
+  "longitude": "7.0444235",
+  "query": "Hotel Am Kreuz, Ernestinenstraße 116, Essen, Germany"
+ },
+ "Essen|Hotel Ambassador Essen|Viehofer Straße 23": {
+  "geocode_method": "photon_address",
+  "latitude": "51.45887",
+  "longitude": "7.0131359",
+  "query": "Viehofer Straße 23,  Essen, Germany"
+ },
+ "Essen|Hotel An der Gruga|Eduard-Lucas-Straße 17": {
+  "geocode_method": "photon_name",
+  "latitude": "51.4289491",
+  "longitude": "6.9991806",
+  "query": "Eduard-Lucas-Straße 17, 45131 Essen, Germany"
+ },
+ "Essen|Hotel Atelier|Niederstraße 13": {
+  "geocode_method": "photon_address",
+  "latitude": "51.4632309",
+  "longitude": "7.0009881",
+  "query": "Hotel Atelier, Niederstraße 13, Essen, Germany"
+ },
+ "Essen|Hotel Böll|Altenessener Straße 311": {
+  "geocode_method": "photon_address",
+  "latitude": "51.4901978",
+  "longitude": "7.008885",
+  "query": "Hotel Böll, Altenessener Straße 311, Essen, Germany"
+ },
+ "Essen|McDreams Essen-City|Altendorfer Straße 220": {
+  "geocode_method": "photon_address",
+  "latitude": "51.4602592",
+  "longitude": "6.9845742",
+  "query": "McDreams Essen-City, Altendorfer Straße 220, Essen, Germany"
+ },
+ "Essen|Premier Inn Essen City Centre|Am Hauptbahnhof 3": {
+  "geocode_method": "photon_name",
+  "latitude": "51.4520875",
+  "longitude": "7.0152101",
+  "query": "Premier Inn Essen City Centre, Am Hauptbahnhof 3, Essen, Germany"
+ },
+ "Essen|Premier Inn Essen City Limbecker Platz|Thea-Leymann-Straße 11": {
+  "geocode_method": "photon_name",
+  "latitude": "51.4581313",
+  "longitude": "7.000438",
+  "query": "Premier Inn Essen City Limbecker Platz, Thea-Leymann-Straße 11, Essen, Germany"
+ },
+ "Essen|Ruhrtropolis Hostel|Kastanienallee 16": {
+  "geocode_method": "photon_name",
+  "latitude": "51.460626",
+  "longitude": "7.0121134",
+  "query": "Ruhrtropolis Hostel, Kastanienallee 16, Essen, Germany"
+ },
+ "Essen|The Bunk Hostel|Juliusstraße 12": {
+  "geocode_method": "photon_name",
+  "latitude": "51.448855",
+  "longitude": "7.0122935",
+  "query": "The Bunk Hostel, Juliusstraße 12, Essen, Germany"
+ },
+ "Frankfurt|25hours Hotel The Goldman|Hanauer Landstraße 129": {
+  "geocode_method": "photon_address",
+  "latitude": "50.1120268",
+  "longitude": "8.7129526",
+  "query": "Hanauer Landstraße 129,  Frankfurt, Germany"
+ },
+ "Frankfurt|25hours Hotel The Trip|Niddastraße 58": {
+  "geocode_method": "photon_address",
+  "latitude": "50.1094263",
+  "longitude": "8.6631406",
+  "query": "Niddastraße 58, 60329 Frankfurt, Germany"
+ },
+ "Frankfurt|ATLANTIC Hotel Frankfurt|Europa-Allee 68": {
+  "geocode_method": "photon_name",
+  "latitude": "50.1089719",
+  "longitude": "8.6423089",
+  "query": "ATLANTIC Hotel Frankfurt, Europa-Allee 68, Frankfurt, Germany"
+ },
+ "Frankfurt|Adina Apartment Hotel Frankfurt Neue Oper|Wilhelm-Leuschner-Straße 6": {
+  "geocode_method": "photon_name",
+  "latitude": "50.107218",
+  "longitude": "8.6724232",
+  "query": "Adina Apartment Hotel Frankfurt Neue Oper, Wilhelm-Leuschner-Straße 6, Frankfurt, Germany"
+ },
+ "Frankfurt|Adina Apartment Hotel Frankfurt Westend|Osloer Straße 3": {
+  "geocode_method": "photon_name",
+  "latitude": "50.1090913",
+  "longitude": "8.6544224",
+  "query": "Adina Apartment Hotel Frankfurt Westend, Osloer Straße 3, Frankfurt, Germany"
+ },
+ "Frankfurt|Admiral Hotel|Hölderlinstraße 27": {
+  "geocode_method": "photon_name",
+  "latitude": "50.1149697",
+  "longitude": "8.6986012",
+  "query": "Admiral Hotel, Hölderlinstraße 27, Frankfurt, Germany"
+ },
+ "Frankfurt|Alexander am Zoo|Waldschmidtstraße 59-61": {
+  "geocode_method": "photon_name",
+  "latitude": "50.1178541",
+  "longitude": "8.7037454",
+  "query": "Alexander am Zoo, Waldschmidtstraße 59-61, Frankfurt, Germany"
+ },
+ "Frankfurt|Aparthotel Adagio Frankfurt City Messe|Hamburger Allee 2-4": {
+  "geocode_method": "photon_name",
+  "latitude": "50.1145826",
+  "longitude": "8.650057",
+  "query": "Aparthotel Adagio Frankfurt City Messe, Hamburger Allee 2-4, Frankfurt, Germany"
+ },
+ "Frankfurt|Arena am Zoo|Theobald-Christ-Straße 19": {
+  "geocode_method": "photon_name",
+  "latitude": "50.1144723",
+  "longitude": "8.6977471",
+  "query": "Arena am Zoo, Theobald-Christ-Straße 19, Frankfurt, Germany"
+ },
+ "Frankfurt|Art-Hotel Robert Mayer|Robert-Mayer-Straße 44": {
+  "geocode_method": "photon_address",
+  "latitude": "50.1175652",
+  "longitude": "8.6450705",
+  "query": "Robert-Mayer-Straße 44,  Frankfurt, Germany"
+ },
+ "Frankfurt|B&B Hotel Frankfurt City-Ost|Hanauer Landstraße 117": {
+  "geocode_method": "photon_name",
+  "latitude": "50.1115484",
+  "longitude": "8.7097149",
+  "query": "B&B Hotel Frankfurt City-Ost, Hanauer Landstraße 117, Frankfurt, Germany"
+ },
+ "Frankfurt|Frankfurt Central Hostel|Mainzer Landstraße 341": {
+  "geocode_method": "photon_name",
+  "latitude": "50.1019724",
+  "longitude": "8.636105",
+  "query": "Frankfurt Central Hostel, Mainzer Landstraße 341, Frankfurt, Germany"
+ },
+ "Frankfurt|Frankfurt Hostel|Kaiserstraße 74": {
+  "geocode_method": "photon_name",
+  "latitude": "50.107845",
+  "longitude": "8.6655459",
+  "query": "Frankfurt Hostel, Kaiserstraße 74, Frankfurt, Germany"
+ },
+ "Frankfurt|Hotel Apadana|Stuttgarter Straße 9": {
+  "geocode_method": "photon_address",
+  "latitude": "50.1028419",
+  "longitude": "8.663894",
+  "query": "Hotel Apadana, Stuttgarter Straße 9, Frankfurt, Germany"
+ },
+ "Frankfurt|Hotel Attaché|Kölner Straße 10": {
+  "geocode_method": "photon_address",
+  "latitude": "50.1078456",
+  "longitude": "8.6510023",
+  "query": "Kölner Straße 10,  Frankfurt, Germany"
+ },
+ "Frankfurt|Hotel Aurelia|Arnoldshainer Straße 16a": {
+  "geocode_method": "photon_address",
+  "latitude": "50.1271845",
+  "longitude": "8.6076134",
+  "query": "Hotel Aurelia, Arnoldshainer Straße 16a, Frankfurt, Germany"
+ },
+ "Frankfurt|Hotel Cristall|Ottostraße 3": {
+  "geocode_method": "photon_name",
+  "latitude": "50.1076588",
+  "longitude": "8.6606391",
+  "query": "Hotel Cristall, Ottostraße 3, Frankfurt, Germany"
+ },
+ "Frankfurt|Hotel Klein|Vilbeler Landstraße 55": {
+  "geocode_method": "photon_address",
+  "latitude": "50.143498",
+  "longitude": "8.7532256",
+  "query": "Hotel Klein, Vilbeler Landstraße 55, Frankfurt, Germany"
+ },
+ "Frankfurt|Hotel Palmenhof|Bockenheimer Landstraße 89-91": {
+  "geocode_method": "photon_name",
+  "latitude": "50.119148",
+  "longitude": "8.6582572",
+  "query": "Hotel Palmenhof, Bockenheimer Landstraße 89-91, Frankfurt, Germany"
+ },
+ "Frankfurt|Hotel Primus Sachsenhausen|Große Rittergasse 19-21": {
+  "geocode_method": "photon_address",
+  "latitude": "50.1054515",
+  "longitude": "8.6925473",
+  "query": "Hotel Primus Sachsenhausen, Große Rittergasse 19-21, Frankfurt, Germany"
+ },
+ "Frankfurt|Hotel Rossija|Moselstr. 46-48": {
+  "geocode_method": "photon_name",
+  "latitude": "50.1094426",
+  "longitude": "8.6655623",
+  "query": "Hotel Rossija, Moselstr. 46-48, Frankfurt, Germany"
+ },
+ "Frankfurt|Premier Inn Frankfurt am Main City Centre|Elbestraße 7": {
+  "geocode_method": "photon_address",
+  "latitude": "50.107117",
+  "longitude": "8.6692839",
+  "query": "Elbestraße 7, 60329 Frankfurt, Germany"
+ },
+ "Frankfurt|Premier Inn Frankfurt am Main City Europaviertel|Mainzer Landstraße 117-119": {
+  "geocode_method": "photon_name",
+  "latitude": "50.10822",
+  "longitude": "8.6580694",
+  "query": "Premier Inn Frankfurt am Main City Europaviertel, Mainzer Landstraße 117-119, Frankfurt, Germany"
+ },
+ "Frankfurt|Premier Inn Frankfurt am Main Messe|Europa-Allee 44": {
+  "geocode_method": "photon_address",
+  "latitude": "50.1090403",
+  "longitude": "8.647666",
+  "query": "Premier Inn Frankfurt am Main Messe, Europa-Allee 44, Frankfurt, Germany"
+ },
+ "Frankfurt|Premier Inn Frankfurt am Main Westend|Hamburger Allee 12": {
+  "geocode_method": "photon_name",
+  "latitude": "50.1148191",
+  "longitude": "8.6496399",
+  "query": "Premier Inn Frankfurt am Main Westend, Hamburger Allee 12, Frankfurt, Germany"
+ },
+ "Frankfurt|The Corner Hostel|Düsseldorfer Straße 22": {
+  "geocode_method": "photon_name",
+  "latitude": "50.1094154",
+  "longitude": "8.6612982",
+  "query": "The Corner Hostel, Düsseldorfer Straße 22, Frankfurt, Germany"
+ },
+ "Frankfurt|The Westin Grand Frankfurt|Konrad-Adenauer-Straße 7": {
+  "geocode_method": "photon_name",
+  "latitude": "50.1158048",
+  "longitude": "8.6872999",
+  "query": "The Westin Grand Frankfurt, Konrad-Adenauer-Straße 7, Frankfurt, Germany"
+ },
+ "Hamburg|25hours Hotel Altes Hafenamt|Osakaallee 12": {
+  "geocode_method": "photon_name",
+  "latitude": "53.5423294",
+  "longitude": "9.9986006",
+  "query": "25hours Hotel Altes Hafenamt, Osakaallee 12, Hamburg, Germany"
+ },
+ "Hamburg|25hours Hotel Hamburg HafenCity|Überseeallee 5": {
+  "geocode_method": "photon_name",
+  "latitude": "53.5414906",
+  "longitude": "9.9989729",
+  "query": "25hours Hotel Hamburg HafenCity, Überseeallee 5, Hamburg, Germany"
+ },
+ "Hamburg|A&O Hotel Hamburg Hammer Kirche|Hammer Landstraße 170": {
+  "geocode_method": "photon_name",
+  "latitude": "53.5543662",
+  "longitude": "10.0603447",
+  "query": "Hammer Landstraße 170, 20537 Hamburg, Germany"
+ },
+ "Hamburg|Adina Apartment Hotel Hamburg Michel|Neuer Steinweg 26": {
+  "geocode_method": "photon_name",
+  "latitude": "53.5501718",
+  "longitude": "9.9760941",
+  "query": "Neuer Steinweg 26, 20459 Hamburg, Germany"
+ },
+ "Hamburg|Adina Apartment Hotel Hamburg Speicherstadt|Willy-Brandt-Straße 25": {
+  "geocode_method": "photon_name",
+  "latitude": "53.5472675",
+  "longitude": "9.9980659",
+  "query": "Adina Apartment Hotel Hamburg Speicherstadt, Willy-Brandt-Straße 25, Hamburg, Germany"
+ },
+ "Hamburg|Alster Au|Duvenstedter Damm 6": {
+  "geocode_method": "photon_name",
+  "latitude": "53.7064783",
+  "longitude": "10.1173283",
+  "query": "Alster Au, Duvenstedter Damm 6, Hamburg, Germany"
+ },
+ "Hamburg|Alster-Hof|Esplanade 12": {
+  "geocode_method": "photon_name",
+  "latitude": "53.5575432",
+  "longitude": "9.9911236",
+  "query": "Alster-Hof, Esplanade 12, Hamburg, Germany"
+ },
+ "Hamburg|Alsterkrug Hotel|Alsterkrugchaussee 277": {
+  "geocode_method": "photon_name",
+  "latitude": "53.6130149",
+  "longitude": "9.998873",
+  "query": "Alsterkrug Hotel, Alsterkrugchaussee 277, Hamburg, Germany"
+ },
+ "Hamburg|Alt Lohbrügger Hof|Leuschnerstraße 76": {
+  "geocode_method": "photon_name",
+  "latitude": "53.502347",
+  "longitude": "10.2061722",
+  "query": "Alt Lohbrügger Hof, Leuschnerstraße 76, Hamburg, Germany"
+ },
+ "Hamburg|Hotel Alpha|Koppel 4": {
+  "geocode_method": "photon_address",
+  "latitude": "53.5562012",
+  "longitude": "10.0083084",
+  "query": "Hotel Alpha, Koppel 4, Hamburg, Germany"
+ },
+ "Hamburg|Hotel Alsterblick|Schwanenwik 30": {
+  "geocode_method": "photon_name",
+  "latitude": "53.5667484",
+  "longitude": "10.0169056",
+  "query": "Hotel Alsterblick, Schwanenwik 30, Hamburg, Germany"
+ },
+ "Hamburg|Hotel Fürst Bismarck|Kirchenallee 49": {
+  "geocode_method": "photon_name",
+  "latitude": "53.5533759",
+  "longitude": "10.0088483",
+  "query": "Hotel Fürst Bismarck, Kirchenallee 49, Hamburg, Germany"
+ },
+ "Hamburg|Hotel Hafen Hamburg|Seewartenstr. 9": {
+  "geocode_method": "photon_name",
+  "latitude": "53.5469682",
+  "longitude": "9.969637",
+  "query": "Hotel Hafen Hamburg, Seewartenstr. 9, Hamburg, Germany"
+ },
+ "Hamburg|Hotel Louis C. Jacob|Elbchaussee 401-403": {
+  "geocode_method": "photon_name",
+  "latitude": "53.5504756",
+  "longitude": "9.8436419",
+  "query": "Hotel Louis C. Jacob, Elbchaussee 401-403, Hamburg, Germany"
+ },
+ "Hamburg|Hotel Panorama Classic|Billstedter Hauptstr. 44": {
+  "geocode_method": "photon_name",
+  "latitude": "53.5397065",
+  "longitude": "10.1013025",
+  "query": "Hotel Panorama Classic, Billstedter Hauptstr. 44, Hamburg, Germany"
+ },
+ "Hamburg|Hotel Panorama Hamburg-Harburg|Harburger Ring 8-10": {
+  "geocode_method": "photon_name",
+  "latitude": "53.4589175",
+  "longitude": "9.9849639",
+  "query": "Hotel Panorama Hamburg-Harburg, Harburger Ring 8-10, Hamburg, Germany"
+ },
+ "Hamburg|Hotel Vorbach|Johnsallee 63-67": {
+  "geocode_method": "photon_name",
+  "latitude": "53.566061",
+  "longitude": "9.988097",
+  "query": "Johnsallee 63-67,  Hamburg, Germany"
+ },
+ "Hamburg|IntercityHotel Hamburg Altona|Paul-Nevermann-Platz 17": {
+  "geocode_method": "photon_name",
+  "latitude": "53.5528647",
+  "longitude": "9.9358482",
+  "query": "IntercityHotel Hamburg Altona, Paul-Nevermann-Platz 17, Hamburg, Germany"
+ },
+ "Hamburg|Premier Inn Hamburg City Alster|Lübecker Straße 109": {
+  "geocode_method": "photon_address",
+  "latitude": "53.5625398",
+  "longitude": "10.0324615",
+  "query": "Premier Inn Hamburg City Alster, Lübecker Straße 109, Hamburg, Germany"
+ },
+ "Hamburg|Premier Inn Hamburg City Hammerbrook|Nordkanalstraße 20": {
+  "geocode_method": "photon_name",
+  "latitude": "53.5483471",
+  "longitude": "10.0159204",
+  "query": "Premier Inn Hamburg City Hammerbrook, Nordkanalstraße 20, Hamburg, Germany"
+ },
+ "Hamburg|Premier Inn Hamburg City Klostertor|Hammerbrookstraße 37": {
+  "geocode_method": "photon_name",
+  "latitude": "53.5496441",
+  "longitude": "10.0218005",
+  "query": "Premier Inn Hamburg City Klostertor, Hammerbrookstraße 37, Hamburg, Germany"
+ },
+ "Hamburg|Premier Inn Hamburg City Millerntor|Simon-von-Utrecht-Straße 39": {
+  "geocode_method": "photon_name",
+  "latitude": "53.5512043",
+  "longitude": "9.9668893",
+  "query": "Premier Inn Hamburg City Millerntor, Simon-von-Utrecht-Straße 39, Hamburg, Germany"
+ },
+ "Hamburg|Premier Inn Hamburg City Zentrum|Willy-Brandt-Straße 21": {
+  "geocode_method": "photon_name",
+  "latitude": "53.5473738",
+  "longitude": "9.9997194",
+  "query": "Premier Inn Hamburg City Zentrum, Willy-Brandt-Straße 21, Hamburg, Germany"
+ },
+ "Hamburg|Premier Inn Hamburg St Pauli|Simon-von-Utrecht-Straße 41": {
+  "geocode_method": "photon_name",
+  "latitude": "53.5512119",
+  "longitude": "9.9681433",
+  "query": "Premier Inn Hamburg St Pauli, Simon-von-Utrecht-Straße 41, Hamburg, Germany"
+ },
+ "Hamburg|Superbude St. Georg|Spaldingstraße 152": {
+  "geocode_method": "photon_name",
+  "latitude": "53.5505671",
+  "longitude": "10.0217658",
+  "query": "Superbude St. Georg, Spaldingstraße 152, Hamburg, Germany"
+ },
+ "Hamburg|Superbude St. Pauli|Juliusstraße 1-7": {
+  "geocode_method": "photon_name",
+  "latitude": "53.5602891",
+  "longitude": "9.9600019",
+  "query": "Superbude St. Pauli, Juliusstraße 1-7, Hamburg, Germany"
+ },
+ "Hamburg|The Westin Hamburg|Platz der Deutschen Einheit 2": {
+  "geocode_method": "photon_address",
+  "latitude": "53.5415341",
+  "longitude": "9.9846773",
+  "query": "The Westin Hamburg, Platz der Deutschen Einheit 2, Hamburg, Germany"
+ },
+ "Hamburg|Wira Hostel|Königstraße 16a": {
+  "geocode_method": "photon_address",
+  "latitude": "53.5488746",
+  "longitude": "9.9459359",
+  "query": "Königstraße 16a, 22767 Hamburg, Germany"
+ },
+ "Leipzig|5 Elements Hostel|Kleine Fleischergasse 8": {
+  "geocode_method": "photon_address",
+  "latitude": "51.3414057",
+  "longitude": "12.3730114",
+  "query": "5 Elements Hostel, Kleine Fleischergasse 8, Leipzig, Germany"
+ },
+ "Leipzig|Capri by Fraser|Brühl 76": {
+  "geocode_method": "photon_name",
+  "latitude": "51.3420217",
+  "longitude": "12.3804202",
+  "query": "Capri by Fraser, Brühl 76, Leipzig, Germany"
+ },
+ "Leipzig|Days Inn Leipzig City Centre|Gerichtsweg 12": {
+  "geocode_method": "photon_name",
+  "latitude": "51.3378015",
+  "longitude": "12.3938424",
+  "query": "Days Inn Leipzig City Centre, Gerichtsweg 12, Leipzig, Germany"
+ },
+ "Leipzig|Days Inn Leipzig Messe|Seehausener Straße 29": {
+  "geocode_method": "photon_name",
+  "latitude": "51.3950593",
+  "longitude": "12.3812562",
+  "query": "Days Inn Leipzig Messe, Seehausener Straße 29, Leipzig, Germany"
+ },
+ "Leipzig|Dorint Hotel Leipzig|Stephanstraße 4": {
+  "geocode_method": "photon_name",
+  "latitude": "51.334994",
+  "longitude": "12.3882973",
+  "query": "Dorint Hotel Leipzig, Stephanstraße 4, Leipzig, Germany"
+ },
+ "Leipzig|Elaya Hotel Leipzig City Center|Hainstraße 21": {
+  "geocode_method": "photon_name",
+  "latitude": "51.3425962",
+  "longitude": "12.3731113",
+  "query": "Elaya Hotel Leipzig City Center, Hainstraße 21, Leipzig, Germany"
+ },
+ "Leipzig|Emily Hotel|Zschortauer Straße 68": {
+  "geocode_method": "photon_name",
+  "latitude": "51.381518",
+  "longitude": "12.3928017",
+  "query": "Zschortauer Straße 68, 04129 Leipzig, Germany"
+ },
+ "Leipzig|Felix Suiten|Augustusplatz 1-4": {
+  "geocode_method": "photon_name",
+  "latitude": "51.3393713",
+  "longitude": "12.3827646",
+  "query": "Felix Suiten, Augustusplatz 1-4, Leipzig, Germany"
+ },
+ "Leipzig|Fregehaus|Katharinenstraße 11": {
+  "geocode_method": "photon_name",
+  "latitude": "51.3418814",
+  "longitude": "12.3745305",
+  "query": "Fregehaus, Katharinenstraße 11, Leipzig, Germany"
+ },
+ "Leipzig|Fürstenhof|Tröndlinring 8": {
+  "geocode_method": "photon_name",
+  "latitude": "51.3448171",
+  "longitude": "12.3727708",
+  "query": "Fürstenhof, Tröndlinring 8, Leipzig, Germany"
+ },
+ "Leipzig|GRONERS Leipzig|Katharinenstraße 13": {
+  "geocode_method": "photon_address",
+  "latitude": "51.3421147",
+  "longitude": "12.3746149",
+  "query": "GRONERS Leipzig, Katharinenstraße 13, Leipzig, Germany"
+ },
+ "Leipzig|Galerie Hotel Leipziger Hof|Hedwigstraße 1-3": {
+  "geocode_method": "photon_name",
+  "latitude": "51.3462195",
+  "longitude": "12.4030007",
+  "query": "Hedwigstraße 1-3, 04315 Leipzig, Germany"
+ },
+ "Leipzig|Good Morning+ Leipzig|Tauchaer Straße 260": {
+  "geocode_method": "photon_name",
+  "latitude": "51.3831772",
+  "longitude": "12.4507206",
+  "query": "Good Morning+ Leipzig, Tauchaer Straße 260, Leipzig, Germany"
+ },
+ "Leipzig|Gästehaus Leipzig|Wächterstraße 32": {
+  "geocode_method": "photon_name",
+  "latitude": "51.3339976",
+  "longitude": "12.3691134",
+  "query": "Gästehaus Leipzig, Wächterstraße 32, Leipzig, Germany"
+ },
+ "Leipzig|H2 Hotel Leipzig|Sachsenseite 5": {
+  "geocode_method": "photon_address",
+  "latitude": "51.3446132",
+  "longitude": "12.384625",
+  "query": "H2 Hotel Leipzig, Sachsenseite 5, Leipzig, Germany"
+ },
+ "Leipzig|Hotel 3 Linden|Kastanienweg 11": {
+  "geocode_method": "photon_address",
+  "latitude": "51.3448713",
+  "longitude": "12.2725594",
+  "query": "Hotel 3 Linden, Kastanienweg 11, Leipzig, Germany"
+ },
+ "Leipzig|Hotel Markgraf Leipzig|Körnerstraße 36": {
+  "geocode_method": "photon_name",
+  "latitude": "51.3250575",
+  "longitude": "12.3753301",
+  "query": "Hotel Markgraf Leipzig, Körnerstraße 36, Leipzig, Germany"
+ },
+ "Leipzig|MEININGER Hotel Leipzig Central Station|Brühl 69": {
+  "geocode_method": "photon_address",
+  "latitude": "51.3422648",
+  "longitude": "12.3804424",
+  "query": "MEININGER Hotel Leipzig Central Station, Brühl 69, Leipzig, Germany"
+ },
+ "Leipzig|McDreams Leipzig-City|Zschochersche Str. 48": {
+  "geocode_method": "photon_address",
+  "latitude": "51.3291616",
+  "longitude": "12.3364339",
+  "query": "McDreams Leipzig-City, Zschochersche Str. 48, Leipzig, Germany"
+ },
+ "Leipzig|Multitude Hostel|Lützner Str. 7": {
+  "geocode_method": "photon_name",
+  "latitude": "51.3352509",
+  "longitude": "12.3381186",
+  "query": "Multitude Hostel, Lützner Str. 7, Leipzig, Germany"
+ },
+ "Leipzig|Premier Inn Leipzig City Oper|Goethestraße 9": {
+  "geocode_method": "photon_name",
+  "latitude": "51.3416591",
+  "longitude": "12.3806052",
+  "query": "Premier Inn Leipzig City Oper, Goethestraße 9, Leipzig, Germany"
+ },
+ "Leipzig|Steigenberger Grandhotel Handelshof|Salzgäßchen 6": {
+  "geocode_method": "photon_name",
+  "latitude": "51.3405237",
+  "longitude": "12.3760205",
+  "query": "Steigenberger Grandhotel Handelshof, Salzgäßchen 6, Leipzig, Germany"
+ },
+ "Leipzig|Stern Hotel Garni|Merseburger Straße 160c": {
+  "geocode_method": "photon_name",
+  "latitude": "51.342946",
+  "longitude": "12.308143",
+  "query": "Stern Hotel Garni, Merseburger Straße 160c, Leipzig, Germany"
+ },
+ "Leipzig|Suite Hotel Leipzig|Permoserstraße 50": {
+  "geocode_method": "photon_name",
+  "latitude": "51.35044",
+  "longitude": "12.4409898",
+  "query": "Suite Hotel Leipzig, Permoserstraße 50, Leipzig, Germany"
+ },
+ "Leipzig|Sunday Hotel Leipzig City|Goethestraße 11": {
+  "geocode_method": "photon_name",
+  "latitude": "51.3425179",
+  "longitude": "12.3809573",
+  "query": "Sunday Hotel Leipzig City, Goethestraße 11, Leipzig, Germany"
+ },
+ "Leipzig|TH Hotel Leipzig Messe|Delitzscher Landstraße 47": {
+  "geocode_method": "photon_name",
+  "latitude": "51.3927827",
+  "longitude": "12.3744978",
+  "query": "TH Hotel Leipzig Messe, Delitzscher Landstraße 47, Leipzig, Germany"
+ },
+ "Leipzig|The Westin Leipzig|Gerberstraße 15": {
+  "geocode_method": "photon_name",
+  "latitude": "51.3466758",
+  "longitude": "12.3756503",
+  "query": "Gerberstraße 15, 04105 Leipzig, Germany"
+ },
+ "Leipzig|Townhouse Vagabond Club|Thomaskirchhof 13/14": {
+  "geocode_method": "photon_name",
+  "latitude": "51.3388144",
+  "longitude": "12.3725677",
+  "query": "Townhouse Vagabond Club, Thomaskirchhof 13/14, Leipzig, Germany"
+ },
+ "Leipzig|Travel24 Hotel|Tröndlinring 9": {
+  "geocode_method": "photon_address",
+  "latitude": "51.345067",
+  "longitude": "12.3722992",
+  "query": "Travel24 Hotel, Tröndlinring 9, Leipzig, Germany"
+ },
+ "Leipzig|Victors Residenz-Hotel Leipzig|Georgiring 13": {
+  "geocode_method": "photon_name",
+  "latitude": "51.3435834",
+  "longitude": "12.3837897",
+  "query": "Georgiring 13, 04103 Leipzig, Germany"
+ },
+ "Leipzig|a&o Hostel Leipzig Hauptbahnhof|Brandenburger Str. 2": {
+  "geocode_method": "photon_address",
+  "latitude": "51.3444237",
+  "longitude": "12.3854891",
+  "query": "a&o Hostel Leipzig Hauptbahnhof, Brandenburger Str. 2, Leipzig, Germany"
+ },
+ "Munich|25hours hotel|Bahnhofplatz 1": {
+  "geocode_method": "photon_name",
+  "latitude": "48.1398545",
+  "longitude": "11.561359",
+  "query": "25hours hotel, Bahnhofplatz 1, Munich, Germany"
+ },
+ "Munich|ACHAT Premium Hotel München-Süd|Perchtinger Straße 3": {
+  "geocode_method": "photon_name",
+  "latitude": "48.0958517",
+  "longitude": "11.5127076",
+  "query": "ACHAT Premium Hotel München-Süd, Perchtinger Straße 3, Munich, Germany"
+ },
+ "Munich|Abasto Feldmoching|Paul-Preuß-Straße 2": {
+  "geocode_method": "photon_name",
+  "latitude": "48.2141746",
+  "longitude": "11.5406486",
+  "query": "Abasto Feldmoching, Paul-Preuß-Straße 2, Munich, Germany"
+ },
+ "Munich|Adagio Access Hotel|Am Oberwiesenfeld 20": {
+  "geocode_method": "photon_name",
+  "latitude": "48.1885751",
+  "longitude": "11.543321",
+  "query": "Adagio Access Hotel, Am Oberwiesenfeld 20, Munich, Germany"
+ },
+ "Munich|Adina Hotel Munich|Atelierstraße 22": {
+  "geocode_method": "photon_name",
+  "latitude": "48.1243152",
+  "longitude": "11.60675",
+  "query": "Adina Hotel Munich, Atelierstraße 22, Munich, Germany"
+ },
+ "Munich|Advastay by KING's|Dachauer Straße 12": {
+  "geocode_method": "photon_name",
+  "latitude": "48.1429081",
+  "longitude": "11.5603349",
+  "query": "Advastay by KING's, Dachauer Straße 12, Munich, Germany"
+ },
+ "Munich|Ahorn Hotel|Verdistraße 137": {
+  "geocode_method": "photon_name",
+  "latitude": "48.1643982",
+  "longitude": "11.4601966",
+  "query": "Verdistraße 137, 81247 Munich, Germany"
+ },
+ "Munich|Aloft München|Bayerstraße 37": {
+  "geocode_method": "photon_address",
+  "latitude": "48.1388798",
+  "longitude": "11.5588983",
+  "query": "Aloft München, Bayerstraße 37, Munich, Germany"
+ },
+ "Munich|Alpen Hotel|Adolf-Kolping-Straße 14": {
+  "geocode_method": "photon_name",
+  "latitude": "48.1382301",
+  "longitude": "11.5621902",
+  "query": "Alpen Hotel, Adolf-Kolping-Straße 14, Munich, Germany"
+ },
+ "Munich|Amber Econtel Hotel München|Bodenseestraße 227": {
+  "geocode_method": "photon_name",
+  "latitude": "48.1426726",
+  "longitude": "11.425881",
+  "query": "Amber Econtel Hotel München, Bodenseestraße 227, Munich, Germany"
+ },
+ "Munich|Euro Youth Hotel|Senefelderstraße 5": {
+  "geocode_method": "photon_name",
+  "latitude": "48.1384813",
+  "longitude": "11.5603125",
+  "query": "Euro Youth Hotel, Senefelderstraße 5, Munich, Germany"
+ },
+ "Munich|Hotel Alfa Zentrum|Hirtenstraße 22": {
+  "geocode_method": "photon_address",
+  "latitude": "48.142556",
+  "longitude": "11.5576325",
+  "query": "Hotel Alfa Zentrum, Hirtenstraße 22, Munich, Germany"
+ },
+ "Munich|Hotel Alpina|Landwehrstraße 44": {
+  "geocode_method": "photon_address",
+  "latitude": "48.1364679",
+  "longitude": "11.55816",
+  "query": "Landwehrstraße 44,  Munich, Germany"
+ },
+ "Munich|Hotel Andra|Goethestraße 38": {
+  "geocode_method": "photon_address",
+  "latitude": "48.1353767",
+  "longitude": "11.5584797",
+  "query": "Goethestraße 38,  Munich, Germany"
+ },
+ "Munich|Hotel Carmen|Hansastraße 146": {
+  "geocode_method": "photon_address",
+  "latitude": "48.1184908",
+  "longitude": "11.5333722",
+  "query": "Hotel Carmen, Hansastraße 146, Munich, Germany"
+ },
+ "Munich|Hotel GIO|Häberlstraße 9": {
+  "geocode_method": "photon_name",
+  "latitude": "48.1282337",
+  "longitude": "11.5585695",
+  "query": "Hotel GIO, Häberlstraße 9, Munich, Germany"
+ },
+ "Munich|Hotel Germania|Schwanthalerstraße 28": {
+  "geocode_method": "photon_name",
+  "latitude": "48.137747",
+  "longitude": "11.5601833",
+  "query": "Hotel Germania, Schwanthalerstraße 28, Munich, Germany"
+ },
+ "Munich|Hotel Royal|Schillerstraße 11A": {
+  "geocode_method": "photon_name",
+  "latitude": "48.1377461",
+  "longitude": "11.5612638",
+  "query": "Hotel Royal, Schillerstraße 11A, Munich, Germany"
+ },
+ "Munich|Hotel S16|Schiller Str. 16": {
+  "geocode_method": "photon_address",
+  "latitude": "48.1379197",
+  "longitude": "11.5609518",
+  "query": "Schiller Str. 16,  Munich, Germany"
+ },
+ "Munich|Hotel Sendlinger Tor|Oberanger 47": {
+  "geocode_method": "photon_name",
+  "latitude": "48.13348",
+  "longitude": "11.5685811",
+  "query": "Oberanger 47,  Munich, Germany"
+ },
+ "Munich|Ibis München City Ost|Berg Am Laim Str 125": {
+  "geocode_method": "photon_name",
+  "latitude": "48.1296487",
+  "longitude": "11.6270572",
+  "query": "Ibis München City Ost, Berg Am Laim Str 125, Munich, Germany"
+ },
+ "Munich|IntercityHotel München|Bayerstraße 10": {
+  "geocode_method": "not_found",
+  "latitude": "",
+  "longitude": "",
+  "query": "IntercityHotel München, Bayerstraße 10, Munich, Germany"
+ },
+ "Munich|Premier Inn München City Ost|Kronstadter Straße 6-8": {
+  "geocode_method": "photon_name",
+  "latitude": "48.1371026",
+  "longitude": "11.6488217",
+  "query": "Premier Inn München City Ost, Kronstadter Straße 6-8, Munich, Germany"
+ },
+ "Munich|Premier Inn München City Schwabing|Frankfurter Ring 182": {
+  "geocode_method": "photon_address",
+  "latitude": "48.1877224",
+  "longitude": "11.5920413",
+  "query": "Frankfurter Ring 182, 80807 Munich, Germany"
+ },
+ "Munich|Premier Inn München City Zentrum|Sonnenstraße 25": {
+  "geocode_method": "photon_name",
+  "latitude": "48.1353659",
+  "longitude": "11.5658336",
+  "query": "Premier Inn München City Zentrum, Sonnenstraße 25, Munich, Germany"
+ },
+ "Munich|The Westin Grand München|Arabellastraße 6": {
+  "geocode_method": "photon_name",
+  "latitude": "48.1520962",
+  "longitude": "11.6168313",
+  "query": "The Westin Grand München, Arabellastraße 6, Munich, Germany"
+ },
+ "Munich|Westend Hotel|Schwanthalerstrasse 121": {
+  "geocode_method": "photon_name",
+  "latitude": "48.1377866",
+  "longitude": "11.5451898",
+  "query": "Westend Hotel, Schwanthalerstrasse 121, Munich, Germany"
+ },
+ "Munich|Wombat’s City Hostel Munich Werksviertel|Atelierstraße 20": {
+  "geocode_method": "photon_name",
+  "latitude": "48.1242461",
+  "longitude": "11.6064862",
+  "query": "Wombat’s City Hostel Munich Werksviertel, Atelierstraße 20, Munich, Germany"
+ },
+ "Munich|Wombat’s City Hostel|Senefelderstraße 1": {
+  "geocode_method": "photon_address",
+  "latitude": "48.1389289",
+  "longitude": "11.5603286",
+  "query": "Wombat’s City Hostel, Senefelderstraße 1, Munich, Germany"
+ },
+ "Stuttgart|ACHAT Comfort Airport & Messe Stuttgart|Vor dem Lauch 20": {
+  "geocode_method": "photon_name",
+  "latitude": "48.7080141",
+  "longitude": "9.1679211",
+  "query": "ACHAT Comfort Airport & Messe Stuttgart, Vor dem Lauch 20, Stuttgart, Germany"
+ },
+ "Stuttgart|Achat Comfort Hotel|Wollinstraße 6": {
+  "geocode_method": "photon_name",
+  "latitude": "48.8379552",
+  "longitude": "9.1475419",
+  "query": "Achat Comfort Hotel, Wollinstraße 6, Stuttgart, Germany"
+ },
+ "Stuttgart|Adagio Stuttgart NeckarPark|Lenore-Volz-Straße 15": {
+  "geocode_method": "photon_name",
+  "latitude": "48.7962272",
+  "longitude": "9.2248854",
+  "query": "Lenore-Volz-Straße 15, 70372 Stuttgart, Germany"
+ },
+ "Stuttgart|Adina Apartment Hotel|Moskauer Straße 3": {
+  "geocode_method": "photon_name",
+  "latitude": "48.7904355",
+  "longitude": "9.1819062",
+  "query": "Moskauer Straße 3, 70173 Stuttgart, Germany"
+ },
+ "Stuttgart|Airport-Hotel Filderpost|Schoellstraße 4-6": {
+  "geocode_method": "photon_name",
+  "latitude": "48.7009667",
+  "longitude": "9.2146442",
+  "query": "Airport-Hotel Filderpost, Schoellstraße 4-6, Stuttgart, Germany"
+ },
+ "Stuttgart|Aloft Stuttgart|Heilbronner Straße 70": {
+  "geocode_method": "photon_address",
+  "latitude": "48.7908467",
+  "longitude": "9.1815807",
+  "query": "Aloft Stuttgart, Heilbronner Straße 70, Stuttgart, Germany"
+ },
+ "Stuttgart|Alpha & Omega|Colmarer Straße 47": {
+  "geocode_method": "photon_name",
+  "latitude": "48.8310712",
+  "longitude": "9.1697544",
+  "query": "Alpha & Omega, Colmarer Straße 47, Stuttgart, Germany"
+ },
+ "Stuttgart|Apart Business Hotel|Scharnhauser Straße 4": {
+  "geocode_method": "photon_name",
+  "latitude": "48.7022087",
+  "longitude": "9.2149809",
+  "query": "Apart Business Hotel, Scharnhauser Straße 4, Stuttgart, Germany"
+ },
+ "Stuttgart|Hotel Abalon|Zimmermannstraße 7": {
+  "geocode_method": "photon_address",
+  "latitude": "48.7703523",
+  "longitude": "9.1821499",
+  "query": "Hotel Abalon, Zimmermannstraße 7, Stuttgart, Germany"
+ },
+ "Stuttgart|Hotel Alpha|Stuttgarter Straße 58": {
+  "geocode_method": "photon_address",
+  "latitude": "48.8102921",
+  "longitude": "9.1627093",
+  "query": "Hotel Alpha, Stuttgarter Straße 58, Stuttgart, Germany"
+ },
+ "Stuttgart|Hotel Flora Möhringen|Filderbahnstraße 43": {
+  "geocode_method": "photon_address",
+  "latitude": "48.7283149",
+  "longitude": "9.1457676",
+  "query": "Filderbahnstraße 43,  Stuttgart, Germany"
+ },
+ "Stuttgart|Hotel Gloria Superior|Sigmaringer Straße 59": {
+  "geocode_method": "photon_address",
+  "latitude": "48.728398",
+  "longitude": "9.1515355",
+  "query": "Hotel Gloria Superior, Sigmaringer Straße 59, Stuttgart, Germany"
+ },
+ "Stuttgart|Hotel Royal|Sophienstrasse 35": {
+  "geocode_method": "photon_name",
+  "latitude": "48.7732581",
+  "longitude": "9.1719864",
+  "query": "Sophienstrasse 35,  Stuttgart, Germany"
+ },
+ "Stuttgart|Hotel Unger|Kronenstraße 17": {
+  "geocode_method": "photon_name",
+  "latitude": "48.782481",
+  "longitude": "9.1783281",
+  "query": "Hotel Unger, Kronenstraße 17, Stuttgart, Germany"
+ },
+ "Stuttgart|Hotel Wartburg|Lange Straße 49": {
+  "geocode_method": "photon_name",
+  "latitude": "48.7766976",
+  "longitude": "9.1715718",
+  "query": "Hotel Wartburg, Lange Straße 49, Stuttgart, Germany"
+ },
+ "Stuttgart|Jugendherberge Stuttgart Neckarpark|Elwertstraße 2": {
+  "geocode_method": "photon_name",
+  "latitude": "48.8004662",
+  "longitude": "9.2189322",
+  "query": "Elwertstraße 2, 70372 Stuttgart, Germany"
+ },
+ "Stuttgart|Le Méridien Stuttgart|Willy-Brandt-Straße 30": {
+  "geocode_method": "photon_address",
+  "latitude": "48.7837996",
+  "longitude": "9.1889123",
+  "query": "Willy-Brandt-Straße 30,  Stuttgart, Germany"
+ },
+ "Stuttgart|McDreams Stuttgart-City|Presselstraße 15": {
+  "geocode_method": "photon_name",
+  "latitude": "48.8011741",
+  "longitude": "9.1844841",
+  "query": "McDreams Stuttgart-City, Presselstraße 15, Stuttgart, Germany"
+ },
+ "Stuttgart|Premier Inn Stuttgart Bad Cannstatt|Teinacher Straße 20": {
+  "geocode_method": "photon_address",
+  "latitude": "48.8097973",
+  "longitude": "9.2215016",
+  "query": "Premier Inn Stuttgart Bad Cannstatt, Teinacher Straße 20, Stuttgart, Germany"
+ },
+ "Stuttgart|Premier Inn Stuttgart City Centre|Wolframstraße 29": {
+  "geocode_method": "photon_address",
+  "latitude": "48.7908332",
+  "longitude": "9.1854072",
+  "query": "Premier Inn Stuttgart City Centre, Wolframstraße 29, Stuttgart, Germany"
+ },
+ "Stuttgart|Premier Inn Stuttgart City Europaviertel|Moskauer Straße 11": {
+  "geocode_method": "photon_address",
+  "latitude": "48.7903141",
+  "longitude": "9.1824501",
+  "query": "Premier Inn Stuttgart City Europaviertel, Moskauer Straße 11, Stuttgart, Germany"
+ },
+ "Stuttgart|Premier Inn Stuttgart Feuerbach|Heilbronner Straße 321": {
+  "geocode_method": "photon_name",
+  "latitude": "48.8160002",
+  "longitude": "9.1767642",
+  "query": "Heilbronner Straße 321, 70469 Stuttgart, Germany"
+ },
+ "Stuttgart|Premier Inn Stuttgart Zuffenhausen|Strohgäustraße 11": {
+  "geocode_method": "photon_address",
+  "latitude": "48.8358909",
+  "longitude": "9.1584854",
+  "query": "Strohgäustraße 11, 70435 Stuttgart, Germany"
+ }
+}

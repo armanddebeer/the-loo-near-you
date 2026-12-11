@@ -1,0 +1,282 @@
+﻿id,city,name,street,postal_code,type,toilet_access,source_url
+H0135,Berlin,25hours Hotel Bikini Berlin,Budapester Straße 40,10787,hotel,unknown,https://strassen.openalfa.de/berlin/unterkunft
+H0136,Berlin,A&O Berlin Friedrichshain,Boxhagener Straße 73,10245,hotel,unknown,https://strassen.openalfa.de/berlin/unterkunft
+H0137,Berlin,A&O Berlin Kolumbus,Genslerstraße 18,13055,hotel,unknown,https://strassen.openalfa.de/berlin/unterkunft
+H0140,Berlin,AC Hotel Berlin Humboldthain Park,Hochstraße 3,13357,hotel,unknown,https://strassen.openalfa.de/berlin/unterkunft
+H0138,Berlin,Abacus Tierpark Hotel,Franz-Mett-Straße 3-9,10319,hotel,unknown,https://strassen.openalfa.de/berlin/unterkunft
+H0139,Berlin,Abion Villa,Kirchstraße 13,10557,hotel,unknown,https://strassen.openalfa.de/berlin/unterkunft
+H0142,Berlin,Adagio Berlin Kurfürstendamm,Lietzenburger Straße 89a,10719,hotel,unknown,https://strassen.openalfa.de/berlin/unterkunft
+H0001,Berlin,EastSeven Hostel,Schwedter Str. 7,10119,hostel,unknown,Business search listing
+H0002,Berlin,Generator Berlin Alexanderplatz,Otto-Braun-Straße 65,10178,hotel,unknown,Business search listing
+H0003,Berlin,Generator Berlin Mitte,Oranienburger Str. 65,10117,hotel,unknown,Business search listing
+H0143,Berlin,Hotel Adam,Kaiser-Friedrich-Straße 51,10627,hotel,unknown,https://strassen.openalfa.de/berlin/unterkunft
+H0004,Berlin,Hotel Berliner Bär,Ringbahnstr. 6-8,,hotel,unknown,https://www.hotel-dir.com/de/
+H0274,Berlin,Hotel MANI by AMANO,Torstraße 136,10119,hotel,unknown,https://www.hotellerie.de/hotelfuehrer
+H0275,Berlin,Hotel MOA Berlin,Stephanstraße 41,10559,hotel,unknown,https://www.hotellerie.de/hotelfuehrer
+H0005,Berlin,Hotel Steglitz International,Schlossstraße/Albrechtstraße 2,,hotel,unknown,https://www.hotel-dir.com/de/
+H0006,Berlin,Hyperion Hotel Berlin,Prager Str. 12,,hotel,unknown,https://www.hotel-ds.com/de/
+H0007,Berlin,MEININGER Hotel Berlin Mitte,Oranienburger Str. 67-68,10117,hotel,unknown,Business search listing
+H0008,Berlin,Pfefferbett Hostel,Christinenstraße 18-19,10119,hostel,unknown,Business search listing
+H0009,Berlin,Premier Inn Berlin Airport,Alexander-Meißner-Straße 2,12526,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0010,Berlin,Premier Inn Berlin Alexanderplatz,Theanolte-Bähnisch-Straße 2,10178,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0011,Berlin,Premier Inn Berlin City Centre,Kurfürstenstraße 78,10787,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0012,Berlin,Premier Inn Berlin City Süd,Rudower Straße 90-94,12351,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0013,Berlin,Premier Inn Berlin Kurfürstendamm,Hohenzollerndamm 1,10717,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0014,Berlin,The Circus Hostel,Weinbergsweg 1a,10119,hostel,unknown,Business search listing
+H0273,Berlin,The Ritz-Carlton Berlin,Potsdamer Platz 3,10785,hotel,unknown,https://www.hotellerie.de/hotelfuehrer
+H0144,Berlin,Wallyard Concept Hostel,Lübecker Straße 46,,hostel,unknown,https://strassen.openalfa.de/berlin/unterkunft
+H0145,Berlin,Western Comfort Hostel,Mühlenstraße 73,10243,hostel,unknown,https://strassen.openalfa.de/berlin/unterkunft
+H0146,Berlin,Yess Hostel,Tromsöer Straße 6,,hostel,unknown,https://strassen.openalfa.de/berlin/unterkunft
+H0141,Berlin,ackselhaus & bluehome,Belforter Straße 21,10405,hotel,unknown,https://strassen.openalfa.de/berlin/unterkunft
+H0015,Dortmund,Akzent Hotel Körner Hof,Hallesche Str. 102,44379,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0016,Dortmund,B&B Hotel Dortmund-City,Burgwall 5,44135,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0017,Dortmund,B&B Hotel Dortmund-Messe,Wittekindstr. 106,44139,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0018,Dortmund,BIG MAMA Dortmund,Königswall 4-6,44137,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0019,Dortmund,Basecamp Dortmund,Kampstr. 102,44137,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0020,Dortmund,Coffee Fellows Hotel Dortmund,Schwarze-Brüder-Str. 1,44137,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0021,Dortmund,Courtyard by Marriott Dortmund,Emil-Figge-Str. 41,44227,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0022,Dortmund,DJH Jugendgästehaus Dortmund,Silberstr. 24-26,44137,hostel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0023,Dortmund,Days Inn Dortmund West,Provinzialstr. 396,44388,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0024,Dortmund,Designhotel Sleepinroomz,Am Apelstück 2,44388,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0025,Dortmund,Dorint An den Westfalenhallen,Lindemannstr. 88,44137,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0026,Dortmund,Hampton by Hilton Dortmund Phoenix See,Faßstr. 3,44263,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0027,Dortmund,Holiday Inn Express Dortmund,Moskauer Str. 1,44269,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0028,Dortmund,Home Hotel Dortmund,Mallinckrodtstr. 212,44147,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0029,Dortmund,Hotel Biedermeier,Hohensyburgstr. 186,44265,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0030,Dortmund,Hotel Carlton,Lütge-Brück-Str. 5-7,44135,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0031,Dortmund,Hotel Esplanade,Burgwall 3,44135,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0032,Dortmund,Hotel Fürst Garden,Beurhausstr. 57,44137,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0033,Dortmund,Hotel Gildenhof,Hohe Straße 107,44139,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0034,Dortmund,Hotel Kerzan’s,Aplerbecker Str. 234,44309,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0035,Dortmund,Hotel Majestic Dortmund Central,Lange Straße 1,,hotel,unknown,https://www.novum-hotels.com/hotels
+H0036,Dortmund,Hotel NeuHaus,Agnes-Neuhaus-Str. 5,44135,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0037,Dortmund,Hotel Pearl Dortmund-Nordstadt,Enscheder Straße 15,,hotel,unknown,https://www.novum-hotels.com/hotels
+H0038,Dortmund,Hotel Postkutsche,Postkutschenstr. 20,44287,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0039,Dortmund,Hotel Schützenhof,Kirchlinder Str. 21,44379,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0040,Dortmund,Hotel Senator,Münsterstr. 187,44145,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0041,Dortmund,Hotel Union,Arndtstr. 66,44135,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0042,Dortmund,Hotel Unique Dortmund City,Hoher Wall 38,,hotel,unknown,https://www.novum-hotels.com/hotels
+H0043,Dortmund,Hotel der Lennhof,Menglinghauser Str. 20,44227,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0044,Dortmund,Parkhotel Wittekindshof,Westfalendamm 270,44141,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0045,Dortmund,Radisson Blu,An der Buschmühle 1,44139,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0046,Dortmund,Steigenberger Hotel,Berswordtstr. 2,44139,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0047,Dortmund,The Grey Hotel,Schmiedingstr. 11-13,44137,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0048,Dortmund,a&o Dortmund Hauptbahnhof,Königswall 24,44137,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0049,Dortmund,prizeotel Dortmund-City,Hövelstr. 8,44137,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0050,Dortmund,stays design Hotel,Paderborner Str. 79,44143,hotel,unknown,https://www.dortmund.de/dortmund/projekte/dortmund-erleben/tourismus-visit.dortmund/%C3%BCbersicht-unterkuenfte-do_02_25.pdf
+H0180,Düsseldorf,25hours Hotel Das Tour,Louis-Pasteur-Platz 1,40211,hotel,unknown,https://strassen.openalfa.de/dusseldorf/unterkunft
+H0176,Düsseldorf,A&O Hostel Düsseldorf,Corneliusstraße 9,40215,hostel,unknown,https://strassen.openalfa.de/dusseldorf/unterkunft
+H0177,Düsseldorf,ADAM's Hostel,Bonner Straße 69,40589,hostel,unknown,https://strassen.openalfa.de/dusseldorf/unterkunft
+H0189,Düsseldorf,AMANO Hotel Düsseldorf Mitte,Graf-Adolf-Straße 60,40210,hotel,unknown,https://strassen.openalfa.de/dusseldorf/unterkunft
+H0181,Düsseldorf,Acora,In der Donk 6,,hotel,unknown,https://strassen.openalfa.de/dusseldorf/unterkunft
+H0182,Düsseldorf,Adina Apartment Hotel Düsseldorf,Harkortstraße 10,40210,hotel,unknown,https://strassen.openalfa.de/dusseldorf/unterkunft
+H0183,Düsseldorf,Airhotel Wartburg,Niederrheinstraße 59,40474,hotel,unknown,https://strassen.openalfa.de/dusseldorf/unterkunft
+H0184,Düsseldorf,Airport Messe Hotel,Lohauser Dorfstraße 29a,40474,hotel,unknown,https://strassen.openalfa.de/dusseldorf/unterkunft
+H0185,Düsseldorf,Airporthotel Düsseldorf,Am Hülserhof 57,40472,hotel,unknown,https://strassen.openalfa.de/dusseldorf/unterkunft
+H0186,Düsseldorf,Altstadt Hotel Barcelona,Hunsrückenstraße 5,40213,hotel,unknown,https://strassen.openalfa.de/dusseldorf/unterkunft
+H0190,Düsseldorf,Artol Numa,Kaiserstraße 20,40479,hotel,unknown,https://strassen.openalfa.de/dusseldorf/unterkunft
+H0191,Düsseldorf,Ashley's Garden,Karl-Kleppe-Straße 20,40474,hotel,unknown,https://strassen.openalfa.de/dusseldorf/unterkunft
+H0192,Düsseldorf,Atomis Hotel Düsseldorf City,Jahnstraße 33a,40215,hotel,unknown,https://strassen.openalfa.de/dusseldorf/unterkunft
+H0193,Düsseldorf,Auszeit Hotel,Auf’m Hennekamp 71,40225,hotel,unknown,https://strassen.openalfa.de/dusseldorf/unterkunft
+H0194,Düsseldorf,Avidon Art & Design Hotel,Unterrather Straße 42,40468,hotel,unknown,https://strassen.openalfa.de/dusseldorf/unterkunft
+H0196,Düsseldorf,B&B Hotel Düsseldorf,Kruppstraße 32,40227,hotel,unknown,https://strassen.openalfa.de/dusseldorf/unterkunft
+H0195,Düsseldorf,B&B Hotel Düsseldorf Hbf,Ludwig-Erhard-Allee 2,40227,hotel,unknown,https://strassen.openalfa.de/dusseldorf/unterkunft
+H0178,Düsseldorf,BLK Hostel,Immermannstraße 7,,hostel,unknown,https://strassen.openalfa.de/dusseldorf/unterkunft
+H0179,Düsseldorf,DJH Jugendherberge Düsseldorf,Düsseldorfer Straße 1,40545,hostel,unknown,https://strassen.openalfa.de/dusseldorf/unterkunft
+H0187,Düsseldorf,Hotel Am Rathaus,Burgplatz 7,40213,hotel,unknown,https://strassen.openalfa.de/dusseldorf/unterkunft
+H0051,Düsseldorf,Hotel Am Volksgarten,Flügelstraße 46,,hotel,unknown,https://www.hotel-dir.com/de/
+H0188,Düsseldorf,Hotel Am Wehrhahn,Oststraße 18,40211,hotel,unknown,https://strassen.openalfa.de/dusseldorf/unterkunft
+H0052,Düsseldorf,Hotel Barbarossa,Niederrheinstr. 365,,hotel,unknown,https://www.hotel-dir.com/de/
+H0053,Düsseldorf,Hotel Flora,Auf’m Hennekamp 37,,hotel,unknown,https://www.hotel-ds.com/de/
+H0054,Düsseldorf,Hotel Imperial,Venloer Str. 9,,hotel,unknown,https://www.hotel-ds.com/de/
+H0055,Düsseldorf,IntercityHotel Düsseldorf,Graf-Adolf-Str. 81-87,,hotel,unknown,https://www.hotel-ds.com/de/
+H0056,Düsseldorf,McDreams Düsseldorf-City,Karl-Geusen-Straße 167,40231,hotel,unknown,https://mcdreamshotels.de/kontakt.html
+H0057,Düsseldorf,Premier Inn Düsseldorf City Centre,Am Wehrhahn 80,40211,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0058,Düsseldorf,Premier Inn Düsseldorf City Friedrichstadt,Harkortstraße 14,40210,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0280,Düsseldorf,The Zipper Hotel & Apartments,Pariser Str. 83-89,40549,hotel,unknown,https://www.hotellerie.de/hotelfuehrer
+H0204,Essen,ATLANTIC Congress Hotel Essen,Messeplatz 3,45131,hotel,unknown,https://strassen.openalfa.de/essen/unterkunft
+H0198,Essen,Alexei's Hotel,Hafenstraße 21,45356,hotel,unknown,https://strassen.openalfa.de/essen/unterkunft
+H0202,Essen,Art Hotel Körschen,Hindenburgstraße 6,45127,hotel,unknown,https://strassen.openalfa.de/essen/unterkunft
+H0206,Essen,B&B Hotel Essen,Helmut-Käutner-Straße 4,45127,hotel,unknown,https://strassen.openalfa.de/essen/unterkunft
+H0205,Essen,B&B Hotel Essen Hbf,Hollestraße 50,45127,hotel,unknown,https://strassen.openalfa.de/essen/unterkunft
+H0207,Essen,B&B Hotel Essen-Nord,Am Lichtbogen 1,45141,hotel,unknown,https://strassen.openalfa.de/essen/unterkunft
+H0209,Essen,Bildungshotel im Bildungspark,Blücherstraße 1,45141,hotel,unknown,https://strassen.openalfa.de/essen/unterkunft
+H0210,Essen,BonnaNotte,Donnerstraße 110,45357,hotel,unknown,https://strassen.openalfa.de/essen/unterkunft
+H0059,Essen,Garner Hotel Essen Handelshof,Am Hauptbahnhof 2,,hotel,unknown,https://www.novum-hotels.com/hotels
+H0060,Essen,Garner Hotel Essen Messe,Rüttenscheider Straße 149,,hotel,unknown,https://www.novum-hotels.com/hotels
+H0061,Essen,Holiday Inn the niu Cobbles,Friedrichstraße 43,,hotel,unknown,https://www.novum-hotels.com/hotels
+H0199,Essen,Hotel Am Brinkerplatz,Scheidtmanntor 11,45276,hotel,unknown,https://strassen.openalfa.de/essen/unterkunft
+H0200,Essen,Hotel Am Kreuz,Ernestinenstraße 116,45141,hotel,unknown,https://strassen.openalfa.de/essen/unterkunft
+H0062,Essen,Hotel Ambassador Essen,Viehofer Straße 23,,hotel,unknown,https://www.novum-hotels.com/hotels
+H0201,Essen,Hotel An der Gruga,Eduard-Lucas-Straße 17,45131,hotel,unknown,https://strassen.openalfa.de/essen/unterkunft
+H0203,Essen,Hotel Atelier,Niederstraße 13,45141,hotel,unknown,https://strassen.openalfa.de/essen/unterkunft
+H0208,Essen,Hotel Böll,Altenessener Straße 311,45326,hotel,unknown,https://strassen.openalfa.de/essen/unterkunft
+H0063,Essen,McDreams Essen-City,Altendorfer Straße 220,45143,hotel,unknown,https://mcdreamshotels.de/kontakt.html
+H0064,Essen,Premier Inn Essen City Centre,Am Hauptbahnhof 3,45127,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0065,Essen,Premier Inn Essen City Limbecker Platz,Thea-Leymann-Straße 11,45127,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0197,Essen,Ruhrtropolis Hostel,Kastanienallee 16,45127,hostel,unknown,https://strassen.openalfa.de/essen/unterkunft
+H0066,Essen,The Bunk Hostel,Juliusstraße 12,45128,hostel,unknown,Business search listing
+H0214,Frankfurt am Main,25hours Hotel The Goldman,Hanauer Landstraße 129,,hotel,unknown,https://strassen.openalfa.de/frankfurt-am-main/unterkunft
+H0215,Frankfurt am Main,25hours Hotel The Trip,Niddastraße 58,60329,hotel,unknown,https://strassen.openalfa.de/frankfurt-am-main/unterkunft
+H0224,Frankfurt am Main,ATLANTIC Hotel Frankfurt,Europa-Allee 68,,hotel,unknown,https://strassen.openalfa.de/frankfurt-am-main/unterkunft
+H0216,Frankfurt am Main,Adina Apartment Hotel Frankfurt Neue Oper,Wilhelm-Leuschner-Straße 6,60329,hotel,unknown,https://strassen.openalfa.de/frankfurt-am-main/unterkunft
+H0217,Frankfurt am Main,Adina Apartment Hotel Frankfurt Westend,Osloer Straße 3,60327,hotel,unknown,https://strassen.openalfa.de/frankfurt-am-main/unterkunft
+H0218,Frankfurt am Main,Admiral Hotel,Hölderlinstraße 27,,hotel,unknown,https://strassen.openalfa.de/frankfurt-am-main/unterkunft
+H0219,Frankfurt am Main,Alexander am Zoo,Waldschmidtstraße 59-61,,hotel,unknown,https://strassen.openalfa.de/frankfurt-am-main/unterkunft
+H0221,Frankfurt am Main,Aparthotel Adagio Frankfurt City Messe,Hamburger Allee 2-4,,hotel,unknown,https://strassen.openalfa.de/frankfurt-am-main/unterkunft
+H0222,Frankfurt am Main,Arena am Zoo,Theobald-Christ-Straße 19,60316,hotel,unknown,https://strassen.openalfa.de/frankfurt-am-main/unterkunft
+H0223,Frankfurt am Main,Art-Hotel Robert Mayer,Robert-Mayer-Straße 44,,hotel,unknown,https://strassen.openalfa.de/frankfurt-am-main/unterkunft
+H0227,Frankfurt am Main,B&B Hotel Frankfurt City-Ost,Hanauer Landstraße 117,60314,hotel,unknown,https://strassen.openalfa.de/frankfurt-am-main/unterkunft
+H0211,Frankfurt am Main,Frankfurt Central Hostel,Mainzer Landstraße 341,,hostel,unknown,https://strassen.openalfa.de/frankfurt-am-main/unterkunft
+H0212,Frankfurt am Main,Frankfurt Hostel,Kaiserstraße 74,60329,hostel,unknown,https://strassen.openalfa.de/frankfurt-am-main/unterkunft
+H0220,Frankfurt am Main,Hotel Apadana,Stuttgarter Straße 9,60329,hotel,unknown,https://strassen.openalfa.de/frankfurt-am-main/unterkunft
+H0225,Frankfurt am Main,Hotel Attaché,Kölner Straße 10,,hotel,unknown,https://strassen.openalfa.de/frankfurt-am-main/unterkunft
+H0226,Frankfurt am Main,Hotel Aurelia,Arnoldshainer Straße 16a,60489,hotel,unknown,https://strassen.openalfa.de/frankfurt-am-main/unterkunft
+H0067,Frankfurt am Main,Hotel Cristall,Ottostraße 3,,hotel,unknown,https://www.hotel-dir.com/de/
+H0068,Frankfurt am Main,Hotel Klein,Vilbeler Landstraße 55,,hotel,unknown,https://www.hotel-ds.com/de/
+H0069,Frankfurt am Main,Hotel Palmenhof,Bockenheimer Landstraße 89-91,,hotel,unknown,https://www.hotel-dir.com/de/
+H0070,Frankfurt am Main,Hotel Primus Sachsenhausen,Große Rittergasse 19-21,,hotel,unknown,https://www.hotel-dir.com/de/
+H0071,Frankfurt am Main,Hotel Rossija,Moselstr. 46-48,,hotel,unknown,https://www.hotel-dir.com/de/
+H0072,Frankfurt am Main,Premier Inn Frankfurt am Main City Centre,Elbestraße 7,60329,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0073,Frankfurt am Main,Premier Inn Frankfurt am Main City Europaviertel,Mainzer Landstraße 117-119,60327,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0074,Frankfurt am Main,Premier Inn Frankfurt am Main Messe,Europa-Allee 44,60327,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0075,Frankfurt am Main,Premier Inn Frankfurt am Main Westend,Hamburger Allee 12,60325,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0213,Frankfurt am Main,The Corner Hostel,Düsseldorfer Straße 22,,hostel,unknown,https://strassen.openalfa.de/frankfurt-am-main/unterkunft
+H0278,Frankfurt am Main,The Westin Grand Frankfurt,Konrad-Adenauer-Straße 7,60313,hotel,unknown,https://www.hotellerie.de/hotelfuehrer
+H0147,Hamburg,25hours Hotel Altes Hafenamt,Osakaallee 12,20457,hotel,unknown,https://strassen.openalfa.de/hamburg/unterkunft
+H0148,Hamburg,25hours Hotel Hamburg HafenCity,Überseeallee 5,20457,hotel,unknown,https://strassen.openalfa.de/hamburg/unterkunft
+H0149,Hamburg,A&O Hotel Hamburg Hammer Kirche,Hammer Landstraße 170,20537,hotel,unknown,https://strassen.openalfa.de/hamburg/unterkunft
+H0150,Hamburg,Adina Apartment Hotel Hamburg Michel,Neuer Steinweg 26,20459,hotel,unknown,https://strassen.openalfa.de/hamburg/unterkunft
+H0151,Hamburg,Adina Apartment Hotel Hamburg Speicherstadt,Willy-Brandt-Straße 25,20457,hotel,unknown,https://strassen.openalfa.de/hamburg/unterkunft
+H0153,Hamburg,Alster Au,Duvenstedter Damm 6,22397,hotel,unknown,https://strassen.openalfa.de/hamburg/unterkunft
+H0154,Hamburg,Alster-Hof,Esplanade 12,20354,hotel,unknown,https://strassen.openalfa.de/hamburg/unterkunft
+H0156,Hamburg,Alsterkrug Hotel,Alsterkrugchaussee 277,22297,hotel,unknown,https://strassen.openalfa.de/hamburg/unterkunft
+H0157,Hamburg,Alt Lohbrügger Hof,Leuschnerstraße 76,21031,hotel,unknown,https://strassen.openalfa.de/hamburg/unterkunft
+H0152,Hamburg,Hotel Alpha,Koppel 4,20099,hotel,unknown,https://strassen.openalfa.de/hamburg/unterkunft
+H0155,Hamburg,Hotel Alsterblick,Schwanenwik 30,22087,hotel,unknown,https://strassen.openalfa.de/hamburg/unterkunft
+H0076,Hamburg,Hotel Fürst Bismarck,Kirchenallee 49,,hotel,unknown,https://www.hotel-ds.com/de/
+H0077,Hamburg,Hotel Hafen Hamburg,Seewartenstr. 9,,hotel,unknown,https://www.hotel-ds.com/de/
+H0277,Hamburg,Hotel Louis C. Jacob,Elbchaussee 401-403,22609,hotel,unknown,https://www.hotellerie.de/hotelfuehrer
+H0078,Hamburg,Hotel Panorama Classic,Billstedter Hauptstr. 44,,hotel,unknown,https://www.hotel-dir.com/de/
+H0079,Hamburg,Hotel Panorama Hamburg-Harburg,Harburger Ring 8-10,,hotel,unknown,https://www.hotel-dir.com/de/
+H0080,Hamburg,Hotel Vorbach,Johnsallee 63-67,,hotel,unknown,https://www.hotel-ds.com/de/
+H0081,Hamburg,IntercityHotel Hamburg Altona,Paul-Nevermann-Platz 17,,hotel,unknown,https://www.hotel-ds.com/de/
+H0082,Hamburg,Premier Inn Hamburg City Alster,Lübecker Straße 109,22087,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0083,Hamburg,Premier Inn Hamburg City Hammerbrook,Nordkanalstraße 20,20097,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0084,Hamburg,Premier Inn Hamburg City Klostertor,Hammerbrookstraße 37,20097,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0085,Hamburg,Premier Inn Hamburg City Millerntor,Simon-von-Utrecht-Straße 39,20359,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0086,Hamburg,Premier Inn Hamburg City Zentrum,Willy-Brandt-Straße 21,20457,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0087,Hamburg,Premier Inn Hamburg St Pauli,Simon-von-Utrecht-Straße 41,20359,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0088,Hamburg,Superbude St. Georg,Spaldingstraße 152,20097,hotel,unknown,Business search listing
+H0089,Hamburg,Superbude St. Pauli,Juliusstraße 1-7,22769,hotel,unknown,Business search listing
+H0276,Hamburg,The Westin Hamburg,Platz der Deutschen Einheit 2,20457,hotel,unknown,https://www.hotellerie.de/hotelfuehrer
+H0158,Hamburg,Wira Hostel,Königstraße 16a,22767,hostel,unknown,https://strassen.openalfa.de/hamburg/unterkunft
+H0160,Köln,&REPEAT Köln Airport,Heidestraße 246,51147,hotel,unknown,https://strassen.openalfa.de/koln/unterkunft
+H0161,Köln,18arts Hotel,Friesenstraße 33,,hotel,unknown,https://strassen.openalfa.de/koln/unterkunft
+H0162,Köln,1st floor hotel,Neusser Straße 336,50733,hotel,unknown,https://strassen.openalfa.de/koln/unterkunft
+H0163,Köln,25hours Hotel Köln The Circle,Im Klapperhof 22-24,50670,hotel,unknown,https://strassen.openalfa.de/koln/unterkunft
+H0164,Köln,A&O Köln Dom,Komödienstraße 19-21,50667,hotel,unknown,https://strassen.openalfa.de/koln/unterkunft
+H0165,Köln,A&O Köln Hauptbahnhof,Ursulaplatz 10-12,50668,hotel,unknown,https://strassen.openalfa.de/koln/unterkunft
+H0166,Köln,AAA Budget,Eupener Straße 152,50933,hotel,unknown,https://strassen.openalfa.de/koln/unterkunft
+H0171,Köln,AMERON Hotel Regent,Melatengürtel 15,50933,hotel,unknown,https://strassen.openalfa.de/koln/unterkunft
+H0167,Köln,Adina Hotel Cologne,Hans-Imhoff-Straße 1,50679,hotel,unknown,https://strassen.openalfa.de/koln/unterkunft
+H0168,Köln,Adolph's Hotel,Rüdellstraße 1,50737,hotel,unknown,https://strassen.openalfa.de/koln/unterkunft
+H0169,Köln,Airport BusinessHotel,Frankfurter Straße 643,51145,hotel,unknown,https://strassen.openalfa.de/koln/unterkunft
+H0170,Köln,Altstadt-Hotel,Salzgasse 7,50667,hotel,unknown,https://strassen.openalfa.de/koln/unterkunft
+H0172,Köln,Aparthotel Adagio Köln City,Blaubach 3,50676,hotel,unknown,https://strassen.openalfa.de/koln/unterkunft
+H0090,Köln,HOSTEL KÖLN,Marsilstein 29,50676,hostel,unknown,Business search listing
+H0091,Köln,Hostel die wohngemeinschaft,Richard-Wagner-Str. 39,50674,hostel,unknown,Business search listing
+H0092,Köln,Hotel Domspitzen,Domstr. 23-25,,hotel,unknown,https://www.hotel-dir.com/de/
+H0093,Köln,Hotel Domstern,Domstraße 26,,hotel,unknown,https://www.hotel-dir.com/de/
+H0173,Köln,Hotel Ilbertz,Mindener Straße 6,50679,hotel,unknown,https://strassen.openalfa.de/koln/unterkunft
+H0094,Köln,Hotel Lyskirchen,Filzengraben 26-32,,hotel,unknown,https://www.hotel-ds.com/de/
+H0174,Köln,Hotel im Kupferkessel,Probsteigasse 4-6,50670,hotel,unknown,https://strassen.openalfa.de/koln/unterkunft
+H0175,Köln,Hotel im Leskan Park,Waltherstraße 49-51,51069,hotel,unknown,https://strassen.openalfa.de/koln/unterkunft
+H0095,Köln,Hyatt Regency Köln,Kennedy-Ufer 2A,,hotel,unknown,https://www.hotel-ds.com/de/
+H0096,Köln,Premier Inn Köln City Centre,Ursulaplatz 9-11,50668,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0097,Köln,Premier Inn Köln City Mediapark,Hansaring 97,50670,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0098,Köln,Premier Inn Köln City Süd,Perlengraben 2,50676,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0159,Köln,Weltempfänger Hostel,Venloer Straße 196,50823,hostel,unknown,https://strassen.openalfa.de/koln/unterkunft
+H0099,Leipzig,5 Elements Hostel,Kleine Fleischergasse 8,04109,hostel,unknown,Business search listing
+H0251,Leipzig,Capri by Fraser,Brühl 76,04109,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0252,Leipzig,Days Inn Leipzig City Centre,Gerichtsweg 12,04103,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0253,Leipzig,Days Inn Leipzig Messe,Seehausener Straße 29,04158,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0254,Leipzig,Dorint Hotel Leipzig,Stephanstraße 4,,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0256,Leipzig,Elaya Hotel Leipzig City Center,Hainstraße 21,04109,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0257,Leipzig,Emily Hotel,Zschortauer Straße 68,04129,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0259,Leipzig,Felix Suiten,Augustusplatz 1-4,,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0260,Leipzig,Fregehaus,Katharinenstraße 11,,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0258,Leipzig,Fürstenhof,Tröndlinring 8,04105,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0100,Leipzig,GRONERS Leipzig,Katharinenstraße 13,04109,hotel,unknown,Business search listing
+H0261,Leipzig,Galerie Hotel Leipziger Hof,Hedwigstraße 1-3,04315,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0263,Leipzig,Good Morning+ Leipzig,Tauchaer Straße 260,04349,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0262,Leipzig,Gästehaus Leipzig,Wächterstraße 32,04107,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0101,Leipzig,H2 Hotel Leipzig,Sachsenseite 5,04109,hotel,unknown,Business search listing
+H0255,Leipzig,Hotel 3 Linden,Kastanienweg 11,04178,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0281,Leipzig,Hotel Markgraf Leipzig,Körnerstraße 36,04107,hotel,unknown,https://www.hotellerie.de/hotelfuehrer
+H0102,Leipzig,MEININGER Hotel Leipzig Central Station,Brühl 69,04109,hotel,unknown,Business search listing
+H0103,Leipzig,McDreams Leipzig-City,Zschochersche Str. 48,04229,hotel,unknown,https://mcdreamshotels.de/kontakt.html
+H0104,Leipzig,Multitude Hostel,Lützner Str. 7,04177,hostel,unknown,Business search listing
+H0105,Leipzig,Premier Inn Leipzig City Oper,Goethestraße 9,04109,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0264,Leipzig,Steigenberger Grandhotel Handelshof,Salzgäßchen 6,04109,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0265,Leipzig,Stern Hotel Garni,Merseburger Straße 160c,04179,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0266,Leipzig,Suite Hotel Leipzig,Permoserstraße 50,04328,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0267,Leipzig,Sunday Hotel Leipzig City,Goethestraße 11,04109,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0268,Leipzig,TH Hotel Leipzig Messe,Delitzscher Landstraße 47,04158,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0269,Leipzig,The Westin Leipzig,Gerberstraße 15,04105,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0270,Leipzig,Townhouse Vagabond Club,Thomaskirchhof 13/14,04109,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0271,Leipzig,Travel24 Hotel,Tröndlinring 9,04105,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0272,Leipzig,Victors Residenz-Hotel Leipzig,Georgiring 13,04103,hotel,unknown,https://strassen.openalfa.de/leipzig/unterkunft
+H0106,Leipzig,a&o Hostel Leipzig Hauptbahnhof,Brandenburger Str. 2,04103,hostel,unknown,Business search listing
+H0240,München,25hours hotel,Bahnhofplatz 1,,hotel,unknown,https://strassen.openalfa.de/munchen/unterkunft
+H0242,München,ACHAT Premium Hotel München-Süd,Perchtinger Straße 3,81379,hotel,unknown,https://strassen.openalfa.de/munchen/unterkunft
+H0241,München,Abasto Feldmoching,Paul-Preuß-Straße 2,80995,hotel,unknown,https://strassen.openalfa.de/munchen/unterkunft
+H0243,München,Adagio Access Hotel,Am Oberwiesenfeld 20,80809,hotel,unknown,https://strassen.openalfa.de/munchen/unterkunft
+H0244,München,Adina Hotel Munich,Atelierstraße 22,81671,hotel,unknown,https://strassen.openalfa.de/munchen/unterkunft
+H0245,München,Advastay by KING's,Dachauer Straße 12,80335,hotel,unknown,https://strassen.openalfa.de/munchen/unterkunft
+H0246,München,Ahorn Hotel,Verdistraße 137,81247,hotel,unknown,https://strassen.openalfa.de/munchen/unterkunft
+H0247,München,Aloft München,Bayerstraße 37,80335,hotel,unknown,https://strassen.openalfa.de/munchen/unterkunft
+H0248,München,Alpen Hotel,Adolf-Kolping-Straße 14,80336,hotel,unknown,https://strassen.openalfa.de/munchen/unterkunft
+H0250,München,Amber Econtel Hotel München,Bodenseestraße 227,81243,hotel,unknown,https://strassen.openalfa.de/munchen/unterkunft
+H0107,München,Euro Youth Hotel,Senefelderstraße 5,80336,hotel,unknown,Business search listing
+H0108,München,Hotel Alfa Zentrum,Hirtenstraße 22,,hotel,unknown,https://www.hotel-dir.com/de/
+H0249,München,Hotel Alpina,Landwehrstraße 44,,hotel,unknown,https://strassen.openalfa.de/munchen/unterkunft
+H0109,München,Hotel Andra,Goethestraße 38,,hotel,unknown,https://www.hotel-dir.com/de/
+H0110,München,Hotel Carmen,Hansastraße 146,,hotel,unknown,https://www.hotel-dir.com/de/
+H0111,München,Hotel GIO,Häberlstraße 9,,hotel,unknown,https://www.hotel-ds.com/de/
+H0112,München,Hotel Germania,Schwanthalerstraße 28,,hotel,unknown,https://www.hotel-ds.com/de/
+H0113,München,Hotel Royal,Schillerstraße 11A,,hotel,unknown,https://www.hotel-dir.com/de/
+H0114,München,Hotel S16,Schiller Str. 16,,hotel,unknown,https://www.hotel-dir.com/de/
+H0115,München,Hotel Sendlinger Tor,Oberanger 47,,hotel,unknown,https://www.hotel-dir.com/de/
+H0116,München,Ibis München City Ost,Berg Am Laim Str 125,,hotel,unknown,https://www.hotel-ds.com/de/
+H0117,München,IntercityHotel München,Bayerstraße 10,,hotel,unknown,https://www.hotel-ds.com/de/
+H0118,München,Premier Inn München City Ost,Kronstadter Straße 6-8,81677,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0119,München,Premier Inn München City Schwabing,Frankfurter Ring 182,80807,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0120,München,Premier Inn München City Zentrum,Sonnenstraße 25,80331,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0279,München,The Westin Grand München,Arabellastraße 6,81925,hotel,unknown,https://www.hotellerie.de/hotelfuehrer
+H0121,München,Westend Hotel,Schwanthalerstrasse 121,,hotel,unknown,https://www.hotel-ds.com/de/
+H0122,München,Wombat’s City Hostel,Senefelderstraße 1,80336,hostel,unknown,Business search listing
+H0239,München,Wombat’s City Hostel Munich Werksviertel,Atelierstraße 20,81671,hostel,unknown,https://strassen.openalfa.de/munchen/unterkunft
+H0230,Stuttgart,ACHAT Comfort Airport & Messe Stuttgart,Vor dem Lauch 20,70567,hotel,unknown,https://strassen.openalfa.de/stuttgart/unterkunft
+H0231,Stuttgart,Achat Comfort Hotel,Wollinstraße 6,70439,hotel,unknown,https://strassen.openalfa.de/stuttgart/unterkunft
+H0232,Stuttgart,Adagio Stuttgart NeckarPark,Lenore-Volz-Straße 15,70372,hotel,unknown,https://strassen.openalfa.de/stuttgart/unterkunft
+H0233,Stuttgart,Adina Apartment Hotel,Moskauer Straße 3,70173,hotel,unknown,https://strassen.openalfa.de/stuttgart/unterkunft
+H0234,Stuttgart,Airport-Hotel Filderpost,Schoellstraße 4-6,70599,hotel,unknown,https://strassen.openalfa.de/stuttgart/unterkunft
+H0235,Stuttgart,Aloft Stuttgart,Heilbronner Straße 70,70191,hotel,unknown,https://strassen.openalfa.de/stuttgart/unterkunft
+H0237,Stuttgart,Alpha & Omega,Colmarer Straße 47,,hotel,unknown,https://strassen.openalfa.de/stuttgart/unterkunft
+H0238,Stuttgart,Apart Business Hotel,Scharnhauser Straße 4,70599,hotel,unknown,https://strassen.openalfa.de/stuttgart/unterkunft
+H0229,Stuttgart,Hotel Abalon,Zimmermannstraße 7,70182,hotel,unknown,https://strassen.openalfa.de/stuttgart/unterkunft
+H0236,Stuttgart,Hotel Alpha,Stuttgarter Straße 58,,hotel,unknown,https://strassen.openalfa.de/stuttgart/unterkunft
+H0123,Stuttgart,Hotel Flora Möhringen,Filderbahnstraße 43,,hotel,unknown,https://www.hotel-ds.com/de/
+H0124,Stuttgart,Hotel Gloria Superior,Sigmaringer Straße 59,,hotel,unknown,https://www.hotel-ds.com/de/
+H0125,Stuttgart,Hotel Royal,Sophienstrasse 35,,hotel,unknown,https://www.hotel-dir.com/de/
+H0126,Stuttgart,Hotel Unger,Kronenstraße 17,,hotel,unknown,https://www.hotel-ds.com/de/
+H0127,Stuttgart,Hotel Wartburg,Lange Straße 49,,hotel,unknown,https://www.hotel-dir.com/de/
+H0228,Stuttgart,Jugendherberge Stuttgart Neckarpark,Elwertstraße 2,70372,hostel,unknown,https://strassen.openalfa.de/stuttgart/unterkunft
+H0128,Stuttgart,Le Méridien Stuttgart,Willy-Brandt-Straße 30,,hotel,unknown,https://www.hotel-ds.com/de/
+H0129,Stuttgart,McDreams Stuttgart-City,Presselstraße 15,70191,hotel,unknown,https://mcdreamshotels.de/kontakt.html
+H0130,Stuttgart,Premier Inn Stuttgart Bad Cannstatt,Teinacher Straße 20,70372,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0131,Stuttgart,Premier Inn Stuttgart City Centre,Wolframstraße 29,70173,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0132,Stuttgart,Premier Inn Stuttgart City Europaviertel,Moskauer Straße 11,70173,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0133,Stuttgart,Premier Inn Stuttgart Feuerbach,Heilbronner Straße 321,70469,hotel,unknown,https://www.premierinn.com/de/de/hotels.html
+H0134,Stuttgart,Premier Inn Stuttgart Zuffenhausen,Strohgäustraße 11,70435,hotel,unknown,https://www.premierinn.com/de/de/hotels.html

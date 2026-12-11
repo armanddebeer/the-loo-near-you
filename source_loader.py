@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import math
 import os
 import re
 from collections import Counter
@@ -38,7 +39,10 @@ GENERIC_PLACE_WORDS = {
 
 DEFAULT_SOURCE = "data/berlin_toilets.csv"
 GERMANY_SOURCE = "data/germany_toilets.csv"  # cleansed by cleanse_dataset.py
-SNEAKY_SOURCE = "data/berlin_hotels.csv"
+SNEAKY_SOURCE = "data/berlin_hotels.csv"  # the 5 hand-verified Berlin hotels (merged into the file below)
+HOTELS_SOURCE = "data/germany_hotels.csv"  # cleansed + geocoded by cleanse_hotels.py, all cities
+SNEAKY_RADIUS_M = 2000  # Sneaky Mode: hotels must be within 2 km of the matched toilets
+MAX_SNEAKY_HOTELS = 6
 SNEAKY_TAG = "[SNEAKY MODE — Hotel Lobby]"
 HOTEL_TYPE = "hotel_lobby"
 
@@ -236,6 +240,90 @@ def load_sneaky_sources(
     return toilets + hotels, hotels
 
 
+GENERIC_HOTEL_TIP = (
+    "Walk in like a guest and head for the lobby; the restroom is usually signposted or one question "
+    "at reception away (access is not verified)."
+)
+GENERIC_HOSTEL_TIP = (
+    "Hostel common area: the restroom is usually near reception or the lounge; ask politely "
+    "(access is not verified)."
+)
+
+
+def load_germany_hotels(filepath: str = HOTELS_SOURCE, city: str | None = None) -> list[dict[str, str]]:
+    """Load the cleansed multi-city hotel CSV, mapped to the hotel field names the app already uses.
+
+    Cleansed column -> app field:  name -> name, street+postal_code -> standort, district -> bezirk,
+    latitude/longitude -> lat/lon (blank when no verified OSM coordinate), source_url/source_name -> source.
+    """
+    if not os.path.exists(filepath):
+        raise FileNotFoundError(
+            f"Source file not found: '{filepath}'. Run `python cleanse_hotels.py` to build it from data/raw/."
+        )
+    records: list[dict[str, str]] = []
+    with open(filepath, mode="r", encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        if not reader.fieldnames:
+            raise ValueError(f"Source file '{filepath}' contains no usable headers or text.")
+        for row in reader:
+            if city and row.get("city") != city:
+                continue
+            if not row.get("name"):
+                continue
+            where = ", ".join(x for x in (row.get("street", ""), row.get("postal_code", "")) if x)
+            hostel = row.get("type") == "hostel"
+            records.append({
+                "id": row.get("id", ""),
+                "city": row.get("city", ""),
+                "name": row["name"],
+                "standort": where or row.get("city", ""),
+                "bezirk": row.get("district", ""),
+                "kategorie": "Hostel Lobby (Sneaky Mode)" if hostel else "Hotel Lobby (Sneaky Mode)",
+                "betreiber": row["name"],
+                "nutzungsentgelt": "unknown",
+                "barrierefrei": "unknown",
+                "wickeltisch": "unknown",
+                "oeffnungszeiten": row.get("opening_hours") or "Hotel lobby",
+                "lobby_tip": row.get("lobby_tip") or (GENERIC_HOSTEL_TIP if hostel else GENERIC_HOTEL_TIP),
+                "source": row.get("source_url") or row.get("source_name") or "unknown",
+                "lat": row.get("latitude", ""),
+                "lon": row.get("longitude", ""),
+                "toilet_access": row.get("toilet_access", "unknown"),
+                "record_type": HOTEL_TYPE,
+            })
+    if not records:
+        raise ValueError(
+            f"Source file '{filepath}' contains no usable hotel records" + (f" for {city}." if city else ".")
+        )
+    return records
+
+
+def hotel_cities(filepath: str = HOTELS_SOURCE) -> Counter:
+    """City -> number of Sneaky Mode hotels (empty Counter when the file is missing)."""
+    counts: Counter = Counter()
+    if not os.path.exists(filepath):
+        return counts
+    with open(filepath, mode="r", encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            if row.get("city") and row.get("name"):
+                counts[row["city"]] += 1
+    return counts
+
+
+def load_sneaky_city(
+    toilets: list[dict[str, str]], hotel_path: str = HOTELS_SOURCE, city: str | None = None
+) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
+    """Sneaky Mode for one city: the city's toilets plus that city's hotel lobbies.
+
+    Returns (combined_records, hotel_records); hotels are empty when the city has none.
+    """
+    try:
+        hotels = load_germany_hotels(hotel_path, city)
+    except ValueError:  # file exists but this city has no hotels
+        hotels = []
+    return list(toilets) + hotels, hotels
+
+
 def is_hotel(record: dict[str, str]) -> bool:
     return record.get("record_type") == HOTEL_TYPE
 
@@ -248,6 +336,15 @@ def record_coordinates(record: dict[str, str]) -> tuple[float | None, float | No
     except ValueError:
         return None, None
     return lat, lon
+
+
+def haversine_m(a: tuple[float, float], b: tuple[float, float]) -> float:
+    """Great-circle distance in metres between two (lat, lon) points."""
+    r = 6371008.8
+    p1, p2 = math.radians(a[0]), math.radians(b[0])
+    dp, dl = p2 - p1, math.radians(b[1] - a[1])
+    h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(h))
 
 
 def inspect_source(records: list[dict[str, str]]) -> dict[str, object]:
@@ -341,38 +438,89 @@ def select_context(
     selected = filtered[:max_results]
 
     if hotels:
-        # Hotel lobbies: match by district / place only. Their fees, accessibility
-        # and hours are not verified, so need-filters (free, wheelchair, 24h) are
-        # not applied to them; the evidence marks those fields as "unknown".
-        hotel_hits = hotels
-        if requested_districts:
-            hotel_hits = [
-                h for h in hotel_hits
-                if any(_normalize(d) in _normalize(h.get("bezirk", "")) for d in requested_districts)
-            ]
-        # Ignore generic street words ("Platz", "Strasse") so e.g. "Potsdamer Platz"
-        # does not match "Oranienplatz".
-        hotel_keywords = [kw for kw in place_keywords if kw not in GENERIC_PLACE_WORDS]
-        if hotel_keywords:
-            keyword_hotels = [
-                h for h in hotel_hits
-                if any(kw in _searchable(h) for kw in hotel_keywords)
-            ]
-            # No hotel matched the leftover keywords: fall back to the hotels in
-            # the requested district, or to all hotels, instead of showing none.
-            hotel_hits = keyword_hotels or hotel_hits
-        if not hotel_hits:
-            # e.g. a district without a listed hotel: still offer the known hotels.
-            hotel_hits = hotels
-        selected = hotel_hits + selected
+        selected = pick_hotels(hotels, selected, requested_districts, place_keywords) + selected
 
     return selected, format_context(selected)
+
+
+def pick_hotels(
+    hotels: list[dict[str, str]],
+    toilets: list[dict[str, str]],
+    requested_districts: list[str],
+    place_keywords: list[str],
+) -> list[dict[str, str]]:
+    """Choose the Sneaky Mode hotel lobbies for the evidence block (at most MAX_SNEAKY_HOTELS).
+
+    Their fees, accessibility and hours are not verified, so need-filters (free, wheelchair, 24h)
+    are never applied to them; the evidence marks those fields as "unknown".
+      1. Hotels whose name/street matches a place keyword in the question win ("near Alexanderplatz").
+         Generic street words ("Platz", "Strasse") are ignored so "Potsdamer Platz" does not match "Oranienplatz".
+      2. Otherwise hotels with coordinates within SNEAKY_RADIUS_M (2 km, Haversine) of any matched
+         toilet, nearest first. If none is that close, the 3 nearest are still offered (with their distance).
+      3. Without matched toilets that have coordinates: the hotels of the requested district, else all,
+         most central first.
+    Each picked hotel gets 'dist_m' (distance to the nearest matched toilet) when it can be computed.
+    """
+    anchors = [c for c in (record_coordinates(t) for t in toilets) if c[0] is not None]
+
+    def dist(h: dict[str, str]) -> float | None:
+        hc = record_coordinates(h)
+        if hc[0] is None or not anchors:
+            return None
+        return min(haversine_m(hc, a) for a in anchors)
+
+    def with_dist(items: list[dict[str, str]]) -> list[dict[str, str]]:
+        out = []
+        for h in items:
+            d = dist(h)
+            h = dict(h)
+            if d is not None:
+                h["dist_m"] = str(int(round(d)))
+            out.append(h)
+        return out
+
+    hotel_keywords = [kw for kw in place_keywords if kw not in GENERIC_PLACE_WORDS]
+    keyword_hotels = [h for h in hotels if any(kw in _searchable(h) for kw in hotel_keywords)] if hotel_keywords else []
+    if keyword_hotels:
+        picked = with_dist(keyword_hotels)
+        picked.sort(key=lambda h: float(h.get("dist_m", "inf")))
+        return picked[:MAX_SNEAKY_HOTELS]
+
+    if anchors:
+        ranked = [h for h in with_dist(hotels) if "dist_m" in h]
+        ranked.sort(key=lambda h: float(h["dist_m"]))
+        near = [h for h in ranked if float(h["dist_m"]) <= SNEAKY_RADIUS_M]
+        if near:
+            return near[:MAX_SNEAKY_HOTELS]
+        if ranked:
+            return ranked[:3]
+
+    pool = hotels
+    if requested_districts:
+        pool = [
+            h for h in hotels
+            if any(_normalize(d) in _normalize(h.get("bezirk", "")) for d in requested_districts)
+        ] or hotels
+    # No usable toilet coordinates: offer the hotels closest to the middle of the city's hotels
+    # (a proxy for the centre) instead of an arbitrary alphabetical slice; no distance is shown.
+    pts = [c for c in (record_coordinates(h) for h in pool) if c[0] is not None]
+    if pts:
+        mid = (sorted(p[0] for p in pts)[len(pts) // 2], sorted(p[1] for p in pts)[len(pts) // 2])
+        pool = sorted(
+            pool,
+            key=lambda h: haversine_m(mid, record_coordinates(h)) if record_coordinates(h)[0] is not None else float("inf"),
+        )
+    return with_dist(pool)[:MAX_SNEAKY_HOTELS]
 
 
 def _searchable(record: dict[str, str]) -> str:
     return _normalize(
         " ".join(record.get(k, "") for k in ("name", "standort", "bezirk", "adresse"))
     )
+
+
+def _near_text(record: dict[str, str]) -> str:
+    return f"| Distance to nearest matched toilet: {record['dist_m']} m " if record.get("dist_m") else ""
 
 
 def format_context(records: list[dict[str, str]]) -> str:
@@ -387,6 +535,7 @@ def format_context(records: list[dict[str, str]]) -> str:
                 f"{idx}. {SNEAKY_TAG} [ID {r.get('id', '?')}] {r.get('name', 'Unknown hotel')} "
                 f"| Address: {r.get('standort', 'Unknown address')} "
                 f"| District: {r.get('bezirk', 'Unknown')} "
+                f"{_near_text(r)}"
                 f"| Fee: unknown (hotel lobby) "
                 f"| Hours: {r.get('oeffnungszeiten') or 'Not listed'} "
                 f"| Wheelchair: {r.get('barrierefrei') or 'unknown'} "

@@ -46,6 +46,7 @@ the-loo-near-you/
 ├── web_app.py              # Local web UI (stdlib http.server) at http://localhost:8000
 ├── source_loader.py        # Load, clean, inspect, and filter city CSVs (Berlin + multi-city Germany)
 ├── cleanse_dataset.py      # Cleanses data/raw/*.csv -> data/germany_toilets.csv (+ report)
+├── cleanse_hotels.py       # Cleanses + geocodes (Photon/OSM) the hotels -> data/germany_hotels.csv (+ report)
 ├── prompt_builder.py       # Strict source-grounded prompt template
 ├── llm_client.py           # OpenAI gpt-4o-mini call + output format check
 ├── output_writer.py        # Save Markdown guide + source evidence to output/
@@ -58,7 +59,11 @@ the-loo-near-you/
 │   ├── germany_toilets.csv # 2,444 cleansed public toilets in 12 German cities
 │   ├── germany_toilets_cleansing_report.md  # before/after cleansing metrics
 │   ├── raw/germany_public_toilets_v5.csv    # untouched raw export (input of cleanse_dataset.py)
-│   └── berlin_hotels.csv   # 5 real Berlin hotels for Sneaky Mode
+│   ├── germany_hotels.csv  # 285 cleansed + geocoded Sneaky Mode hotels/hostels in 10 cities
+│   ├── germany_hotels_cleansing_report.md   # hotel cleansing + geocoding audit
+│   ├── raw/germany_hotels_hostels_v2.csv    # untouched raw hotels export (input of cleanse_hotels.py)
+│   ├── raw/hotel_geocode_cache.json         # Photon answers, so cleanse_hotels.py re-runs offline
+│   └── berlin_hotels.csv   # 5 hand-verified Berlin luxury hotels (merged into germany_hotels.csv)
 ├── output/                 # Saved generated restroom guides
 ├── requirements.txt
 ├── .env.example
@@ -76,9 +81,29 @@ normalises yes/no columns to `yes` / `no` / `unknown`, normalises `fee_eur` (`0`
 and drops unusable rows and duplicates. Metrics are written to
 `data/germany_toilets_cleansing_report.md`. The web app enables every city found in the file
 automatically (and computes the map centre for cities not in the picker's list); Berlin keeps its
-official file and Sneaky Mode (hotel lobbies are Berlin-only). Asking about a city by name
+official file. Asking about a city by name
 ("free loo in Munich") switches the city automatically. Re-run `python cleanse_dataset.py` after
 replacing the raw file; no restart of the code is needed except the server itself.
+
+## Sneaky Mode hotels (multi-city)
+
+`data/germany_hotels.csv` holds 285 hotels/hostels in Berlin, Hamburg, Munich, Frankfurt, Stuttgart,
+Cologne, Dortmund, Düsseldorf, Leipzig and Essen. Build it with `python cleanse_hotels.py`
+(`--no-geocode` re-uses `data/raw/hotel_geocode_cache.json` and needs no network). The script:
+drops footer/malformed lines, collapses whitespace, maps city names to the picker's spelling
+(München → Munich, Köln → Cologne, Frankfurt am Main → Frankfurt), normalises `type` (`hotel` /
+`hostel`) and `toilet_access`, keeps postal codes as 5-digit text (`04109`), moves non-URL sources
+to `source_name`, merges the 5 hand-verified Berlin hotels from `data/berlin_hotels.csv` (their tips
+and exact coordinates win; duplicates are removed by normalised `(city, name)`), and geocodes
+the rest with Photon (OpenStreetMap data, no API key). A coordinate is kept only when it is inside
+Germany, within 25 km of the city centre and matches the hotel's name or street + house number;
+otherwise `latitude`/`longitude` stay empty (no fake pins) and the hotel still appears in chat and
+search. Details: `data/germany_hotels_cleansing_report.md`.
+
+In Sneaky Mode the chat picks up to 6 hotels within 2 km (Haversine) of the matched toilets (or
+the hotels whose name/street matches the question), and the map shows only hotels within 2 km of the
+loaded toilets. Cities without hotels in the file (Ahrensburg, Großhansdorf) fall back to public
+toilets with a short note.
 
 ## Setup Instructions
 
@@ -109,7 +134,7 @@ Run the local web app (no extra installs needed), then open http://localhost:800
 ```bash
 python web_app.py
 ```
-Use the **Sneaky Mode** toggle in the top-right to add the 5 hotel lobbies from `data/berlin_hotels.csv` to the source evidence.
+Use the **Sneaky Mode** toggle in the top-right to add the hotel lobbies of the selected city (`data/germany_hotels.csv`) to the source evidence.
 
 The web app has two views, styled with Ha's Poopal design guidelines (`assets/logo.png`, `assets/emblems/`):
 1. **Chat** — a ChatGPT-style landing page: ask a question, get the grounded AI recommendation, the matching cards, and **The Receipts**.
@@ -131,5 +156,5 @@ Every run saves a timestamped Markdown guide—including the exact source record
 - **Limitation:** City open data is static (no live out-of-order alerts or cleanliness ratings).
 - **Next improvements:**
   - Multi-city CSV support (Hamburg, Frankfurt, Munich) via our shared `Cities/` folder.
-  - **Sneaky Mode** toggle showing nearby hotel lobbies — done with 5 real Berlin hotels in `data/berlin_hotels.csv` (CLI + web UI).
+  - **Sneaky Mode** toggle showing nearby hotel lobbies — done for 10 cities with 285 cleansed, geocoded hotels in `data/germany_hotels.csv` (CLI + web UI).
   - English / German (`i18n`) toggle and a public Vercel web interface.

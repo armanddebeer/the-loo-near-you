@@ -28,13 +28,16 @@ from prompt_builder import build_messages
 from source_loader import (
     DEFAULT_SOURCE,
     GERMANY_SOURCE,
+    HOTELS_SOURCE,
     SNEAKY_SOURCE,
     SNEAKY_TAG,
     detect_city,
     germany_cities,
+    hotel_cities,
     inspect_source,
     is_hotel,
     load_germany,
+    load_sneaky_city,
     load_sneaky_sources,
     load_source,
     record_coordinates,
@@ -46,9 +49,10 @@ PORT = 8000
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ASSETS_DIR = os.path.join(BASE_DIR, "assets")
 
-# Berlin keeps its official city file (+ the Sneaky Mode hotels). Every other city in
-# data/germany_toilets.csv (built by cleanse_dataset.py) is enabled automatically.
-BERLIN_DATASET = {"toilets": DEFAULT_SOURCE, "hotels": SNEAKY_SOURCE}
+# Berlin keeps its official city file. Every other city in data/germany_toilets.csv (built by
+# cleanse_dataset.py) is enabled automatically. Sneaky Mode hotels come from data/germany_hotels.csv
+# (built by cleanse_hotels.py): every city that has at least one hotel there gets hotel lobbies.
+BERLIN_DATASET = {"toilets": DEFAULT_SOURCE, "hotels": HOTELS_SOURCE}
 _germany_cache: dict[str, Any] = {"mtime": None, "cities": {}}
 
 load_dotenv(os.path.join(BASE_DIR, ".env"))
@@ -73,10 +77,18 @@ def germany_city_info() -> dict[str, dict[str, Any]]:
 
 def city_datasets() -> dict[str, dict[str, Any]]:
     """All covered cities -> dataset description (computed from the data, not hard-coded)."""
+    hotel_counts = hotel_cities(_abs(HOTELS_SOURCE))
     datasets: dict[str, dict[str, Any]] = {"Berlin": dict(BERLIN_DATASET)}
+    if not hotel_counts.get("Berlin"):
+        # No cleansed hotel file: Berlin falls back to its 5 curated hotels, other cities have none.
+        datasets["Berlin"]["hotels"] = SNEAKY_SOURCE if os.path.exists(_abs(SNEAKY_SOURCE)) else None
     for city in germany_city_info():
         if city != "Berlin":
-            datasets[city] = {"toilets": GERMANY_SOURCE, "hotels": None, "germany_city": city}
+            datasets[city] = {
+                "toilets": GERMANY_SOURCE,
+                "hotels": HOTELS_SOURCE if hotel_counts.get(city) else None,
+                "germany_city": city,
+            }
     return datasets
 
 
@@ -84,6 +96,13 @@ def load_city_toilets(city: str, paths: dict[str, Any]) -> list[dict[str, str]]:
     if paths.get("germany_city"):
         return load_germany(_abs(paths["toilets"]), paths["germany_city"])
     return load_source(_abs(paths["toilets"]))
+
+
+def load_city_sneaky(city: str, paths: dict[str, Any]) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
+    """Sneaky Mode records for one city: (toilets + hotel lobbies, hotel lobbies)."""
+    if paths["hotels"] == SNEAKY_SOURCE:  # legacy fallback: only the 5 curated Berlin hotels
+        return load_sneaky_sources(_abs(paths["toilets"]), _abs(paths["hotels"]))
+    return load_sneaky_city(load_city_toilets(city, paths), _abs(paths["hotels"]), city)
 
 
 def mapbox_token() -> str:
@@ -106,10 +125,8 @@ def dataset_info() -> dict[str, Any]:
     datasets = city_datasets()
     info = germany_city_info()
     berlin = len(load_source(_abs(DEFAULT_SOURCE)))
-    try:
-        hotel_count = len(load_source(_abs(SNEAKY_SOURCE)))
-    except (FileNotFoundError, ValueError):
-        hotel_count = 0
+    hotel_counts = {c: n for c, n in hotel_cities(_abs(HOTELS_SOURCE)).items() if c in datasets}
+    hotel_count = sum(hotel_counts.values())
     city_counts = {"Berlin": berlin}
     city_counts.update({c: v["count"] for c, v in info.items() if c != "Berlin"})
     return {
@@ -122,7 +139,8 @@ def dataset_info() -> dict[str, Any]:
         "city_counts": city_counts,
         # Computed from each city's pins; the UI uses it for cities missing from CITIES.
         "city_centers": {c: v["center"] for c, v in info.items() if v.get("center")},
-        "sneaky_cities": ["Berlin"],
+        "hotel_counts": hotel_counts,
+        "sneaky_cities": [c for c, v in datasets.items() if v.get("hotels")],
     }
 
 
@@ -135,7 +153,7 @@ def list_places(sneaky_mode: bool, city: str = "Berlin") -> dict[str, Any]:
     records = load_city_toilets(city, paths)
     if sneaky_mode and paths.get("hotels"):
         try:
-            records, _ = load_sneaky_sources(_abs(paths["toilets"]), _abs(paths["hotels"]))
+            records, _ = load_city_sneaky(city, paths)
         except (FileNotFoundError, ValueError):
             pass
     return {
@@ -162,13 +180,13 @@ def answer_question(question: str, sneaky_mode: bool, city: str = "Berlin") -> d
     hotels: list[dict[str, str]] = []
     sneaky_note = ""
     if sneaky_mode and paths.get("hotels"):
-        records, hotels = load_sneaky_sources(_abs(paths["toilets"]), _abs(paths["hotels"]))
-        source_name = f"{paths['toilets']} + {paths['hotels']} (Sneaky Mode)"
+        records, hotels = load_city_sneaky(city, paths)
+        source_name = f"{paths['toilets']}{' (' + city + ')' if paths.get('germany_city') else ''} + {paths['hotels']} ({city}, Sneaky Mode)"
     else:
         records = load_city_toilets(city, paths)
         source_name = paths["toilets"] + (f" ({city})" if paths.get("germany_city") else "")
         if sneaky_mode:
-            sneaky_note = f"Sneaky Mode hotel lobbies are only available for Berlin; showing public toilets for {city}."
+            sneaky_note = f"No Sneaky Mode hotel lobbies are listed for {city} yet; showing public toilets only."
 
     selected, context_text = select_context(records, question)
     messages = build_messages(
@@ -309,7 +327,7 @@ class LooHandler(BaseHTTPRequestHandler):
         try:
             self._send_json(200, answer_question(question, sneaky_mode, city))
         except FileNotFoundError as err:
-            hint = " Tip: add data/berlin_hotels.csv to use Sneaky Mode." if sneaky_mode else ""
+            hint = " Tip: run `python cleanse_hotels.py` to build data/germany_hotels.csv for Sneaky Mode." if sneaky_mode else ""
             self._send_json(404, {"ok": False, "error": f"{err}{hint}"})
         except ValueError as err:
             self._send_json(422, {"ok": False, "error": str(err)})
@@ -707,7 +725,7 @@ const CITIES = [
 const state = {
   view: "chat", lang: "en", sneaky: false, city: "Berlin", filters: new Set(),
   question: "", loading: false, error: "", result: null, request: 0,
-  info: {toilet_count: 537, hotel_count: 5, mapbox_token: "", covered_cities: ["Berlin"], city_centers: {}, sneaky_cities: ["Berlin"]},
+  info: {toilet_count: 537, hotel_count: 0, mapbox_token: "", covered_cities: ["Berlin"], city_centers: {}, hotel_counts: {}, sneaky_cities: []},
   places: {}, placesSneaky: null, showAll: false, selected: null, sort: "source",
   picking: false, origin: null, zoom: 1, proof: false, carouselIndex: 0, listLimit: 10,
 };
@@ -1162,39 +1180,39 @@ function mapRecords() {
 }
 const SNEAKY_RADIUS_M = 2000;
 
-// Anchor for the Sneaky Mode radius: the selected location, otherwise the centroid of the
-// currently loaded/matched toilet locations.
-function sneakyAnchor() {
+// Anchors for the Sneaky Mode radius: the selected location, otherwise every currently
+// loaded/matched toilet with coordinates (a hotel counts when it is within 2 km of ANY of them).
+function sneakyAnchors() {
   const pool = mapRecords();
   if (state.selected) {
     const sel = pool.find((x) => String(x.id) === String(state.selected))
       || [...matchedRecords(), ...(state.places.sneaky || [])].find((x) => String(x.id) === String(state.selected));
-    if (sel && hasCoords(sel) && !isHotel(sel)) return [sel.lat_num, sel.lon_num];
+    if (sel && hasCoords(sel) && !isHotel(sel)) return [[sel.lat_num, sel.lon_num]];
   }
   let toilets = pool.filter((r) => !isHotel(r) && hasCoords(r));
   if (!toilets.length) toilets = matchedRecords().filter((r) => !isHotel(r) && hasCoords(r));
-  if (!toilets.length) return null;
-  const lat = toilets.reduce((a, r) => a + r.lat_num, 0) / toilets.length;
-  const lon = toilets.reduce((a, r) => a + r.lon_num, 0) / toilets.length;
-  return [lat, lon];
+  return toilets.map((r) => [r.lat_num, r.lon_num]);
 }
-function anchorDistance(r) {
-  const a = sneakyAnchor();
-  if (!a || !hasCoords(r)) return Infinity;
-  return haversine(a, [r.lat_num, r.lon_num]);
+function anchorDistance(r, anchors) {
+  if (!hasCoords(r)) return Infinity;
+  const pts = anchors || sneakyAnchors();
+  let best = Infinity;
+  for (const a of pts) best = Math.min(best, haversine(a, [r.lat_num, r.lon_num]));
+  return best;
 }
 function anchorDistanceText(r) {
   const m = anchorDistance(r);
   if (!Number.isFinite(m)) return t("Distance unknown", "Entfernung unbekannt");
   const d = m < 1000 ? Math.round(m) + " m" : (m / 1000).toFixed(1) + " km";
-  return d + " · " + (state.selected ? t("from selected location", "vom gewählten Ort") : t("from results centre", "vom Mittelpunkt der Treffer"));
+  return d + " · " + (state.selected ? t("from selected location", "vom gewählten Ort") : t("from nearest result", "vom nächsten Treffer"));
 }
 
 function visibleRecords() {
   // The free/wheelchair/baby/24h chips also narrow the map list client-side using only CSV values.
   const sneakyOn = state.sneaky;
+  const anchors = sneakyOn ? sneakyAnchors() : [];
   return mapRecords().filter((r) => {
-    if (sneakyOn && isHotel(r) && anchorDistance(r) > SNEAKY_RADIUS_M) return false;
+    if (sneakyOn && isHotel(r) && anchorDistance(r, anchors) > SNEAKY_RADIUS_M) return false;
     if (isHotel(r)) return true; // hotel details are unknown; never hide them with need-filters
     if (state.filters.has("free") && !isFree(r)) return false;
     if (state.filters.has("access") && !isYes(r.barrierefrei)) return false;
