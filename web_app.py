@@ -699,7 +699,7 @@ html,body{overflow-x:clip}
     </div>
     <div class="result-actions hidden" id="resultActions"></div>
     <p class="chat-foot" data-i18n data-en="Poopal answers only from official city open data and shows the exact source rows (“The Receipts”) behind every answer." data-de="Poopal antwortet nur aus offiziellen städtischen Open Data und zeigt die genauen Quellzeilen („Die Belege“) hinter jeder Antwort."></p>
-    <p class="credit-foot">Brought to you by the <span class="trio" tabindex="0" role="button" aria-label="Three Musketeers: Armand, Benjamin, and HA" data-tip="Armand, Benjamin, and HA">Three Musketeers</span>, powered by the Ironhack ChatGPT API.</p>
+    <p class="credit-foot">Brought to you by the <span class="trio" tabindex="0" role="button" aria-label="Three Musketeers: Armand de Beer · Benjamin Müller · Hà S. Phương" data-tip="Armand de Beer · Benjamin Müller · Hà S. Phương">Three Musketeers</span>, powered by the Ironhack ChatGPT API.</p>
   </main>
   <a class="wp-pill" href="/whitepaper" target="_blank" rel="noopener" title="How Poopal is built: the code, explained" aria-label="White Paper: how Poopal is built (opens in a new tab)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span data-i18n data-en="White Paper" data-de="Whitepaper">White Paper</span></a>
 </div>

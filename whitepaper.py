@@ -536,7 +536,7 @@ def _page(stats: dict[str, Any]) -> str:
         + sections
         + """
   <div class="cta">
-    <div><h2>Want to read it all?</h2><p>The whole project is public. Built by the Three Musketeers: Armand, Benjamin and HA.</p></div>
+    <div><h2>Want to read it all?</h2><p>The whole project is public. Built by the Three Musketeers: Armand de Beer · Benjamin Müller · Hà S. Phương.</p></div>
     <span class="sp"></span>
     <a class="btn" href="https://github.com/armanddebeer/the-loo-near-you" target="_blank" rel="noopener">View on GitHub \u2197</a>
     <a class="btn" href="/">\u2190 Back to Poopal</a>
