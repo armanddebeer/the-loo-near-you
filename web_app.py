@@ -286,6 +286,9 @@ INDEX_HTML = r"""<!doctype html>
 :root{--ink:#351b10;--muted:#806d60;--primary:#713b19;--accent:#bb7738;--gold:#e5b671;--bg:#fcf8f2;--paper:#fffdfa;--soft:#f7efe5;--line:#e7d8c8;--shadow:0 10px 38px #4c27152b;--green:#247245;--on:#fff;--radius:19px;--font-ui:Manrope,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-family:var(--font-ui);color:var(--ink)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-size:14px;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+/* Sneaky Mode: the whole Chat view goes dark; the Map view keeps only its header dark. */
+body.sneaky #chatView{--ink:#f7ecd9;--muted:#b9b6ad;--primary:#e5bd7c;--accent:#b7894d;--gold:#e5bd7c;--bg:#142337;--paper:#111e30;--soft:#1d3046;--line:#3a4651;--shadow:0 12px 38px #06101a66;--green:#8ad6aa;--on:#17202f;background:#142337;color:#f7ecd9}
+body.sneaky:has(#chatView:not(.hidden)){background:#142337}
 body.sneaky .top{--ink:#f7ecd9;--muted:#b9b6ad;--primary:#e5bd7c;--accent:#b7894d;--gold:#e5bd7c;--bg:#142337;--paper:#111e30;--soft:#1d3046;--line:#3a4651;--shadow:0 12px 38px #06101a66;--green:#8ad6aa;--on:#17202f}
 button,input,select,textarea,summary{font-family:var(--font-ui);font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:9px 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
@@ -516,22 +519,22 @@ a.dir{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(-
 .carousel-count{font-size:11px;font-weight:700;color:var(--muted);min-width:38px;text-align:center;white-space:nowrap}
 .carousel-btn{width:32px;height:32px;padding:0;border-radius:50%;font-size:18px;line-height:1;color:var(--primary);background:var(--paper)}
 .carousel-btn:disabled{opacity:.35;cursor:default}
-.carousel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;max-width:100%}
+.carousel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 16px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;max-width:100%}
 .carousel:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
-.slide-card{flex:0 0 232px;max-width:82%;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;text-align:left;white-space:normal;padding:12px 13px;border:1px solid var(--line);border-radius:15px;background:var(--paper);box-shadow:0 2px 8px #4c27150a;transition:border-color .15s,transform .15s}
+.slide-card{flex:0 0 232px;max-width:82%;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;white-space:normal;padding:12px 13px;border:1px solid var(--line);border-radius:15px;background:var(--paper);box-shadow:0 2px 8px #4c27150a;transition:border-color .15s,transform .15s}
 .slide-card:hover,.slide-card:focus-visible{border-color:var(--accent);transform:translateY(-1px)}
 .slide-card.hotel{border-color:#b7894d88;background:linear-gradient(140deg,#b7894d14,var(--paper))}
-.slide-top{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-bottom:-2px}
+.slide-top{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-bottom:-2px;text-align:left}
 .slide-top .tile{width:36px;height:36px;border-radius:10px}
 .slide-id{font-size:9.5px;font-weight:600;letter-spacing:.3px;color:var(--muted);opacity:.75}
-.slide-card h3{font-size:13.5px;font-weight:800;line-height:1.3;margin:0;overflow-wrap:anywhere}
+.slide-card h3{text-align:left;font-size:13.5px;font-weight:800;line-height:1.3;margin:0;overflow-wrap:anywhere}
 .slide-card .sub{font-size:11px;color:var(--muted);display:flex;gap:4px;align-items:flex-start;line-height:1.4}
 .slide-card .sub .icon{width:13px;height:13px;margin-top:1px;flex-shrink:0}
 .slide-card .badges{margin-top:0}
 .slide-meta{font-size:11px;color:var(--muted);display:flex;gap:5px;align-items:center}
 .slide-meta .icon{width:13px;height:13px;flex-shrink:0}
-.slide-cta{margin-top:auto;padding-top:6px;border-top:1px dashed var(--line);font-size:11.5px;font-weight:800;color:var(--primary);display:flex;align-items:center;justify-content:space-between}
-.carousel-dots{display:flex;justify-content:center;gap:6px;margin-top:2px;flex-wrap:wrap}
+.slide-cta{margin-top:auto;padding-top:6px;border-top:1px dashed var(--line);font-size:11.5px;font-weight:800;color:var(--primary);display:flex;align-items:center;justify-content:flex-start;gap:6px;text-align:left}
+.carousel-dots{display:flex;justify-content:center;gap:6px;margin-top:14px;flex-wrap:wrap}
 .carousel-dots button{width:7px;height:7px;padding:0;border-radius:999px;border:0;background:var(--line);transition:width .2s,background .2s}
 .carousel-dots button[aria-current="true"]{width:20px;background:var(--primary)}
 .ground-note{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:9px 12px;margin-top:12px;font-size:11.5px;color:var(--muted);line-height:1.5}
@@ -573,6 +576,7 @@ html,body{overflow-x:clip}
 .mapboxgl-ctrl-bottom-right .mapboxgl-ctrl{margin-bottom:36px}
 .leaflet-marker-icon.pp-pin{background:transparent;border:0}
 #mapView{display:block}
+@media(min-width:701px){#mapView:not(.hidden){display:flex;flex-direction:column;height:100dvh;overflow:hidden}#mapView .layout{flex:1 1 auto;height:auto;min-height:0}}
 @media(max-width:700px){.hero h1{font-size:28px}.hero-logo{width:160px}.grounded{order:7}.answer-card{padding:14px}.header-actions{gap:6px}.lang-select{padding:0 28px 0 10px;font-size:11px;background-position:right 9px center}.mode{height:38px}#chatHeader.top{flex-wrap:nowrap}.chat-foot{font-size:10.5px}}
 </style></head>
 <body>
@@ -1203,10 +1207,6 @@ function overviewPanel() {
   html += `<div class="cards" id="mapCards">${rs.length ? rs.slice(0, limit).map(mapCard).join("") : `<p class="muted" style="padding:12px 0">${t("Well, that’s awkward. No matches.", "Das ist unangenehm. Keine Treffer.")}</p>`}</div>`;
   if (rs.length > limit) html += `<div class="lazy-sentinel" id="lazySentinel"><span class="spinner"></span>${t(`Scroll for more · showing ${Math.min(limit, rs.length)} of ${rs.length}`, `Scrollen für mehr · ${Math.min(limit, rs.length)} von ${rs.length}`)}</div>`;
   if (state.sneaky && !rs.some(isHotel)) html += `<div class="sneaky-empty">${t("No sneaky hotels within 2 km of these results.", "Keine Sneaky-Hotels im Umkreis von 2 km um diese Treffer.")}</div>`;
-  if (state.result && !showingAll) {
-    html += `<div class="ai"><h2>${icon("spark")} ${state.sneaky ? t("Mission briefing", "Missionsbericht") : t("AI recommendation", "KI-Empfehlung")} <span class="pill">AI</span></h2><div class="md">${renderMarkdown(state.result.answer_markdown)}</div></div>`;
-    html += receiptsBlock(matched, state.result.context_text);
-  }
   html += `<div class="footer">${icon("info")} ${t("Source-grounded: pins and cards come only from the loaded official dataset. The map does not verify toilet access.", "Quellengestützt: Pins und Karten stammen nur aus dem geladenen offiziellen Datensatz. Die Karte bestätigt keinen WC-Zugang.")}</div></div>`;
   return html;
 }
@@ -1348,6 +1348,7 @@ function setNote() {
     : mapEngine === "leaflet" ? t("OpenStreetMap · source records", "OpenStreetMap · Quelldaten")
     : t("Offline illustration · not for navigation", "Offline-Skizze · nicht zur Navigation");
   $("mapNote").innerHTML = icon("info") + label;
+  $("mapNote").hidden = mapEngine === "mapbox" || mapEngine === "leaflet";
   $("mapEngine").textContent = mapEngine || "";
 }
 
