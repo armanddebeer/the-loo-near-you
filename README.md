@@ -1,8 +1,27 @@
-# The Loo Near You — Source-Grounded Berlin Public Toilet Finder
+<p align="center">
+  <img src="assets/poopal-logo.png" alt="Poopal logo" width="420">
+</p>
+
+# Poopal — Source-Grounded Berlin Public Toilet Finder
+
+> **Poopal™** is the new brand name for this project (formerly *The Loo Near You*). The repo URL stays the same: https://github.com/armanddebeer/the-loo-near-you
 
 A mini NotebookLM-style Python application that helps people in Berlin find a reliable public restroom when they actually need one—by district, street, fee, wheelchair access, baby changing table, and opening hours.
 
-**Why this beats plain ChatGPT:** Plain ChatGPT guesses from old training data and can invent toilets that do not exist or guess accessibility. **The Loo Near You** is locked to one verified official City of Berlin dataset, prints the exact source records behind every answer, and admits when no matching facility is in the data.
+**Why this beats plain ChatGPT:** Plain ChatGPT guesses from old training data and can invent toilets that do not exist or guess accessibility. **Poopal** is locked to one verified official City of Berlin dataset, prints the exact source records behind every answer, and admits when no matching facility is in the data.
+
+## Branding
+
+| Element | Value |
+|---|---|
+| **Name** | Poopal™ (formerly *The Loo Near You*) |
+| **Logo** | `assets/poopal-logo.png` — PayPal-style overlapping double-P monogram + bold italic `Poopal` wordmark with `™` |
+| **Espresso brown** (back P, wordmark) | `#4D1E08` / `#52230A` |
+| **Caramel brown** (front P) | `#B96B2F` / `#C47533` |
+| **Overlap shade** | `#321204` |
+| **Sneaky Mode accent** | Gold |
+
+Branding assets from Ha live in the shared Google Drive `Branding/` folder. The Python AI logic is unchanged by the rebrand.
 
 ## Required Decisions
 
@@ -29,6 +48,8 @@ the-loo-near-you/
 ├── prompt_builder.py       # Strict source-grounded prompt template
 ├── llm_client.py           # OpenAI gpt-4o-mini call + output format check
 ├── output_writer.py        # Save Markdown guide + source evidence to output/
+├── assets/
+│   └── poopal-logo.png     # Poopal brand logo
 ├── data/
 │   ├── berlin_toilets.csv  # 537 official City of Berlin public toilets
 │   └── berlin_hotels.csv   # 5 real Berlin hotels for Sneaky Mode
