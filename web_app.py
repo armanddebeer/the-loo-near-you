@@ -316,7 +316,11 @@ select option:disabled{color:var(--muted)}
 .lang{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .lang button{border:0;border-radius:0;font-size:12px;font-weight:800;padding:8px 9px}
 .lang button[aria-pressed=true]{background:var(--primary);color:var(--on)}
-.lang-select{border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font-weight:800;font-size:12px;padding:8px 10px;cursor:pointer;max-width:none}
+.lang-select{border:1px solid var(--line);border-radius:11px;background-color:var(--soft);color:var(--ink);font-weight:800;font-size:12px;line-height:20px;height:38px;padding:0 34px 0 14px;cursor:pointer;max-width:none;-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23713b19' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:12px 12px}
+.sneaky .lang-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23e5bd7c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+.mode{height:38px}
+.brand[data-home]{cursor:pointer;border-radius:10px}
+.brand[data-home]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .header-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
 #chatHeader.top{background:transparent;border-bottom:0;box-shadow:none}
 #chatHeader .brand{border-right:0;padding-right:0}
@@ -457,7 +461,7 @@ a.dir{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(-
 }
 .hidden{display:none!important}
 #chatView{min-height:100dvh;background:var(--bg);transition:background .3s;padding:28px 18px 60px}
-.chat-shell{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.chat-shell{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
 .hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:7vh 0 6px;transition:padding .3s}
 .hero.compact{padding:6px 0 0}
 .hero .hero-icon{width:64px;height:64px;border-radius:18px;margin-bottom:14px}
@@ -491,9 +495,66 @@ a.dir{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(-
 .saved code{color:var(--primary)}
 .chat-foot{text-align:center;color:var(--muted);font-size:11px;line-height:1.5;background:transparent;width:100%;max-width:100%;padding:0 4px;overflow-wrap:anywhere}
 .footer{max-width:100%;overflow-wrap:anywhere}
+
+/* ---------- chat result: prove-it toggle, matching carousel, ask again ---------- */
+.answer-head{gap:10px;flex-wrap:wrap}
+.prove-btn{border:1px solid var(--accent);background:var(--soft);color:var(--primary);border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:800;margin-left:auto}
+.prove-btn:hover{background:var(--bg);border-color:var(--primary)}
+.prove-btn .icon{width:14px;height:14px}
+.answer-view{animation:ppFade .22s ease}
+@keyframes ppFade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.sec-card{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;margin-top:12px}
+.sec-title{font-size:11px;letter-spacing:1.1px;font-weight:800;color:var(--primary);text-transform:uppercase;display:flex;align-items:center;gap:6px;margin:0}
+.sec-title .pill{text-transform:none;letter-spacing:0}
+.sec-card .md{margin-top:6px}
+.sec-card .md>:first-child{margin-top:0}
+.match-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 8px}.match-head .sec-title{flex-wrap:wrap}
+.carousel-nav{display:flex;align-items:center;gap:6px}
+.carousel-count{font-size:11px;font-weight:700;color:var(--muted);min-width:38px;text-align:center;white-space:nowrap}
+.carousel-btn{width:32px;height:32px;padding:0;border-radius:50%;font-size:18px;line-height:1;color:var(--primary);background:var(--paper)}
+.carousel-btn:disabled{opacity:.35;cursor:default}
+.carousel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;max-width:100%}
+.carousel:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
+.slide-card{flex:0 0 262px;max-width:86%;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;text-align:left;white-space:normal;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--paper);box-shadow:0 2px 8px #4c27150a;transition:border-color .15s,transform .15s}
+.slide-card:hover,.slide-card:focus-visible{border-color:var(--accent);transform:translateY(-1px)}
+.slide-card.hotel{border-color:#b7894d88;background:linear-gradient(140deg,#b7894d14,var(--paper))}
+.slide-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.slide-top .tile{width:36px;height:36px;border-radius:10px}
+.slide-id{font-size:10.5px;font-weight:800;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px;background:var(--soft)}
+.slide-card h3{font-size:13.5px;font-weight:800;line-height:1.3;margin:0;overflow-wrap:anywhere}
+.slide-card .sub{font-size:11px;color:var(--muted);display:flex;gap:4px;align-items:flex-start;line-height:1.4}
+.slide-card .sub .icon{width:13px;height:13px;margin-top:1px;flex-shrink:0}
+.slide-card .badges{margin-top:0}
+.slide-meta{font-size:11px;color:var(--muted);display:flex;gap:5px;align-items:center}
+.slide-meta .icon{width:13px;height:13px;flex-shrink:0}
+.slide-cta{margin-top:auto;padding-top:6px;border-top:1px dashed var(--line);font-size:11.5px;font-weight:800;color:var(--primary);display:flex;align-items:center;justify-content:space-between}
+.carousel-dots{display:flex;justify-content:center;gap:6px;margin-top:2px;flex-wrap:wrap}
+.carousel-dots button{width:7px;height:7px;padding:0;border-radius:999px;border:0;background:var(--line);transition:width .2s,background .2s}
+.carousel-dots button[aria-current="true"]{width:20px;background:var(--primary)}
+.ground-note{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:9px 12px;margin-top:12px;font-size:11.5px;color:var(--muted);line-height:1.5}
+.ground-note>.icon{width:14px;height:14px;margin-top:2px;flex-shrink:0;color:var(--primary)}
+.ground-note b{color:var(--primary);font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;display:block;margin-bottom:2px}
+.ground-note .md{font-size:11.5px;margin-top:0}
+.ground-note .md>:first-child{margin-top:0}
+.proof-view .receipt{margin-top:12px}
+.proof-files{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.proof-files code{font-size:11px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:3px 8px;color:var(--primary);font-weight:700}
+.result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.result-actions button{border-radius:14px;padding:13px 22px;font-size:14.5px;font-weight:800}
+.result-actions .ask-again{background:var(--paper);color:var(--primary);border:1px solid var(--accent)}
+.result-actions .ask-again:hover{background:var(--soft)}
+@media(max-width:700px){.slide-card{flex-basis:78%;max-width:78%}.answer-head .eyebrow{font-size:9.5px}.prove-btn{padding:5px 10px;font-size:11px}.result-actions button{flex:1 1 150px;padding:12px 14px;font-size:14px}}
+/* ---------- map sidebar: clean cards, lazy list, sneaky radius ---------- */
+.map-card{padding:12px 14px}
+.map-card .sub{margin-top:3px}
+.lazy-sentinel{padding:10px 0 2px;text-align:center;font-size:11px;color:var(--muted);font-weight:700}
+.lazy-sentinel .spinner{margin-right:6px}
+.sneaky-empty{border:1px dashed var(--accent);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:12px;color:var(--primary);background:var(--soft)}
+.head-row.compact-head{margin-top:14px}
 /* keep answer content and footers inside narrow screens */
 html,body{overflow-x:clip}
-#chatView,.chat-shell,.thread,.msg,.answer-card,.panel,details.receipt{min-width:0;max-width:100%}
+#chatView,.thread,.msg,.answer-card,.panel,details.receipt{min-width:0;max-width:100%}
+.chat-shell{min-width:0;max-width:min(720px,100%)}
 .answer-card{overflow-wrap:anywhere}
 .receipt-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .saved{overflow-wrap:anywhere;word-break:break-word}
@@ -509,7 +570,7 @@ html,body{overflow-x:clip}
 .mapboxgl-ctrl-bottom-right .mapboxgl-ctrl{margin-bottom:36px}
 .leaflet-marker-icon.pp-pin{background:transparent;border:0}
 #mapView{display:block}
-@media(max-width:700px){.hero h1{font-size:28px}.hero-logo{width:160px}.grounded{order:7}.answer-card{padding:14px}.header-actions{gap:6px}.lang-select{padding:6px 7px;font-size:11px}#chatHeader.top{flex-wrap:nowrap}.chat-foot{font-size:10.5px}}
+@media(max-width:700px){.hero h1{font-size:28px}.hero-logo{width:160px}.grounded{order:7}.answer-card{padding:14px}.header-actions{gap:6px}.lang-select{padding:0 28px 0 10px;font-size:11px;background-position:right 9px center}.mode{height:38px}#chatHeader.top{flex-wrap:nowrap}.chat-foot{font-size:10.5px}}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
@@ -518,7 +579,7 @@ html,body{overflow-x:clip}
 <!-- ===== View 1: ChatGPT-style Poopal landing ===== -->
 <div id="chatView">
   <header class="top" id="chatHeader">
-    <div class="brand"><img data-logo src="/assets/logo.png" alt="Poopal" onerror="this.onerror=null;this.src='/assets/poopal-logo.png'"></div>
+    <div class="brand" data-home role="button" tabindex="0" title="Back to Poopal chat" aria-label="Back to Poopal chat"><img data-logo src="/assets/logo.png" alt="Poopal" onerror="this.onerror=null;this.src='/assets/poopal-logo.png'"></div>
     <div class="header-actions">
       <select class="lang-select" data-lang-select aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option></select>
       <button data-mode class="mode" role="switch" aria-checked="false"><svg class="icon" aria-hidden="true"><use href="#i-mask"/></svg><span>Sneaky Mode</span><span class="switch"></span></button>
@@ -538,6 +599,7 @@ html,body{overflow-x:clip}
     <div class="chat-tools">
       <div class="examples" id="examples"></div>
     </div>
+    <div class="result-actions hidden" id="resultActions"></div>
     <p class="chat-foot" data-i18n data-en="Poopal answers only from official city open data and shows the exact source rows (“The Receipts”) behind every answer. Unknown details are never guessed." data-de="Poopal antwortet nur aus offiziellen städtischen Open Data und zeigt die genauen Quellzeilen („Die Belege“) hinter jeder Antwort. Unbekannte Angaben werden nie geraten."></p>
   </main>
 </div>
@@ -545,7 +607,7 @@ html,body{overflow-x:clip}
 <!-- ===== View 2: Poop Finder interactive map ===== -->
 <div id="mapView" class="hidden">
   <header class="top" id="header">
-    <div class="brand"><img data-logo src="/assets/logo.png" alt="Poopal" onerror="this.onerror=null;this.src='/assets/poopal-logo.png'"></div>
+    <div class="brand" data-home role="button" tabindex="0" title="Back to Poopal chat" aria-label="Back to Poopal chat"><img data-logo src="/assets/logo.png" alt="Poopal" onerror="this.onerror=null;this.src='/assets/poopal-logo.png'"></div>
     <div class="city-wrap"><span data-city-icon role="img" aria-label="City emblem"></span><select data-city-select aria-label="City"></select></div>
     <div class="header-actions">
       <select class="lang-select" data-lang-select aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option></select>
@@ -592,7 +654,7 @@ const state = {
   question: "", loading: false, error: "", result: null, request: 0,
   info: {toilet_count: 537, hotel_count: 5, mapbox_token: "", covered_cities: ["Berlin"]},
   places: {}, placesSneaky: null, showAll: false, selected: null, sort: "source",
-  picking: false, origin: null, zoom: 1,
+  picking: false, origin: null, zoom: 1, proof: false, carouselIndex: 0, listLimit: 10,
 };
 
 const t = (en, de) => (state.lang === "de" ? de : en);
@@ -709,6 +771,7 @@ async function ask(question) {
   if (!q) { toast(t("Please enter a question or pick a filter.", "Bitte eine Frage eingeben oder einen Filter wählen.")); return; }
   const n = ++state.request;
   state.loading = true; state.error = ""; state.selected = null;
+  state.proof = false; state.carouselIndex = 0;
   renderChat();
   if (!cityCovered()) {
     state.loading = false;
@@ -826,6 +889,159 @@ function receiptsBlock(records, contextText) {
     <details style="margin-top:8px"><summary class="tiny">${t("Show exact evidence text", "Exakten Belegtext anzeigen")}</summary><pre>${esc(contextText || "")}</pre></details></details>`;
 }
 
+function receiptsTable(records, contextText) {
+  const rows = (records || []).map((r, i) => `<tr class="${isHotel(r) ? "hotel" : ""}">
+      <td>${i + 1}</td><td>${esc(r.id || "?")}</td>
+      <td>${isHotel(r) ? "<b>" + esc(r.name) + "</b><br>" + esc(r.standort) : esc(r.standort)}</td>
+      <td>${esc(r.bezirk || "")}</td><td>${esc(feeText(r))}</td><td>${esc(hoursText(r))}</td>
+      <td>${esc(isHotel(r) ? t("Unknown", "Unbekannt") : yn(r.barrierefrei))}</td>
+      <td>${esc(isHotel(r) ? t("Unknown", "Unbekannt") : yn(r.wickeltisch))}</td>
+      <td>${esc(isHotel(r) ? t("Hotel lobby", "Hotellobby") : t("City of Berlin", "Stadt Berlin"))}</td></tr>`).join("");
+  return `<div class="receipt" id="receipts">
+    <p class="tiny" style="margin:0">${t("Exact source rows sent to the AI model as context. Nothing else was used.", "Genau diese Quellzeilen wurden dem KI-Modell als Kontext gegeben. Sonst wurde nichts verwendet.")}</p>
+    <div class="receipt-scroll"><table class="receipt-table"><thead><tr><th>#</th><th>ID</th><th>${t("Location", "Ort")}</th><th>${t("District", "Bezirk")}</th><th>${t("Fee", "Gebühr")}</th><th>${t("Hours", "Zeiten")}</th><th>${t("Wheelchair", "Barrierefrei")}</th><th>${t("Changing", "Wickeltisch")}</th><th>${t("Source", "Quelle")}</th></tr></thead>
+    <tbody>${rows || `<tr><td colspan="9">${t("No matching records in the source dataset.", "Keine passenden Einträge im Quelldatensatz.")}</td></tr>`}</tbody></table></div>
+    <details style="margin-top:8px"><summary class="tiny">${t("Show exact evidence text", "Exakten Belegtext anzeigen")}</summary><pre>${esc(contextText || "")}</pre></details></div>`;
+}
+
+// Split the model's Markdown into its three required sections (frontend only; backend output untouched).
+function splitSections(md) {
+  const out = {recommendation: "", matching: "", note: "", ok: false};
+  const lines = String(md || "").split(/\r?\n/);
+  let current = null;
+  const buckets = {recommendation: [], matching: [], note: []};
+  for (const line of lines) {
+    const m = line.match(/^\s*#{1,4}\s*\**\s*(Recommendation|Matching Toilets|Source Grounding Note)\s*\**\s*:?\s*$/i);
+    if (m) {
+      const k = m[1].toLowerCase();
+      current = k === "recommendation" ? "recommendation" : k === "matching toilets" ? "matching" : "note";
+      out.ok = true;
+      continue;
+    }
+    if (current) buckets[current].push(line);
+    else buckets.recommendation.push(line);
+  }
+  out.recommendation = buckets.recommendation.join("\n").trim();
+  out.matching = buckets.matching.join("\n").trim();
+  out.note = buckets.note.join("\n").trim();
+  return out;
+}
+
+function slideCard(r, i) {
+  const hotel = isHotel(r);
+  return `<button class="slide-card ${hotel ? "hotel" : ""}" data-open-map="${esc(r.id)}" data-slide="${i}" aria-label="${esc(recName(r))} — ${t("open on map", "auf der Karte öffnen")}">
+    <div class="slide-top"><div class="tile">${icon(hotel ? "bell" : "toilet", "big")}</div><span class="slide-id">[ID ${esc(r.id || "?")}]</span></div>
+    <h3>${esc(recName(r))}</h3>
+    <div class="sub">${icon("pin")}<span>${hotel && r.standort ? esc(r.standort) + " · " : ""}${esc(r.bezirk || "")}${r.bezirk ? ", " : ""}${esc(r.city || "Berlin")}</span></div>
+    <div class="badges">${recordBadges(r)}</div>
+    ${hotel ? "" : `<div class="slide-meta">${icon("clock")}<span>${esc(hoursText(r))}</span></div>`}
+    <div class="slide-cta"><span>${t("Open on map", "Auf der Karte öffnen")}</span><span aria-hidden="true">→</span></div>
+  </button>`;
+}
+
+function carouselBlock(recs) {
+  const n = recs.length;
+  const title = state.sneaky ? t("Matching toilets & hotel lobbies", "Passende WCs & Hotellobbys") : t("Matching toilets", "Passende WCs");
+  if (!n) return `<div class="match-head"><h3 class="sec-title">${icon("toilet")} ${title}</h3></div>
+    <p class="muted" style="padding:4px 0">${t("Well, that’s awkward. No matches in the source data.", "Das ist unangenehm. Keine Treffer in den Quelldaten.")}</p>`;
+  const idx = Math.min(state.carouselIndex || 0, n - 1);
+  return `<div class="match-head">
+      <h3 class="sec-title">${icon("toilet")} ${title} <span class="pill">${n}</span></h3>
+      ${n > 1 ? `<div class="carousel-nav"><button class="carousel-btn" data-carousel="-1" aria-label="${t("Previous", "Zurück")}">‹</button><span class="carousel-count" id="carouselCount">${idx + 1} / ${n}</span><button class="carousel-btn" data-carousel="1" aria-label="${t("Next", "Weiter")}">›</button></div>` : ""}
+    </div>
+    <div class="carousel" id="matchCarousel" tabindex="0" aria-roledescription="carousel" aria-label="${title}">${recs.map(slideCard).join("")}</div>
+    ${n > 1 ? `<div class="carousel-dots" id="carouselDots">${recs.map((_, i) => `<button data-dot="${i}" aria-label="${t("Result", "Treffer")} ${i + 1}" aria-current="${i === idx}"></button>`).join("")}</div>` : ""}`;
+}
+
+function answerView(d) {
+  const recs = d.records || [];
+  const sec = splitSections(d.answer_markdown);
+  let html = `<div class="answer-view">`;
+  if (!sec.ok) {
+    html += `<div class="md">${renderMarkdown(d.answer_markdown)}</div>`;
+  } else if (sec.recommendation) {
+    html += `<div class="sec-card rec-card"><h3 class="sec-title">${icon("spark")} ${t("Recommendation", "Empfehlung")}</h3><div class="md">${renderMarkdown(sec.recommendation)}</div></div>`;
+  }
+  html += carouselBlock(recs);
+  if (sec.note) html += `<div class="ground-note">${icon("info")}<div><b>${t("Source Grounding Note", "Hinweis zur Quellenbindung")}</b><div class="md">${renderMarkdown(sec.note)}</div></div></div>`;
+  html += `</div>`;
+  return html;
+}
+
+function proofView(d) {
+  const recs = d.records || [];
+  const files = String(d.source || "").replace(/\s*\(Sneaky Mode\)\s*$/, "").split(/\s*\+\s*/).filter(Boolean);
+  return `<div class="answer-view proof-view">
+    <div class="sec-card" style="margin-top:12px"><h3 class="sec-title">${icon("receipt")} ${state.sneaky ? t("Classified files · The proof", "Geheimakte · Der Beweis") : t("The proof · The Receipts", "Der Beweis · Die Belege")} <span class="pill">${recs.length} ${t("source rows", "Quellzeilen")}</span></h3>
+      <div class="proof-files">${files.map((f) => `<code>${esc(f)}</code>`).join("")}${d.sneaky_mode ? `<span class="pill">${icon("mask")} Sneaky Mode</span>` : ""}</div>
+      ${receiptsTable(recs, d.context_text)}
+      <div class="saved tiny">${icon("receipt")} ${t("Saved guide + source evidence:", "Gespeicherter Guide + Quelldaten:")} <code>${esc(d.saved_path || "")}</code></div>
+    </div></div>`;
+}
+
+function carouselGo(i) {
+  const c = $("matchCarousel"); if (!c) return;
+  const cards = [...c.querySelectorAll(".slide-card")];
+  if (!cards.length) return;
+  i = Math.max(0, Math.min(cards.length - 1, i));
+  state.carouselIndex = i;
+  c.scrollTo({left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: "smooth"});
+  syncCarousel();
+}
+function currentSlide() {
+  const c = $("matchCarousel"); if (!c) return 0;
+  const cards = [...c.querySelectorAll(".slide-card")];
+  if (!cards.length) return 0;
+  const base = cards[0].offsetLeft;
+  let best = 0, dist = Infinity;
+  cards.forEach((card, i) => { const dd = Math.abs(card.offsetLeft - base - c.scrollLeft); if (dd < dist) { dist = dd; best = i; } });
+  return best;
+}
+function syncCarousel() {
+  const c = $("matchCarousel"); if (!c) return;
+  const n = c.querySelectorAll(".slide-card").length;
+  const i = currentSlide();
+  state.carouselIndex = i;
+  const count = $("carouselCount"); if (count) count.textContent = `${i + 1} / ${n}`;
+  document.querySelectorAll("#carouselDots [data-dot]").forEach((b) => b.setAttribute("aria-current", Number(b.dataset.dot) === i));
+  const prev = document.querySelector('[data-carousel="-1"]'), next = document.querySelector('[data-carousel="1"]');
+  if (prev) prev.disabled = i === 0 && c.scrollLeft < 2;
+  if (next) next.disabled = c.scrollLeft + c.clientWidth >= c.scrollWidth - 2;
+}
+function wireCarousel() {
+  const c = $("matchCarousel"); if (!c) return;
+  let tick = false;
+  c.addEventListener("scroll", () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; syncCarousel(); }); }, {passive: true});
+  c.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); carouselGo(currentSlide() + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); carouselGo(currentSlide() - 1); }
+  });
+  const cards = [...c.querySelectorAll(".slide-card")];
+  const i = Math.min(state.carouselIndex || 0, Math.max(0, cards.length - 1));
+  if (i > 0 && cards[i]) c.scrollLeft = cards[i].offsetLeft - cards[0].offsetLeft;
+  syncCarousel();
+}
+
+function askAgain() {
+  state.request++;
+  state.result = null; state.error = ""; state.loading = false; state.selected = null;
+  state.question = ""; state.filters.clear(); state.proof = false; state.carouselIndex = 0;
+  $("question").value = "";
+  renderChat();
+  window.scrollTo({top: 0, behavior: "smooth"});
+  setTimeout(() => $("question").focus({preventScroll: true}), 50);
+}
+
+function renderResultActions(show) {
+  const box = $("resultActions");
+  $("searchForm").classList.toggle("hidden", show);
+  document.querySelector(".chat-tools").classList.toggle("hidden", show);
+  box.classList.toggle("hidden", !show);
+  if (!show) { box.innerHTML = ""; return; }
+  box.innerHTML = `${state.result ? `<button class="primary" id="openFinderBottom">${icon("pin")} ${t("Open in Poop Finder →", "Im Poop Finder öffnen →")}</button>` : ""}
+    <button class="ask-again" id="askAgain">${icon("spark")} ${t("Ask again", "Neu fragen")}</button>`;
+}
+
 function renderChat() {
   renderHeader();
   const hero = $("chatHero");
@@ -837,6 +1053,7 @@ function renderChat() {
     ? t("Hotel lobbies · Sit on a throne. Access is never guaranteed — be discreet and polite.", "Hotellobbys · Thron statt Stress. Zugang nie garantiert — diskret und höflich bleiben.")
     : t("Ask Poopal for a loo in a German city. Every answer shows its receipts.", "Frag Poopal nach einem WC in einer deutschen Stadt. Jede Antwort zeigt ihre Belege.");
 
+  renderResultActions(hasAnswer && !state.loading);
   if (!hasAnswer) { thread.innerHTML = ""; thread.classList.add("hidden"); return; }
   thread.classList.remove("hidden");
   const asked = state.result ? state.result.question : buildQuestion();
@@ -848,33 +1065,63 @@ function renderChat() {
     html += `<div class="error-box">${icon("info")} ${esc(state.error)}</div>`;
   } else {
     const d = state.result;
-    const recs = d.records || [];
-    html += `<div class="row spread"><span class="eyebrow" style="margin:0">${icon("spark")} ${state.sneaky ? t("MISSION BRIEFING", "MISSIONSBERICHT") : t("AI RECOMMENDATION", "KI-EMPFEHLUNG")} <span class="pill">${esc(d.model || "AI")}</span></span>
-      <span class="tiny">${esc(d.source || "")}</span></div>
-      <div class="md">${renderMarkdown(d.answer_markdown)}</div>
-      <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:10px"><button class="chip" id="jumpReceiptsChat">${icon("receipt")} ${t("The Receipts", "Die Belege")} (${recs.length})</button>
-      <span class="tiny">${esc(cityLabel())} · ${recs.length} ${t("source rows", "Quellzeilen")}${d.sneaky_mode ? " · " + (d.hotel_match_count || 0) + " " + t("hotel lobbies", "Hotellobbys") : ""}</span></div>
-      <div class="cards">${recs.length ? recs.map(chatCard).join("") : `<p class="muted" style="padding:8px 0">${t("Well, that’s awkward. No matches in the source data.", "Das ist unangenehm. Keine Treffer in den Quelldaten.")}</p>`}</div>
-      ${receiptsBlock(recs, d.context_text)}
-      <div class="saved tiny">${icon("receipt")} ${t("Saved guide + source evidence:", "Gespeicherter Guide + Quelldaten:")} <code>${esc(d.saved_path || "")}</code></div>
-      <button class="primary open-finder" id="openFinder">${icon("pin")} ${t("Open in Poop Finder →", "Im Poop Finder öffnen →")}</button>`;
+    const proof = !!state.proof;
+    html += `<div class="row spread answer-head"><span class="eyebrow" style="margin:0">${icon(proof ? "receipt" : "spark")} ${proof ? (state.sneaky ? t("CLASSIFIED PROOF", "GEHEIMER BEWEIS") : t("PROOF · SOURCE RECEIPTS", "BEWEIS · QUELLBELEGE")) : (state.sneaky ? t("MISSION BRIEFING", "MISSIONSBERICHT") : t("AI RECOMMENDATION", "KI-EMPFEHLUNG"))} <span class="pill">${esc(d.model || "AI")}</span></span>
+      <button class="prove-btn" id="proveToggle" aria-pressed="${proof}">${proof ? "← " + t("Back to Answer", "Zurück zur Antwort") : icon("receipt") + " " + t("Prove it · Source", "Beweis · Quelle")}</button></div>`;
+    html += proof ? proofView(d) : answerView(d);
   }
   html += `</div></div>`;
   thread.innerHTML = html;
+  if (!state.loading && !state.error && state.result && !state.proof) wireCarousel();
 }
 
 /* ---------- view 2: map ---------- */
 function matchedRecords() { return (state.result && state.result.records) || []; }
 function mapRecords() {
-  if (state.showAll || !state.result) {
-    const all = state.places[state.sneaky ? "sneaky" : "normal"] || [];
-    return all;
-  }
-  return matchedRecords();
+  let base;
+  if (state.showAll || !state.result) base = state.places[state.sneaky ? "sneaky" : "normal"] || [];
+  else base = matchedRecords();
+  if (!state.sneaky) return base.filter((r) => !isHotel(r));
+  // Sneaky Mode: add the hotel lobbies (visibleRecords keeps only those within the 2 km radius).
+  const ids = new Set(base.map((r) => String(r.id)));
+  const hotels = (state.places.sneaky || []).filter((r) => isHotel(r) && !ids.has(String(r.id)));
+  return [...base, ...hotels];
 }
+const SNEAKY_RADIUS_M = 2000;
+
+// Anchor for the Sneaky Mode radius: the selected location, otherwise the centroid of the
+// currently loaded/matched toilet locations.
+function sneakyAnchor() {
+  const pool = mapRecords();
+  if (state.selected) {
+    const sel = pool.find((x) => String(x.id) === String(state.selected))
+      || [...matchedRecords(), ...(state.places.sneaky || [])].find((x) => String(x.id) === String(state.selected));
+    if (sel && hasCoords(sel) && !isHotel(sel)) return [sel.lat_num, sel.lon_num];
+  }
+  let toilets = pool.filter((r) => !isHotel(r) && hasCoords(r));
+  if (!toilets.length) toilets = matchedRecords().filter((r) => !isHotel(r) && hasCoords(r));
+  if (!toilets.length) return null;
+  const lat = toilets.reduce((a, r) => a + r.lat_num, 0) / toilets.length;
+  const lon = toilets.reduce((a, r) => a + r.lon_num, 0) / toilets.length;
+  return [lat, lon];
+}
+function anchorDistance(r) {
+  const a = sneakyAnchor();
+  if (!a || !hasCoords(r)) return Infinity;
+  return haversine(a, [r.lat_num, r.lon_num]);
+}
+function anchorDistanceText(r) {
+  const m = anchorDistance(r);
+  if (!Number.isFinite(m)) return t("Distance unknown", "Entfernung unbekannt");
+  const d = m < 1000 ? Math.round(m) + " m" : (m / 1000).toFixed(1) + " km";
+  return d + " · " + (state.selected ? t("from selected location", "vom gewählten Ort") : t("from results centre", "vom Mittelpunkt der Treffer"));
+}
+
 function visibleRecords() {
   // The free/wheelchair/baby/24h chips also narrow the map list client-side using only CSV values.
+  const sneakyOn = state.sneaky;
   return mapRecords().filter((r) => {
+    if (sneakyOn && isHotel(r) && anchorDistance(r) > SNEAKY_RADIUS_M) return false;
     if (isHotel(r)) return true; // hotel details are unknown; never hide them with need-filters
     if (state.filters.has("free") && !isFree(r)) return false;
     if (state.filters.has("access") && !isYes(r.barrierefrei)) return false;
@@ -895,11 +1142,11 @@ function sortedRecords() {
 
 function mapCard(r, i) {
   const hotel = isHotel(r);
-  return `<button class="card ${i === 0 ? "featured" : ""} ${hotel ? "hotel" : ""}" data-id="${esc(r.id)}">
-    <div class="row"><div class="tile">${icon(hotel ? "bell" : "toilet", "big")}</div>
+  return `<button class="card map-card ${i === 0 ? "featured" : ""} ${hotel ? "hotel" : ""}" data-id="${esc(r.id)}">
+    <div class="row">
     <div style="flex:1;min-width:0"><h3>${esc(recName(r))}</h3>
-      <div class="sub">${icon("pin")}<span>${esc(distanceText(r))}</span></div>
-      <div class="sub">${icon("building")}<span>${hotel ? esc(r.standort) + " · " : ""}${esc(r.bezirk || "")}</span></div>
+      <div class="sub"><span>${esc(hotel && state.sneaky ? anchorDistanceText(r) : distanceText(r))}</span></div>
+      <div class="sub"><span>${hotel ? esc(r.standort) + " · " : ""}${esc(r.bezirk || "")}</span></div>
       <div class="badges">${recordBadges(r)}</div></div>
     <div class="tiny" style="text-align:right">[ID ${esc(r.id || "?")}]</div></div></button>`;
 }
@@ -936,10 +1183,9 @@ function overviewPanel() {
   const matched = matchedRecords();
   const showingAll = state.showAll || !state.result;
   let html = `<div class="panel-inner"><button class="chip back-chat" id="backChat">← ${t("Back to Chat", "Zurück zum Chat")}</button>
-    <div class="eyebrow" style="margin-top:14px">${icon(state.sneaky ? "mask" : "pin")} ${state.sneaky ? t("CLASSIFIED · MISSION 00-LOO", "GEHEIM · MISSION 00-LOO") : t("POOP FINDER · THE LOO NEAR YOU", "POOP FINDER · DEIN WC IN DER NÄHE")}</div>
-    <div class="head-row"><div class="hero-icon">${icon(state.sneaky ? "bell" : "toilet", "big")}</div><div class="head-text">
+    <div class="head-row compact-head"><div class="head-text">
       <h1>${state.sneaky ? t("Discreet throne access", "Diskreter Thronzugang") : t("Nearby loos", "Toiletten in der Nähe")}</h1>
-      <p>${state.sneaky ? t("Hotel lobbies · Sit on a throne.", "Hotellobbys · Thron statt Stress.") : t("Gotta go? We got you.", "Du musst mal? Wir helfen dir.")}</p></div></div>
+      <p>${state.sneaky ? t("Hotel lobbies within 2 km of these results.", "Hotellobbys im Umkreis von 2 km um diese Treffer.") : t("Gotta go? We got you.", "Du musst mal? Wir helfen dir.")}</p></div></div>
     <div class="rule"></div>
     <div class="seg" role="group" aria-label="${t("Show", "Anzeigen")}">
       <button class="chip" id="showMatched" aria-pressed="${!showingAll}" ${state.result ? "" : "disabled"}>${icon("spark")} ${t("Matched results", "Passende Treffer")} (${matched.length})</button>
@@ -950,7 +1196,10 @@ function overviewPanel() {
   if (state.result && !showingAll) html += `<div class="demo-banner" style="margin-top:12px">${icon("spark")} ${t("Showing the exact source rows behind your chat answer:", "Zeigt genau die Quellzeilen hinter deiner Chat-Antwort:")} “${esc(state.result.question)}”</div>`;
   else html += `<div class="demo-banner" style="margin-top:12px">${icon("info")} ${state.sneaky ? t("All loaded official toilets plus the Sneaky Mode hotel lobbies.", "Alle geladenen offiziellen WCs plus die Hotellobbys im Sneaky-Modus.") : t("All loaded locations from the official city dataset.", "Alle geladenen Orte aus dem offiziellen Stadtdatensatz.")}</div>`;
   if (state.sneaky) html += `<div class="demo-banner">${icon("lock")} ${t("Hotel lobby access is not confirmed — a lobby is not a guaranteed toilet. Ask staff politely.", "Zugang zur Hotellobby ist nicht bestätigt — eine Lobby ist kein garantiertes WC. Freundlich das Personal fragen.")}</div>`;
-  html += `<div class="cards">${rs.length ? rs.map(mapCard).join("") : `<p class="muted" style="padding:12px 0">${t("Well, that’s awkward. No matches.", "Das ist unangenehm. Keine Treffer.")}</p>`}</div>`;
+  const limit = Math.max(10, state.listLimit || 10);
+  html += `<div class="cards" id="mapCards">${rs.length ? rs.slice(0, limit).map(mapCard).join("") : `<p class="muted" style="padding:12px 0">${t("Well, that’s awkward. No matches.", "Das ist unangenehm. Keine Treffer.")}</p>`}</div>`;
+  if (rs.length > limit) html += `<div class="lazy-sentinel" id="lazySentinel"><span class="spinner"></span>${t(`Scroll for more · showing ${Math.min(limit, rs.length)} of ${rs.length}`, `Scrollen für mehr · ${Math.min(limit, rs.length)} von ${rs.length}`)}</div>`;
+  if (state.sneaky && !rs.some(isHotel)) html += `<div class="sneaky-empty">${t("No sneaky hotels within 2 km of these results.", "Keine Sneaky-Hotels im Umkreis von 2 km um diese Treffer.")}</div>`;
   if (state.result && !showingAll) {
     html += `<div class="ai"><h2>${icon("spark")} ${state.sneaky ? t("Mission briefing", "Missionsbericht") : t("AI recommendation", "KI-Empfehlung")} <span class="pill">AI</span></h2><div class="md">${renderMarkdown(state.result.answer_markdown)}</div></div>`;
     html += receiptsBlock(matched, state.result.context_text);
@@ -959,10 +1208,46 @@ function overviewPanel() {
   return html;
 }
 
+let lazyObserver = null;
+function appendMoreCards() {
+  const box = $("mapCards"); if (!box) return;
+  const rs = sortedRecords();
+  const from = box.querySelectorAll(".map-card").length;
+  if (from >= rs.length) return;
+  const to = Math.min(rs.length, from + 10);
+  box.insertAdjacentHTML("beforeend", rs.slice(from, to).map((r, i) => mapCard(r, from + i)).join(""));
+  state.listLimit = to;
+  const sentinel = $("lazySentinel");
+  if (sentinel) {
+    if (to >= rs.length) sentinel.remove();
+    else sentinel.innerHTML = `<span class="spinner"></span>${t(`Scroll for more · showing ${to} of ${rs.length}`, `Scrollen für mehr · ${to} von ${rs.length}`)}`;
+  }
+}
+function watchSentinel() {
+  if (lazyObserver) { lazyObserver.disconnect(); lazyObserver = null; }
+  const sentinel = $("lazySentinel"); if (!sentinel) return;
+  if ("IntersectionObserver" in window) {
+    lazyObserver = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) appendMoreCards(); }, {root: null, rootMargin: "240px 0px"});
+    lazyObserver.observe(sentinel);
+  }
+}
+function nearBottomLazy() {
+  const sentinel = $("lazySentinel"); if (!sentinel) return;
+  const rect = sentinel.getBoundingClientRect();
+  if (rect.top < window.innerHeight + 240) appendMoreCards();
+  const panel = $("panel");
+  if (panel && panel.scrollHeight - panel.scrollTop - panel.clientHeight < 240) appendMoreCards();
+}
+
 function renderPanel() {
+  state.listLimit = 10;
+  renderPanelKeep();
+}
+function renderPanelKeep() {
   const pool = mapRecords();
   const r = state.selected ? pool.find((x) => String(x.id) === String(state.selected)) : null;
   $("panel").innerHTML = r ? detailPanel(r) : overviewPanel();
+  if (!r) watchSentinel();
 }
 
 function renderStats() {
@@ -995,6 +1280,7 @@ function popupHTML(r) {
     <div>${icon("coin")} ${esc(feeText(r))} · ${icon("clock")} ${esc(hoursText(r))}</div>
     <div>${icon("access")} ${t("Wheelchair", "Barrierefrei")}: ${esc(hotel ? t("Unknown", "Unbekannt") : yn(r.barrierefrei))} · ${icon("baby")} ${t("Changing table", "Wickeltisch")}: ${esc(hotel ? t("Unknown", "Unbekannt") : yn(r.wickeltisch))}</div>
     ${hotel ? `<div class="tiny">${icon("lock")} ${t("Hotel lobby · access unconfirmed, ask staff", "Hotellobby · Zugang unbestätigt, Personal fragen")}</div>` : ""}
+    ${hotel && state.sneaky ? `<div class="tiny">${icon("pin")} ${esc(anchorDistanceText(r))}</div>` : ""}
     <button class="chip" data-popup-id="${esc(r.id)}">${t("Details", "Details")}</button></div>`;
 }
 
@@ -1186,9 +1472,8 @@ async function setSneaky(on) {
   document.body.classList.toggle("sneaky", on);
   if (state.view === "map") {
     try { await loadPlaces(on); } catch (e) {}
-    // Keep the map consistent with the mode: matched results only make sense for the mode they were asked in.
-    if (state.result && !!state.result.sneaky_mode !== on) state.showAll = true;
-    else if (state.result) state.showAll = false;
+    // Keep the current matched/loaded context; Sneaky Mode only adds nearby hotel lobbies (2 km radius).
+    if (state.result && !on && state.result.sneaky_mode) state.showAll = false;
     renderHeader(); renderPanel(); updateMap(true);
   } else {
     renderChat();
@@ -1202,6 +1487,18 @@ function toast(s) { const el = $("toast"); el.textContent = s; el.classList.add(
 /* ---------- events ---------- */
 function wire() {
   $("searchForm").addEventListener("submit", (e) => { e.preventDefault(); ask($("question").value); });
+  const goHome = () => {
+    if (state.view === "map") { state.view = "chat"; $("mapView").classList.add("hidden"); $("chatView").classList.remove("hidden"); }
+    askAgain();
+  };
+  document.querySelectorAll(".brand[data-home]").forEach((b) => {
+    b.addEventListener("click", goHome);
+    b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goHome(); } });
+  });
+  $("resultActions").addEventListener("click", (e) => {
+    if (e.target.closest("#openFinderBottom")) { openFinder(); return; }
+    if (e.target.closest("#askAgain")) askAgain();
+  });
   $("examples").addEventListener("click", (e) => {
     const b = e.target.closest("[data-example]"); if (!b) return;
     const ex = EXAMPLES[Number(b.dataset.example)];
@@ -1218,8 +1515,10 @@ function wire() {
   }));
   $("chatThread").addEventListener("click", (e) => {
     if (e.target.closest("#openFinder")) { openFinder(); return; }
+    if (e.target.closest("#proveToggle")) { state.proof = !state.proof; renderChat(); return; }
+    const nav = e.target.closest("[data-carousel]"); if (nav) { carouselGo(currentSlide() + Number(nav.dataset.carousel)); return; }
+    const dot = e.target.closest("[data-dot]"); if (dot) { carouselGo(Number(dot.dataset.dot)); return; }
     const card = e.target.closest("[data-open-map]"); if (card) { openFinder(card.dataset.openMap); return; }
-    if (e.target.closest("#jumpReceiptsChat")) { const d = $("receipts"); if (d) { d.open = true; d.scrollIntoView({block: "center", behavior: "smooth"}); } }
   });
   $("panel").addEventListener("click", (e) => {
     if (e.target.closest("#backChat")) { backToChat(); return; }
@@ -1244,6 +1543,8 @@ function wire() {
   $("minus").onclick = () => { if (mbMap) mbMap.zoomOut(); else if (lfMap) lfMap.zoomOut(); else { state.zoom = Math.max(.6, state.zoom - .2); fallbackMap(visibleRecords()); } };
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.view === "map") closeDetail(); });
   window.addEventListener("resize", () => { if (mbMap) mbMap.resize(); if (lfMap) lfMap.invalidateSize(); });
+  $("panel").addEventListener("scroll", nearBottomLazy, {passive: true});
+  window.addEventListener("scroll", nearBottomLazy, {passive: true});
 }
 
 // Mapbox pick-a-point support is attached once the map exists.
